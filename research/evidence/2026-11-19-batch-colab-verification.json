@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "environment": "existing Colab L4 VM; CPU-only replay",
+  "notebook_url": "https://colab.research.google.com/drive/1WZl4MoVcQx3MQDIrAcPXuMpYHUpBSSWN#scrollTo=_-R3gYatWBcB",
+  "cell_index": 9,
+  "execution_count": 12,
+  "tests_passed": 10,
+  "folds": 5,
+  "order_seeds": 5,
+  "arms": 5,
+  "behavior_signature_sha256": "b35c16ddc17809f8a002ec955ca3f2866d011caae6535b57e0bfd1e30fd2a10b",
+  "code_only_zip_sha256": "9fe3e4749fb1337c5196379a3d36e7b9a104479ac884caa6b4169410bc2586f8",
+  "input_raw_cache_sha256": "bcf1b38b760950f137d137349bbf679b87269a2266859a7244526e78677191e4",
+  "output_dir": "/content/adaptive_rollout_grpo/artifacts/batch-uncertainty-20261119T194816Z",
+  "new_generations": 0,
+  "optimizer_steps": 0,
+  "verification": "UI displayed BATCH_REPRODUCTION_OK after assert matched all primary summaries, comparisons and action traces.",
+  "local_tests": {
+    "total_passed": 60,
+    "new_allocator_tests": 10
+  },
+  "caveat": "Assistant-observed UI verification, not an independent run on new data. Partial-label scenarios ran locally only.",
+  "execution": "Code-only reproduction used a cache already present in the runtime."
+}

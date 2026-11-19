@@ -1,0 +1,1077 @@
+{
+  "scope": "synthetic_mechanical_checks_only",
+  "caveat": "Artificial associations, not measured language-model results.",
+  "scenarios": {
+    "designed_association": [
+      {
+        "seed": 53,
+        "max_token_gap": 16,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 16,
+            "yield_per_1000_tokens": 20.61855670103093,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 23,
+            "yield_per_1000_tokens": 29.947916666666668,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 9.329359965635739,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 16,
+            "yield_per_1000_tokens": 20.61855670103093,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 23,
+            "yield_per_1000_tokens": 29.947916666666668,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 9.329359965635739,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 776,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.463917525773196,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -5.154639175257733,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 776,
+            "mixed_groups": 16,
+            "yield_per_1000_tokens": 20.61855670103093,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 784,
+            "mixed_groups": 14,
+            "yield_per_1000_tokens": 17.857142857142858,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -2.7614138438880715,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 13,
+            "yield_per_1000_tokens": 16.927083333333332,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -3.691473367697597,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 59,
+        "max_token_gap": 16,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 20,
+            "yield_per_1000_tokens": 26.041666666666668,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 13.020833333333334,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 20,
+            "yield_per_1000_tokens": 26.041666666666668,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 13.020833333333334,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 784,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.306122448979592,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 2.2852891156462576,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 784,
+            "mixed_groups": 4,
+            "yield_per_1000_tokens": 5.1020408163265305,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -7.918792517006803,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 784,
+            "mixed_groups": 4,
+            "yield_per_1000_tokens": 5.1020408163265305,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -7.918792517006803,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 61,
+        "max_token_gap": 32,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 800,
+            "mixed_groups": 15,
+            "yield_per_1000_tokens": 18.75,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 800,
+            "mixed_groups": 25,
+            "yield_per_1000_tokens": 31.25,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 12.5,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 800,
+            "mixed_groups": 15,
+            "yield_per_1000_tokens": 18.75,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 800,
+            "mixed_groups": 25,
+            "yield_per_1000_tokens": 31.25,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 12.5,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -4.427083333333334,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 800,
+            "mixed_groups": 15,
+            "yield_per_1000_tokens": 18.75,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 784,
+            "mixed_groups": 14,
+            "yield_per_1000_tokens": 17.857142857142858,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -0.8928571428571423,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -8.333333333333334,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 67,
+        "max_token_gap": 8,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 18,
+            "yield_per_1000_tokens": 23.4375,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 23,
+            "yield_per_1000_tokens": 29.947916666666668,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 6.510416666666668,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 18,
+            "yield_per_1000_tokens": 23.4375,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 23,
+            "yield_per_1000_tokens": 29.947916666666668,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 6.510416666666668,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 776,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.175257731958762,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -9.262242268041238,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 18,
+            "yield_per_1000_tokens": 23.4375,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 768,
+            "mixed_groups": 13,
+            "yield_per_1000_tokens": 16.927083333333332,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -6.510416666666668,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 13,
+            "yield_per_1000_tokens": 16.927083333333332,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -6.510416666666668,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 71,
+        "max_token_gap": 24,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 15,
+            "yield_per_1000_tokens": 19.53125,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 9.114583333333334,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 15,
+            "yield_per_1000_tokens": 19.53125,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 9.114583333333334,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 2.604166666666668,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 792,
+            "mixed_groups": 4,
+            "yield_per_1000_tokens": 5.05050505050505,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -5.366161616161616,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 3,
+            "yield_per_1000_tokens": 3.90625,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -6.510416666666666,
+            "stop_reason": "run_reservation"
+          }
+        }
+      }
+    ],
+    "no_continuation_opportunity": [
+      {
+        "seed": 53,
+        "max_token_gap": 0,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 776,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 47.68041237113402,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 59,
+        "max_token_gap": 0,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 784,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.46938775510204,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 61,
+        "max_token_gap": 0,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 37,
+            "yield_per_1000_tokens": 48.177083333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 67,
+        "max_token_gap": 0,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 776,
+            "mixed_groups": 38,
+            "yield_per_1000_tokens": 48.96907216494845,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 71,
+        "max_token_gap": 0,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 34,
+            "yield_per_1000_tokens": 44.270833333333336,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          }
+        }
+      }
+    ],
+    "reversed_association": [
+      {
+        "seed": 53,
+        "max_token_gap": 8,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.463917525773196,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -1.14100085910653,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 776,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.463917525773196,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -1.14100085910653,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 776,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.463917525773196,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 776,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.463917525773196,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 776,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.175257731958762,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -1.2886597938144337,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -2.443084192439862,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 59,
+        "max_token_gap": 16,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -3.90625,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -3.90625,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 784,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.306122448979592,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.9832057823129254,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 776,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.175257731958762,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -0.1476589347079038,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 61,
+        "max_token_gap": 32,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 800,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 13.75,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 800,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 13.75,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 800,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 13.75,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 800,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 13.75,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.5729166666666661,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 800,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 13.75,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 776,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.175257731958762,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": 0.42525773195876226,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 9,
+            "yield_per_1000_tokens": 11.71875,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -2.03125,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 67,
+        "max_token_gap": 8,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.625,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -2.604166666666666,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.625,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -2.604166666666666,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 776,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.175257731958762,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -1.4497422680412377,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.625,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 768,
+            "mixed_groups": 11,
+            "yield_per_1000_tokens": 14.322916666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -1.302083333333334,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 9,
+            "yield_per_1000_tokens": 11.71875,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -3.90625,
+            "stop_reason": "run_reservation"
+          }
+        }
+      },
+      {
+        "seed": 71,
+        "max_token_gap": 8,
+        "all_near_budget": true,
+        "arms": {
+          "pooled_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 13,
+            "yield_per_1000_tokens": 16.927083333333332,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "token_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -6.510416666666666,
+            "stop_reason": "run_reservation"
+          },
+          "shrinkage_cost": {
+            "generated_tokens": 768,
+            "mixed_groups": 13,
+            "yield_per_1000_tokens": 16.927083333333332,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "prefix_probability": {
+            "generated_tokens": 768,
+            "mixed_groups": 8,
+            "yield_per_1000_tokens": 10.416666666666666,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -6.510416666666666,
+            "stop_reason": "run_reservation"
+          },
+          "4": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -3.9062499999999982,
+            "stop_reason": "run_reservation"
+          },
+          "8": {
+            "generated_tokens": 768,
+            "mixed_groups": 13,
+            "yield_per_1000_tokens": 16.927083333333332,
+            "trajectory_differs_from_pooled": false,
+            "yield_gain_over_pooled": 0.0,
+            "stop_reason": "run_reservation"
+          },
+          "12": {
+            "generated_tokens": 776,
+            "mixed_groups": 12,
+            "yield_per_1000_tokens": 15.463917525773196,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -1.4631658075601361,
+            "stop_reason": "run_reservation"
+          },
+          "16": {
+            "generated_tokens": 768,
+            "mixed_groups": 10,
+            "yield_per_1000_tokens": 13.020833333333334,
+            "trajectory_differs_from_pooled": true,
+            "yield_gain_over_pooled": -3.9062499999999982,
+            "stop_reason": "run_reservation"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,2 +1,6 @@
 /artifacts/fixed8.*/
 /artifacts/replay.*/
+/artifacts/candidate.*/
+/artifacts/batch-*/
+__pycache__/
+/artifacts/replay-strategies.*/

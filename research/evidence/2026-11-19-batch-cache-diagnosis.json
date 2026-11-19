@@ -1,0 +1,1112 @@
+{
+  "scope": "post-hoc recorded-label development diagnosis",
+  "summaries": [
+    {
+      "cache": "historical-a100",
+      "final_brier_gain": -0.001447619047619031,
+      "improved_prompts": 18,
+      "worsened_prompts": 28,
+      "tied_prompts": 14,
+      "same_state_changes": 348,
+      "total_extra_actions": 526,
+      "largest_losses": [
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-164",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.06269387755102045,
+          "mean_uncertainty_count": 8,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 2,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-341",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.024979591836734694,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 9.6,
+          "diagnostic_correct": 2,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-110",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.02130612244897956,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 10.4,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-938",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.01873469387755102,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-1332",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.01273469387755104,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 10.4,
+          "diagnostic_correct": 1,
+          "repeated_orders": 5
+        }
+      ],
+      "largest_gains": [
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-510",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.033306122448979604,
+          "mean_uncertainty_count": 8,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-186",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.02644897959183674,
+          "mean_uncertainty_count": 8,
+          "mean_round_robin_count": 9.6,
+          "diagnostic_correct": 3,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-995",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.015673469387755108,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 0,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-1435",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.012,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 1,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "historical-a100",
+          "prompt_id": "math-algebra-train-692",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.01040816326530614,
+          "mean_uncertainty_count": 8,
+          "mean_round_robin_count": 12,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        }
+      ],
+      "input_sha256": "a4efe6183b39f5cef45edd3cda39f55b1e3c5d6cbb8776bc9b0bdf5990ee02ea",
+      "report_sha256": "61e54ad519169fd8e7b59f3438f683d9472602b5163086a834855b83bc6a2238"
+    },
+    {
+      "cache": "colab-l4",
+      "final_brier_gain": 0.0010367346938775501,
+      "improved_prompts": 19,
+      "worsened_prompts": 19,
+      "tied_prompts": 22,
+      "same_state_changes": 359,
+      "total_extra_actions": 560,
+      "largest_losses": [
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-1385",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.018612244897959186,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 1,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-610",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.015999999999999993,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 10.4,
+          "diagnostic_correct": 3,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-270",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.01567346938775511,
+          "mean_uncertainty_count": 11.2,
+          "mean_round_robin_count": 12,
+          "diagnostic_correct": 2,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-1392",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.011755102040816333,
+          "mean_uncertainty_count": 8.8,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 0,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-453",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": -0.008326530612244896,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 0,
+          "repeated_orders": 5
+        }
+      ],
+      "largest_gains": [
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-198",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.0416326530612245,
+          "mean_uncertainty_count": 8,
+          "mean_round_robin_count": 12,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-1393",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.031346938775510216,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 10.4,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-1202",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.024489795918367353,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 4,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-137",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.013387755102040821,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 10.4,
+          "diagnostic_correct": 0,
+          "repeated_orders": 5
+        },
+        {
+          "cache": "colab-l4",
+          "prompt_id": "math-algebra-train-272",
+          "budget_fraction": 1.0,
+          "mean_brier_gain": 0.010204081632653062,
+          "mean_uncertainty_count": 12,
+          "mean_round_robin_count": 11.2,
+          "diagnostic_correct": 3,
+          "repeated_orders": 5
+        }
+      ],
+      "input_sha256": "bcf1b38b760950f137d137349bbf679b87269a2266859a7244526e78677191e4",
+      "report_sha256": "76f00e8b36cdc8597a9dad40dae0ff56da2ed465f8962cbc3b8c21731bbac574"
+    }
+  ],
+  "decision_examples": [
+    {
+      "cache": "historical-a100",
+      "prompt_id": "math-algebra-train-164",
+      "fold": 1,
+      "order_seed": 53,
+      "rewards": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "uncertainty": {
+        "prompt_id": "math-algebra-train-164",
+        "position": 4,
+        "count": 8,
+        "successes": 0,
+        "tokens": 2101,
+        "posterior_mean": 0.1
+      },
+      "round_robin": {
+        "prompt_id": "math-algebra-train-164",
+        "position": 4,
+        "count": 12,
+        "successes": 2,
+        "tokens": 3072,
+        "posterior_mean": 0.21428571428571427
+      },
+      "brier_gain": -0.07836734693877556,
+      "selected_chunks": {
+        "uncertainty": [
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 8
+          }
+        ],
+        "round_robin": [
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 8
+          }
+        ]
+      }
+    },
+    {
+      "cache": "historical-a100",
+      "prompt_id": "math-algebra-train-198",
+      "fold": 1,
+      "order_seed": 53,
+      "rewards": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "uncertainty": {
+        "prompt_id": "math-algebra-train-198",
+        "position": 5,
+        "count": 8,
+        "successes": 7,
+        "tokens": 2008,
+        "posterior_mean": 0.8
+      },
+      "round_robin": {
+        "prompt_id": "math-algebra-train-198",
+        "position": 5,
+        "count": 12,
+        "successes": 10,
+        "tokens": 2972,
+        "posterior_mean": 0.7857142857142857
+      },
+      "brier_gain": 0.005918367346938805,
+      "selected_chunks": {
+        "uncertainty": [
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 8
+          }
+        ],
+        "round_robin": [
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 8
+          }
+        ]
+      }
+    },
+    {
+      "cache": "colab-l4",
+      "prompt_id": "math-algebra-train-164",
+      "fold": 1,
+      "order_seed": 53,
+      "rewards": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "uncertainty": {
+        "prompt_id": "math-algebra-train-164",
+        "position": 4,
+        "count": 12,
+        "successes": 7,
+        "tokens": 3272,
+        "posterior_mean": 0.5714285714285714
+      },
+      "round_robin": {
+        "prompt_id": "math-algebra-train-164",
+        "position": 4,
+        "count": 12,
+        "successes": 7,
+        "tokens": 3272,
+        "posterior_mean": 0.5714285714285714
+      },
+      "brier_gain": 0.0,
+      "selected_chunks": {
+        "uncertainty": [
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 8
+          }
+        ],
+        "round_robin": [
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 8
+          }
+        ]
+      }
+    },
+    {
+      "cache": "colab-l4",
+      "prompt_id": "math-algebra-train-198",
+      "fold": 1,
+      "order_seed": 53,
+      "rewards": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "uncertainty": {
+        "prompt_id": "math-algebra-train-198",
+        "position": 5,
+        "count": 8,
+        "successes": 7,
+        "tokens": 1947,
+        "posterior_mean": 0.8
+      },
+      "round_robin": {
+        "prompt_id": "math-algebra-train-198",
+        "position": 5,
+        "count": 12,
+        "successes": 9,
+        "tokens": 2876,
+        "posterior_mean": 0.7142857142857143
+      },
+      "brier_gain": 0.0416326530612245,
+      "selected_chunks": {
+        "uncertainty": [
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 8
+          }
+        ],
+        "round_robin": [
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-169",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-718",
+            "start": 4
+          },
+          {
+            "prompt_id": "math-algebra-train-1332",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-130",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-550",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-750",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-164",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-198",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-510",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-995",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-646",
+            "start": 8
+          },
+          {
+            "prompt_id": "math-algebra-train-610",
+            "start": 8
+          }
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "batch_allocation_replay.py": "5c041309b9f61f11f84c641bf59b6c58caf77a6e853f6b0f5c02c42bb19a9013",
+    "methods/batch_uncertainty.py": "302f8eef154ec587322e5f3f00d640e5b2dd9ea67224d14fb23021fb8ce02577",
+    "analyze_replay_strategies.py": "ab8e3e954a3b1ffb82db234b4b7d831b2618def45e00b20a0d27fbbe09e67e03",
+    "replay_strategies.py": "18eedebc0ddee1382635036db5a41d77a551b93e996656d65117cceb33eb100c",
+    "replay_feasibility.py": "b5c0c079343fe487b021a5dd48adeee82c052d425f930539cb6a1fe5a7c9ffcd"
+  },
+  "diagnosis_script_sha256": "8b341409a87e241709fcfa34668876d9ab2a1e875683e1605f239b7444e9eea8",
+  "limitations": [
+    "Same 60 prompts in both caches; no independent confirmation split.",
+    "Only four hidden diagnostic rewards per prompt; labels include known scoring errors.",
+    "Order repetitions are dependent; per-prompt contributions are descriptive.",
+    "Shared budget ceilings do not imply exactly equal realized token spend.",
+    "No causal attribution, new generation, optimizer update, or training-accuracy endpoint."
+  ]
+}

@@ -1,0 +1,8 @@
+WARN `--no-project` was provided, but no project was found
+Generating before for example
+Generating training for example
+Generating after for example
+----------------------------------------------------------------------
+Ran 60 tests in 2.460s
+
+OK
