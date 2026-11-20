@@ -5,7 +5,6 @@ labels are deliberately used in a retrospective sensitivity, never as a claim
 of an online feature or independent evaluation.
 """
 import argparse
-from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -14,7 +13,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from analyze_replay_strategies import develop
-from replay_feasibility import is_mixed, load_cache
+from replay_feasibility import is_mixed
+from research.run_batch_screen import load_inputs
 
 
 def main():
@@ -25,17 +25,10 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a fresh output path')
-    exported = json.loads((args.run_dir/'audit-export.json').read_text())
+    plan,cache,rows,metadata_hash,_,exported,kind = load_inputs(args.run_dir)
     review = json.loads(args.review.read_text())
-    assert review['cache_sha256']==exported['cache_sha256']
-    plan = exported['config']
-    assert plan.get('calibration_only') and not plan['held_out']
-    cache, _, metadata_hash = load_cache(args.run_dir/'metadata.jsonl', plan['calibration'], plan['max_new_tokens'])
-    rows = defaultdict(list)
-    for row in exported['metadata']:
-        rows[row['prompt_id']].append(row)
-    for values in rows.values():
-        values.sort(key=lambda row: row['completion_index'])
+    if review['cache_sha256'] != exported['cache_sha256']:
+        raise ValueError('Review cache hash mismatch')
     full = {(r['prompt_id'],r['completion_index']):r for r in exported['audit_rows']}
     seen = set()
     for r in review['rows']:
@@ -67,7 +60,7 @@ def main():
             prediction_summary=result['prediction_summary'],comparisons=result['comparisons'],
             uniform_after_four=sum(not is_mixed(values[:4]) for values in revised_cache.values())))
     output = dict(scope='post_hoc_partial_targeted_audit_sensitivity',
-        original_cache_sha256=exported['cache_sha256'],metadata_sha256=metadata_hash,
+        original_cache_sha256=exported['cache_sha256'],input_sha256=metadata_hash,input_kind=kind,
         review_sha256=hashlib.sha256(args.review.read_bytes()).hexdigest(),
         review_group_summary=review['group_summary'],variants=variants,
         caveats=['Only targeted reviewed answers are corrected; unreviewed labels may still be wrong.',
@@ -75,6 +68,7 @@ def main():
                  'The unresolved-correct scenario is an endpoint sensitivity, not a finding.',
                  'Fit, folds, seeds and budget rules are unchanged; no hyperparameter search.',
                  'No raw file or deployed scorer is modified; no GPU generation or training occurs.'])
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('x') as file:
         json.dump(output,file,indent=2)
         file.write('\n')

@@ -4,9 +4,8 @@ Oracles deliberately access future metadata. They are diagnostics, not deployabl
 methods, independent validation, or evidence of improved training accuracy.
 """
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 from fractions import Fraction
-import hashlib
 import json
 from pathlib import Path
 from random import Random
@@ -17,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from analyze_replay_strategies import develop, scaled_plan
-from replay_feasibility import CHUNK, is_mixed, load_cache, run_arm, simulate, token_count
+from replay_feasibility import CHUNK, is_mixed, run_arm, simulate, token_count
+from research.run_batch_screen import load_inputs
 
 
 def oracle_run(cache, order, estimates, plan, mode):
@@ -75,17 +75,8 @@ def main():
     if args.output.exists():
         parser.error('Use a fresh output path')
     run = args.run_dir
-    exported = json.loads((run / 'audit-export.json').read_text())
-    report = exported['report']
-    plan = exported['config']
-    if not plan.get('calibration_only') or plan['held_out']:
-        raise ValueError('Calibration-only diagnostics required')
-    cache, _, metadata_digest = load_cache(run / 'metadata.jsonl', plan['calibration'], plan['max_new_tokens'])
-    rows = defaultdict(list)
-    for row in exported['metadata']:
-        rows[row['prompt_id']].append(row)
-    for values in rows.values():
-        values.sort(key=lambda row: row['completion_index'])
+    plan,cache,rows,input_digest,_,exported,kind = load_inputs(run)
+    report = exported.get('report') or develop(cache, rows, plan)
 
     records, bounds = [], []
     for fold in report['folds']:
@@ -136,42 +127,22 @@ def main():
             continuation_actions=sum(r['continuation_actions'] for r in values),
             stop_reasons=dict(Counter(r['stop_reason'] for r in values))))
 
-    # One transparent, preliminarily reviewed correction; not a scorer revision.
-    # All other labels remain recorded, including unreviewed possible errors.
-    pid, index = 'math-algebra-train-537', 5
-    original = rows[pid][index]
-    assert original['verifier_status']=='unparseable' and original['reward']==0
-    corrected_cache = dict(cache)
-    changed = list(cache[pid])
-    changed[index] = (changed[index][0], 1)
-    corrected_cache[pid] = tuple(changed)
-    corrected_rows = {p: [dict(r) for r in values] for p, values in rows.items()}
-    corrected_rows[pid][index].update(reward=1, verifier_status='correct', answer='41',
-                                     answer_source='review_override')
-    sensitivity = develop(corrected_cache, corrected_rows, plan)
-    output = dict(scope='post_hoc_calibration_headroom_and_partial_audit_sensitivity',
-        original_cache_sha256=exported['cache_sha256'], metadata_sha256=metadata_digest,
-        export_sha256=hashlib.sha256((run/'audit-export.json').read_bytes()).hexdigest(),
+    output = dict(scope='post_hoc_calibration_headroom',
+        original_cache_sha256=exported['cache_sha256'], input_sha256=input_digest, input_kind=kind,
         saved_baseline_reconciled=True, records=records, oracle_summary=aggregates,
         relaxed_bounds=bounds,
-        correction=dict(prompt_id=pid, completion_index=index, old_reward=0, new_reward=1,
-            rationale='Explicit answer to the original operation is 41 before an unrelated problem; original question independently evaluates to 3*2+5*7=41.',
-            review='Preliminarily reviewed; team adjudication pending. No deployed scorer or original cache was modified.'),
-        partial_correction_summary=sensitivity['summary'],
-        partial_correction_comparisons=sensitivity['comparisons'],
         caveats=[
             'Oracles access future outcomes and/or token costs; no oracle is a deployable improvement.',
             'The feasible outcome oracle is a greedy diagnostic, not an optimal upper bound.',
             'Relaxed bounds ignore stream/dispatch/window/reservation constraints and are not achievable guarantees.',
             'Order repetitions share prompts; aggregate results are descriptive.',
-            'One corrected label is a partial post-hoc sensitivity, not a full clean cache or independent evaluation.',
         ])
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('x') as file:
         json.dump(output, file, indent=2)
         file.write('\n')
     print(json.dumps(dict(oracle_summary=aggregates,
-        bound_group_counts=[dict(fold=b['fold'],fresh=b['fresh_only']['groups'],all=b['all_first_mix']['groups']) for b in bounds],
-        corrected_summary=sensitivity['summary']),indent=2))
+        bound_group_counts=[dict(fold=b['fold'],fresh=b['fresh_only']['groups'],all=b['all_first_mix']['groups']) for b in bounds]),indent=2))
 
 
 if __name__ == '__main__':

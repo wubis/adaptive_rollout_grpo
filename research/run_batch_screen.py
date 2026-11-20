@@ -108,6 +108,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run-dir',type=Path,required=True)
     p.add_argument('--output-dir',type=Path,required=True)
-    p.add_argument('--review',type=Path,default=ROOT/'research/evidence/2026-11-19-targeted-scorer-review.json')
+    p.add_argument('--review',type=Path,default=ROOT/'research/scorer_review.json')
     a=p.parse_args()
     run_scenarios(a.run_dir,a.output_dir,a.review)

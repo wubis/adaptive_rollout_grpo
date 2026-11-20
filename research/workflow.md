@@ -1,240 +1,126 @@
 # Experiment workflow
 
-Updated November 19, 2026. This document defines the shared procedure for designing, implementing, evaluating and reporting rollout-allocation experiments. The root README retains the original baseline instructions. The [registry](EXPERIMENT_REGISTRY.md) records prior attempts; the [method index](METHOD_INDEX.md) maps them to code.
+This is the shared procedure for rollout-allocation research. Current protocols/results are in [experiments.md](experiments.md); literature and next hypotheses are in [new-allocation-methods.md](new-allocation-methods.md). The original README, project context and November 7 review retain their baseline content.
 
-**Goal:** improve held-out math accuracy at matched training compute versus actual fixed-8 GRPO. We first screen allocation mechanisms on CPU, then train a selected method. A good replay result earns a training experiment; training accuracy is the final quality endpoint.
+## Parallel workstreams
 
-## Parallel research and evaluation
+Allocation research and measurement development proceed in parallel. Literature review and bounded prototypes do not wait for an existing method to succeed. Each executed experiment needs its own written hypothesis, matched controls and advancement criterion.
 
-Method research, implementation and measurement work proceed in parallel. Literature review and bounded prototypes do not need to wait for an existing method to produce a positive result. Each executed experiment records its own hypothesis and settings before looking at its results.
+| Workstream | Work and evidence |
+| --- | --- |
+| Allocation | Investigate one mechanism, implement it and its controls; verify observed-history-only decisions and token accounting. |
+| Measurement | Validate inputs, inspect scoring failures, compare decisions and explain uncertainty. |
+| Learning | Integrate the selected allocator with GRPO; measure actual accuracy against training compute on reserved questions. |
 
-| Workstream | Ongoing work | Connection to evaluation |
-| --- | --- | --- |
-| Allocation research | Review mechanisms, specify one change, implement a bounded prototype and matched controls. | Use the same replay/accounting harness for comparable methods. |
-| Measurement and diagnosis | Verify inputs and labels, inspect decisions and failure cases, improve reproducible reporting. | Supply a common scoring contract and explain uncertainty in the comparisons. |
-| Learning integration | Support variable group sizes, fixed loss weighting, checkpoint persistence and accuracy evaluation. | Verify mechanics before a bounded pilot; reserve independent questions for confirmation. |
+## Repository responsibilities
 
-The numbered procedure below applies to each experiment. It is not a queue that blocks other workstreams. Define advancement criteria for the particular hypothesis; a prediction proxy does not substitute for actual learning value.
+| Location | Responsibility |
+| --- | --- |
+| Root modules / JSON plans | Generation, scoring, training, shared replay entry points and frozen study settings. |
+| `methods/` | Allocation rules separated from data access. |
+| `tests/` | Mathematical, leakage, accounting, compatibility and packaging checks. |
+| `scripts/` | Colab execution and notebook builders. |
+| `research/` | These three guides, compact result/review data and analysis scripts. |
+| `artifacts/` | Ignored inputs and generated reports, traces, notebooks and logs. |
 
-## Core concepts and code responsibilities
+| Component | Entry point |
+| --- | --- |
+| Original pooled/token-cost replay | `replay_feasibility.py` |
+| Prefix probability / shrinkage cost | `replay_strategies.py` |
+| Prompt-disjoint first-mix evaluation | `analyze_replay_strategies.py` |
+| Batch uncertainty / matched evaluator | `methods/batch_uncertainty.py`, `batch_allocation_replay.py` |
+| Partial-label batch scenarios | `research/run_batch_screen.py` |
+| Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
+| Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
 
-A **prompt** is one math problem. A **rollout** is one independent sampled answer. A **group** contains answers to that same problem. With binary rewards, `[0,0,0,0]` is uniform and has zero reward-derived relative advantages; `[0,0,1,0]` is mixed and supplies a reward contrast. A continuation samples four new independent answers to that prompt. It does not resume a truncated answer.
+## 1. Specify the experiment
 
-| Component | Decision / responsibility | Code |
-| --- | --- | --- |
-| Pooled scheduler | Rank next-chunk mix probability divided by pooled token cost. | `replay_feasibility.py` |
-| Token-cost scheduler | Keep the same probability; use four times observed mean answer length as cost. | `replay_feasibility.py` |
-| Shrinkage cost | Blend prompt-specific and pooled costs equally. | `replay_strategies.py` |
-| Prefix probability | Use supported observed-truncation strata to adjust mix probability. | `replay_strategies.py` |
-| Development evaluation | Fit only on other prompts; compare decisions, quality and cost; export reports. | `analyze_replay_strategies.py` |
-| Batch uncertainty | Allocate extras by expected posterior-variance reduction per token, including already-mixed groups. | `methods/batch_uncertainty.py`, `batch_allocation_replay.py` |
-| Actual fixed-8 training | Generate eight answers per prompt, compute relative advantages and run optimizer updates. | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
+Append an entry to [experiments.md](experiments.md) before execution: identifier, hypothesis, changed component, controls, data/scorer hashes, fitting/evaluation manifests, seeds, primary metric, compute ceiling, actual-spend tolerance and advancement criterion. Afterwards append all checkpoints, failure analysis and the advance/revise/stop decision.
 
-For a concrete score example, a fresh action with mix probability 0.6 and cost 1,000 scores 0.0006. A continuation with probability 0.4 and cost 500 scores 0.0008 and ranks first. A better length prediction matters only if it changes the ranking.
+A continuation generates four new independent answers to the same question; it does not extend a truncated answer. First-mix replay closes mixed groups; batch-first replay keeps them eligible. Controls must share the same environment. Prediction Brier, mixed-group yield and actual learning accuracy are different endpoints.
 
-The batch allocator starts with `Beta(1,1)` and updates to `Beta(successes+1, failures+1)`. Four observed successes give a posterior mean of `5/6`, leaving uncertainty. Reducing this uncertainty helps estimate reward probability; actual GRPO learning still needs optimizer updates and accuracy evaluation.
+## 2. Verify the inputs
 
-## 1. Define one experiment before running it
+Raw caches are external artifacts. An original run directory contains `rollouts.jsonl` and `config.json`. Each question needs 16 indexed answers with consistent reward/status and token fields. Loaders reject missing/duplicate indices and inconsistent records. [results.json](results.json) identifies both validated caches; do not merge their response files.
 
-Create `research/experiments/DEV-003-<name>.md` using the template at the end. DEV-003 has not been assigned a method or run. State one hypothesis, the changed component, matched controls, primary metric, compute ceiling, and an advancement criterion. Record the owner and freeze the design before inspecting new results.
+The batch sensitivity runner accepts original files directly. Its fallback requires `metadata.jsonl` plus matching `audit-export.json`. [scorer_review.json](scorer_review.json) belongs only to the Colab cache; cache and answer hashes prevent applying its corrections to different response texts. Raw text is required for answer review.
 
-For example, “reduce uncertainty about success probability” and “collect more mixed groups” are different objectives. Choose the objective first, then choose its comparison environment:
+Keep fitting/evaluation questions separate and all answers for a question together. New responses on already-inspected questions are a development sensitivity, not an independent final test.
 
-| Environment | Actions and stopping rule | Matched comparison |
-| --- | --- | --- |
-| Existing first-mix replay | Offer fresh prompts and uniform groups; generate four answers; close a group at its first mix; cap at 16. | Pooled, token-cost, prefix-probability, shrinkage-cost, and cutoff controls on the same offered-action rules. |
-| Batch-first replay | Probe every prompt with four answers; keep mixed groups eligible; allocate extras up to 12 answers. | Uncertainty, no-cost ablation, round-robin, random, and cached fixed-8 reference. Answers 12–15 are hidden prediction targets. |
-| Online training | Each arm generates answers from its own changing policy and performs GRPO updates. | Actual fixed-8 versus the selected adaptive trainer under the same data/scorer/compute contract. |
+## 3. Verify the implementation
 
-Use controls in the same environment. A change from first-mix to batch-first also changes eligible actions and stopping rules, so its isolated effect needs matched controls.
-
-**Output:** a written experiment design, named comparison arms, fixed data/seeds, and a decision criterion. If any of these is unspecified, finish the design before spending on collection.
-
-## 2. Identify the input data
-
-The source clone contains code, manifests and selected evidence. Complete raw caches and model checkpoints are separate experiment artifacts; record their storage locations and hashes with each run.
-
-| Input | Used for | Required contents / availability |
-| --- | --- | --- |
-| `calibration_study.json` | Existing development manifest | Tracked; 60 Algebra prompts, generation settings and prior development gates. |
-| `rollouts.jsonl` | Replay plus full answer review | External run artifact; 16 indexed answers per prompt, token counts, rewards, status/truncation, raw text and token IDs. |
-| `metadata.jsonl` | CPU scheduling/prediction replay | Derived external artifact; same 960 indexed token/reward/status records. It cannot support a full-text answer audit. |
-| `audit-export.json` plus targeted review | Existing partial-label sensitivities | Tracked judgments must match the raw-cache digest. A validated export is needed only when using derived metadata instead of the original response file. |
-| `research/evidence/` | Inspect previously saved findings | Tracked summaries, targeted texts and compressed traces; not a replacement for the complete input cache. |
-
-Historical cache `replay.VgSpgmeu` and November 19 cache `replay.colab-20261119T172930Z` are separate datasets. Record which one is used. The latter's original raw SHA-256 is `bcf1b38b760950f137d137349bbf679b87269a2266859a7244526e78677191e4`; derived metadata has its own digest.
-
-Before replay, verify the manifest and input file with the existing loader. From the repository root, set the path to an available raw or metadata file:
-
-```bash
-rollouts_path="artifacts/replay.colab-20261119T172930Z/metadata.jsonl"
-python3 -B - "$rollouts_path" <<'CHECK'
-import sys
-from pathlib import Path
-from replay_strategies import load_rows
-from replay_feasibility import load_plan
-plan = load_plan(Path('calibration_study.json'))
-cache, rows, coverage, digest = load_rows(
-    Path(sys.argv[1]), plan['calibration'], plan['max_new_tokens'])
-print('Prompts:', len(cache), 'Answers:', sum(map(len, rows.values())))
-print('Input SHA-256:', digest)
-CHECK
-```
-
-`research/run_batch_screen.py` accepts `rollouts.jsonl` plus `config.json` directly. Its fallback accepts `metadata.jsonl` plus `audit-export.json`. Both paths reject a review from another cache; do not transfer answer-specific corrections between the two response files.
-
-The loader rejects missing/duplicate indices, unexpected prompt IDs, invalid token lengths and inconsistent reward/status fields. Also record the model, scorer, source hashes, generation settings and original raw-cache provenance. Check every fitting/evaluation manifest for shared IDs and normalized problem text.
-
-**Output:** a validated input path and provenance record. If the cache is absent, obtain the existing artifact or explicitly design a new collection. Running a report command does not recreate missing data.
-
-## 3. Implement and verify the mechanism
-
-Put the allocation rule in a separate module and reuse the matched evaluator and token accountant. Selection reads observed prefixes only. Fit probabilities/costs on fitting prompts; keep future rewards, lengths, diagnostic targets and audit corrections out of dispatch features.
-
-Run the pinned suite:
+Use Python 3.10 or newer. The complete suite was verified on Python 3.13 with the pinned verifier:
 
 ```bash
 uv run --no-project --with 'math-verify[antlr4_13_2]==0.9.0' \
   python -B -m unittest discover -s tests -v
-```
-
-Check the failure modes that can invalidate a comparison: hidden-future leakage, fitting/evaluation overlap, changed baseline behavior, incorrect reservation/debit, and inconsistent controls. The existing batch objective also has an independent exact Beta-binomial calculation test. Log skipped tests separately from passed tests.
-
-The synthetic replay smoke checks mechanical behavior without GPU/data collection:
-
-```bash
 python3 -B research/synthetic_replay_smoke.py
 ```
 
-**Output:** source revision, passing relevant checks, and one trace explaining why the candidate chooses a different action. Synthetic behavior validates code; empirical benefit is assessed in the next step.
+Report skipped tests separately. Synthetic output validates mechanics and is not measured model performance. Check hidden-future isolation, fitting separation, baseline parity, immutable inputs and accounting.
 
-## 4. Run development replay and make a decision
+## 4. Run matched CPU replay
 
-Choose one command matching the experiment. Set `rollouts_path` as above and use a new output directory for every run. Both primary commands below use the calibration-only manifest and CPU replay.
-
-**Existing first-mix comparisons:**
+Use a new output directory per run and execute separately for each cache:
 
 ```bash
 python3 -B analyze_replay_strategies.py \
-  --rollouts "$rollouts_path" \
-  --output-dir artifacts/replay-strategies.DEV-003-first-mix-001
-```
-
-**Batch-first comparisons:**
-
-```bash
+  --rollouts PATH_TO_RUN/rollouts.jsonl \
+  --output-dir artifacts/replay-strategies.NEW
 python3 -B batch_allocation_replay.py \
-  --rollouts "$rollouts_path" \
-  --output-dir artifacts/batch-DEV-003-001
+  --rollouts PATH_TO_RUN/rollouts.jsonl \
+  --output-dir artifacts/batch-NEW
+python3 -B research/run_batch_screen.py \
+  --run-dir PATH_TO_COLAB_RUN \
+  --output-dir artifacts/batch-sensitivity-NEW
 ```
 
-These commands execute the currently implemented rules. A new strategy must first be integrated into the matching evaluator and its arm list. Directory names alone do not create a new method.
+Evaluators write `summary.md`, `comparison.csv` and `report.json`. Inspect same-state choices, every declared token checkpoint, realized spend, support and scoring sensitivity. Repeated order seeds reuse questions and are not independent experiments. A cached fixed-8 reference is not a trained fixed-8 model.
 
-Each command writes `report.json` (configuration, fits and traces), `comparison.csv` (per-fold/order/arm rows), and `summary.md` (readable results). Inspect the summary first, compare its rows with the CSV, and use JSON traces to explain changed decisions.
-
-| Check | What to report and how to interpret it |
-| --- | --- |
-| Decisions | Same-state changes: compare candidate and baseline on the same offered actions. Whole-trajectory differences answer a separate question. |
-| Collection quality | `1000 * mixed_groups / generated_tokens`; includes discarded tokens. A mixed group has both binary rewards. Its negatives may still be extraction failures. |
-| Prediction | Brier is mean `(predicted_probability - reward)^2`, averaged equally by prompt; lower is better. Legacy candidates predict next-chunk mix, whereas the batch screen predicts hidden answer rewards. Their Brier scores have different targets. |
-| Cost | Actual generated tokens, unused ceiling, reservations, generation time and any estimator/recheck overhead. Equal token ceilings can still produce unequal actual spend. |
-| Robustness | All declared token checkpoints; comparison against both matched controls; scorer sensitivity and prompt coverage. |
-| Dependence | Five order seeds reuse the same prompts. Keep whole prompts together in folds and uncertainty analyses. These are not five independent training runs. |
-
-Audit credited and zero-reward answers. Separate actual wrong answers, unfinished answers, missed correct answers and wrong-task extractions. Version any scorer revision, preserve original labels, and replay all comparable arms under the same revision. Keep targeted preliminary corrections as labeled sensitivities until the scoring contract and judgments are team-checked.
-
-| Finding | Next action |
-| --- | --- |
-| Accounting, data or scoring invalidates the comparison | Fix/version it and rerun affected arms. |
-| Candidate makes no different decisions | Inspect support/fallback and score margins; revise the mechanism or stop it. |
-| Decisions change but the declared metric does not improve | Revise or stop; retain the negative result. |
-| Gain depends on one checkpoint, label scenario or unequal spend | Keep it exploratory and resolve that specific dependency before promotion. |
-| Candidate clears the predeclared useful-effect and accounting criteria | Freeze it for a bounded online comparison. |
-
-**Output:** results for every arm/checkpoint and an explicit advance/revise/stop/inconclusive decision. DEV-001 tied pooled for the added rules; DEV-002 changed allocation but has weak, checkpoint-sensitive prediction results. Neither currently establishes a training improvement.
-
-## 5. Test actual GRPO learning
-
-This integration is still required. `pilot_fixed8.py` already trains fixed groups of eight and evaluates before/after in memory. There is no adaptive-versus-fixed-8 online runner, saved-checkpoint comparison workflow or informative non-ceiling evaluation implemented for the selected adaptive method.
-
-| Implementation task | Acceptance evidence |
-| --- | --- |
-| Generate variable-size groups and connect the allocator | Each selected chunk is generated by the current arm's policy; provenance and actual tokens are logged. |
-| Compute advantages within each group's own size | Uniform rewards yield zero reward advantage; identical eight-answer inputs reproduce fixed-8 behavior. |
-| Fix the loss weighting | State whether prompts or completions receive equal weight. Update `update_policy`'s fixed `len(groups) * 8` denominator consistently; verify parity on fixed-size data. |
-| Save model/optimizer state and evaluate checkpoints | Restore a saved checkpoint and repeat the same evaluation without training again. Distinguish metric snapshots from model checkpoints. |
-| Run matched baseline/candidate pilots | Same initialization, population, scorer, optimizer contract, evaluation and declared compute checkpoints; each policy collects its own subsequent responses. |
-
-Choose development evaluation prompts where the baseline is below ceiling. Record accuracy at fixed cumulative training-token checkpoints, plus generated/optimized tokens, update count, generation/update wall time and memory. Charge discarded generation and additional predictor/recheck work. Pair training seeds and use multiple training runs when feasible.
-
-**Output:** real held-out/development accuracy versus compute for the trained policies. Cached `fixed8_reference`, cutoff-8 replay and lower Brier remain supporting diagnostics; actual optimizer updates and accuracy measurements answer the learning question.
-
-## 6. Confirm, record and share
-
-Freeze one method, scorer, confirmation manifest, seeds and compute checkpoints before opening independent confirmation data. If results drive another revision, log that revision and reserve new confirmation data. Preserve the original reserved replay split until its protocol is explicitly selected.
-
-For every attempt, append results and a next decision to its experiment file, update the [registry](EXPERIMENT_REGISTRY.md), and link the detailed evidence. Save code/scorer/input hashes, all planned checkpoints and raw-artifact locations. Keep historical results intact. Obtain team review.
-
-Commit reviewed code, experiment design and durable summaries on the experiment branch. Publish that branch when ready and use pull-request review to update `main`. Use the local Git commands below when the intended changes are ready. This publishes the experiment branch in the shared repository; merging it into `main` is a separate step.
+For per-question diagnosis, create `historical-a100/` and `colab-l4/` under a comparison root. Each contains `rollouts.jsonl` and its batch output at `batch-reproduction/report.json`:
 
 ```bash
-git status --short --branch
-git diff
-# Stage the particular code / new documentation files reviewed for this commit.
-git add research/workflow.md
-git commit -m "Add a concrete experiment workflow guide"
-git push -u origin HEAD
+python3 -B research/diagnose_batch_replays.py \
+  --root PATH_TO_COMPARISON_ROOT \
+  --output artifacts/batch-diagnosis-NEW
 ```
 
-## Shared progress reporting
+Generate a code-only notebook on demand. It reads an existing cache in the target runtime, verifies its hash/reference behavior and runs source separately from an existing checkout:
 
-Update [EXPERIMENT_REGISTRY.md](EXPERIMENT_REGISTRY.md) after each substantive experiment. Record the experimental stage rather than a general label such as “done.” Use `designed`, `implemented`, `screened`, `online-tested`, `confirmed`, or `stopped`; record independent review separately.
+```bash
+python3 -B scripts/build_batch_screen_notebook.py \
+  --report PATH_TO_BATCH_REPORT/report.json \
+  --rollouts artifacts/EXISTING_RUN/rollouts.jsonl \
+  --output artifacts/batch-reproduction.ipynb
+```
 
-A status entry must identify the question, method, matched controls, data/runtime, observed result, limitations, evidence and next decision. A completed implementation and a measured improvement are separate outcomes. Authors/contributors may be attributed by name; explanations should describe the project and evidence rather than a contributor’s personal workspace or chat history.
+Optional diagnostics use the same original run directory. The headroom script uses future information only as an explicitly labeled oracle; label sensitivity requires the matching review file:
 
-**Example — DEV-002 (recorded result)**
+```bash
+python3 -B research/analyze_saved_headroom.py \
+  --run-dir PATH_TO_RUN --output artifacts/headroom-NEW.json
+python3 -B research/replay_review_sensitivity.py \
+  --run-dir PATH_TO_COLAB_RUN --review research/scorer_review.json \
+  --output artifacts/first-mix-sensitivity-NEW.json
+```
 
-| Field | Project record |
+## 5. Diagnose and decide
+
+| Finding | Decision |
 | --- | --- |
-| Stage | Development replay screen completed; online training not started. |
-| Method and controls | Batch-first Beta-Bernoulli uncertainty allocation; round-robin, random, no-cost ablation and cached fixed-8 reference. |
-| Data and execution | Existing 60-prompt, 960-answer Qwen2.5-Math-1.5B cache collected on Colab L4; primary CPU replay reproduced in that runtime. |
-| Observation | Final hidden-target Brier: 0.214466 for uncertainty versus 0.215503 for round-robin. The method is worse at the 50% token checkpoint; 20/25 paired rows meet the recorded budget-comparability rule. |
-| Evidence limit | Prediction diagnostics on reused development data. No demonstrated GRPO accuracy improvement or system speedup. |
-| Review and next decision | Team adjudication of scoring remains pending. Evaluate the training-value hypothesis before a larger online study. |
-| Evidence | [Protocol and results](batch-allocation-results.md); raw-cache/source hashes and traces are linked there. |
+| Data, label or accounting mismatch | Fix/version the measurement; rerun every affected arm. |
+| Allocation unchanged | Inspect score margins/support; revise or stop the mechanism. |
+| Benefits reverse across caches, budgets or labels | Keep exploratory; formulate a specific next hypothesis. |
+| Useful mechanism and credible learning-value hypothesis | Freeze a bounded training comparison and its endpoint. |
 
-A proposal belongs in its design section; an executed result belongs in its results section. Record failed and tied outcomes with the same fields. Keep temporary machine setup, authentication problems and conversation history out of research conclusions.
+This procedure does not block parallel research. A proxy improvement is supporting evidence, not proof of better learning; a weak proxy does not establish that every training-time adaptation is ineffective.
 
-## Experiment record template
+## 6. Test learning and confirm
 
-Copy into `research/experiments/DEV-003-<name>.md` and fill the design first.
+The adaptive-versus-fixed-8 training runner is not yet implemented. It needs variable-size groups, within-group advantages, explicit prompt/completion loss weighting, checkpoint persistence and accuracy evaluation. Verify parity with fixed-8 on identical eight-answer inputs.
 
-```markdown
-# DEV-003: <one concrete hypothesis>
-Date / owner / predecessor:
-Stage: designed / implemented / screened / online-tested / confirmed / stopped
+Each arm collects subsequent answers from its own changing policy. Match initialization, scorer, optimizer, data and cumulative-token checkpoints. Log discarded/optimized tokens, update count, time and memory. Use a non-ceiling development evaluation; freeze the method before evaluating questions unused in development.
 
-## Design
-Failure being addressed and proposed mechanism:
-Changed component and comparison environment:
-Baseline / candidate / matched controls:
-Primary metric, compute checkpoints and advancement/stop criterion:
-Token/wall-time ceilings and overhead accounting:
-Model / scorer / generation settings:
-Fitting / development / confirmation manifests and seed roles:
+## What belongs in Git
 
-## Verification and execution
-Source commit + local patch, source/scorer/input hashes:
-Exact command and new output directory:
-Tests passed / skipped; leakage and baseline-parity checks:
-Hardware, raw-artifact locations, actual generated/optimized tokens and time:
-
-## Results and decision
-Every arm and declared checkpoint:
-Same-state changes, budget comparability, scoring sensitivity:
-Training accuracy if optimizer updates were run:
-Supported conclusion and unresolved limitations:
-Advance / revise / stop / inconclusive; concrete next action:
-Registry/evidence links; local commit / remote branch / PR status:
-```
+Commit reviewable source/tests, these guides, small reproducibility inputs and compact numerical summaries. Keep raw caches, full action traces, generated CSV/JSON reports, source-packed cells/notebooks and session logs under ignored `artifacts/` or a separate shared artifact location. Record hashes and reproduction commands. File extension alone does not determine repository suitability.
