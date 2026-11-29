@@ -171,7 +171,7 @@ def dispatch(actions, estimates, arm, slots):
     return sorted((action for action in actions if action.key in estimates), key=rank)[:slots]
 
 
-def simulate(order, reveal, estimates, plan, arm):
+def simulate(order, reveal, estimates, plan, arm, *, selector=None):
     """The only cache access is reveal(prompt_id, count) after reserving a dispatch."""
     reserve = CHUNK * plan["max_new_tokens"]
     remaining = list(range(len(order)))
@@ -197,7 +197,11 @@ def simulate(order, reveal, estimates, plan, arm):
             actions = [Action(position) for position in remaining[:plan["width"]]]
             actions.extend(Action(position, len(prefix), prefix[0][1], token_count(prefix))
                            for position, prefix in active.items())
-            chosen = dispatch(actions, estimates, arm, slots)
+            chosen = dispatch(actions, estimates, arm, slots) if selector is None else selector(tuple(actions), slots)
+            if selector is not None and (not chosen and any(a.key in estimates for a in actions)
+                    or len(chosen) > slots or len(set(chosen)) != len(chosen)
+                    or any(action not in actions or action.key not in estimates for action in chosen)):
+                raise ValueError("Selector returned invalid, duplicate, or unsupported actions")
             if not chosen:
                 break
             record = {"reserved_tokens": reserve * len(chosen), "actions": [],
