@@ -1,0 +1,1199 @@
+{
+  "protocol": {
+    "version": "dev007-fixed-group-learning-v1",
+    "development_only": true,
+    "group_sizes": [
+      4,
+      8,
+      16
+    ],
+    "arm_order": [
+      16,
+      8,
+      4
+    ],
+    "split_seed": 4291,
+    "initialization_seed": 83,
+    "rollout_seed": 2099,
+    "answer_cap": 384,
+    "generation_microbatch": 4,
+    "responses_per_update": 16,
+    "training_token_limit_per_arm": 20480,
+    "total_generated_token_limit": 159744,
+    "comparison_wall_seconds": 3000,
+    "minimum_evaluation_questions": 64,
+    "maximum_relative_spend_gap": 0.1,
+    "minimum_extra_correct_questions": 4,
+    "one_sided_exact_p_limit": 0.025,
+    "maximum_training_time_ratio": 1.1,
+    "seeds": 1,
+    "independent_scorer_adjudication": "pending",
+    "promotion_allowed": false,
+    "scorer": "final-answer-v2",
+    "scorer_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5"
+  },
+  "profile": "lora_fp32",
+  "learning_rate": 0.0001,
+  "dataset_sha256": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f",
+  "preflight_sha256": "847400768b9402e0c78b465368bf9662d377a57da2571a4f20b06747efc24183",
+  "exclusions_sha256": "e73c8ce796a3d409fcae5aa09f902bfa80f67e7bf891ee3ac92e88f5272932f4",
+  "splits": {
+    "training": [
+      {
+        "prompt_id": "math-algebra-train-982",
+        "level": "Level 3",
+        "problem_sha256": "4db52866c159ddcdb89f5809c4228138552f6d28469001599644266ef1c6a49e",
+        "gold_sha256": "687f5e475cbdfc4d637cc19369c8e0ba4731aadb1b01002c1f1342f1f8c93131"
+      },
+      {
+        "prompt_id": "math-algebra-train-1465",
+        "level": "Level 5",
+        "problem_sha256": "8b8c43023452afe013f53e3470ecf3843d1d95537b6970c8622fb02b3cf456bb",
+        "gold_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+        "prompt_id": "math-algebra-train-154",
+        "level": "Level 4",
+        "problem_sha256": "bc5b37534c3ebc463a97c56d40139828d0d51c355b41c9d7b7e284ff99018756",
+        "gold_sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+      },
+      {
+        "prompt_id": "math-algebra-train-998",
+        "level": "Level 4",
+        "problem_sha256": "0e57f5adf29c4ddfdd69a0819c8f201119a42bbeaa83fd81e48d5f6b487c469c",
+        "gold_sha256": "42f0bec3310ddd8a55e8d62817337ca49c55a898c14ab073d07c16dee24d73d4"
+      },
+      {
+        "prompt_id": "math-algebra-train-551",
+        "level": "Level 4",
+        "problem_sha256": "720ac225be917824a2e7de279e14875013ece21563f6552703e78631ad291658",
+        "gold_sha256": "88e4b0887a42e385ba7aae4165ad75cf680d0651d2ac7e6375a48ec656f8bd79"
+      },
+      {
+        "prompt_id": "math-algebra-train-792",
+        "level": "Level 5",
+        "problem_sha256": "7f35e48132a15b5d135fe79308d1b99d6da4e54d18f6ce8d8899c96a87b4e140",
+        "gold_sha256": "ed0ace549e61a620b6acd43f2a84233dc2b3097e73f8affd694a596f598c92db"
+      },
+      {
+        "prompt_id": "math-algebra-train-1339",
+        "level": "Level 4",
+        "problem_sha256": "14581888986fa061e959e7cfd33267ddf3955ab9280dbe588e0b99825d8feba8",
+        "gold_sha256": "e7e9536310cdba7ff948771f791cefe32f99b73c608778c9660db79e4926e9f9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1520",
+        "level": "Level 3",
+        "problem_sha256": "0eab7478a43b66b0836ab73da107069e70a704f469582faffbec06a594debc67",
+        "gold_sha256": "2b4100dc7898d51857e4259837598bbf62eb8d20d705360ff32743b890dda7be"
+      },
+      {
+        "prompt_id": "math-algebra-train-777",
+        "level": "Level 4",
+        "problem_sha256": "5966f09c19deaf522b26d03ff37a0472a4a814b4d820a0884020aacca0732cf7",
+        "gold_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+        "prompt_id": "math-algebra-train-49",
+        "level": "Level 3",
+        "problem_sha256": "eb1d82c66f2acf9ad8918a5d4467df0492e9b0090732cf3b1e5ec5bee7d3cf7d",
+        "gold_sha256": "28864ea4b5868a84aca319cd5e15262c32056d5279e2f3ac02861fa3932ea725"
+      },
+      {
+        "prompt_id": "math-algebra-train-1278",
+        "level": "Level 3",
+        "problem_sha256": "96c6845878c82522ca90bfaabfa28ae8e21ef9f055e872c314557aff85956502",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-1512",
+        "level": "Level 4",
+        "problem_sha256": "a5f773f67e148d215187d97df37499a97816377d5b078ff641b7486c4ee36235",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1107",
+        "level": "Level 4",
+        "problem_sha256": "47de57ba8938358806d1872d2148a899e71efc072d525bbec10be7692b98bf8f",
+        "gold_sha256": "5ef1059a76b4b08e3317a7d3016adad8b5563c92225a9103fbb6c24c3385f0fa"
+      },
+      {
+        "prompt_id": "math-algebra-train-815",
+        "level": "Level 5",
+        "problem_sha256": "b2615db5fdae3be921f4ec342d3aec70b2a219e80527fe85d412a061c5ccb33b",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+        "prompt_id": "math-algebra-train-663",
+        "level": "Level 5",
+        "problem_sha256": "388d8462116d17c1603093f2e79b178ebee8757a2e0e75126b6f9003fe3e3802",
+        "gold_sha256": "cc99df3c22bea6a56e32bee4d93672eed446a2f82d103cb6849c6526881db27f"
+      },
+      {
+        "prompt_id": "math-algebra-train-1102",
+        "level": "Level 4",
+        "problem_sha256": "edc9a2f214ef49a7f43d97837fb8709d6f3c57e5decc0cde3aa673f54f45bfda",
+        "gold_sha256": "3ab5029acc658b86fbe455e882258974aab5edfabbb30d8f0e86edd08d7ed90f"
+      },
+      {
+        "prompt_id": "math-algebra-train-964",
+        "level": "Level 3",
+        "problem_sha256": "43d5053d5eee35a249377bcea2a5883384ed04d307a020c780ec3713b0d44521",
+        "gold_sha256": "d3471dcc109cd382f5e09a64253c2219958b5f8f07371fba48ac81fed97bb18a"
+      },
+      {
+        "prompt_id": "math-algebra-train-320",
+        "level": "Level 3",
+        "problem_sha256": "ee91f15b9e3e4b552acac38b93cfabb62816cda7cb5a5d1e2d247f83b502d1c6",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-1217",
+        "level": "Level 5",
+        "problem_sha256": "55d8db3cbddc62671f839cf6b8a3c09085a07d737ba50ffec3b86dafe6eab1ad",
+        "gold_sha256": "0b918943df0962bc7a1824c0555a389347b4febdc7cf9d1254406d80ce44e3f9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1437",
+        "level": "Level 4",
+        "problem_sha256": "a32eab2539b677acda30ebd84075e651bb8c9221efb2d3a3da970a19b3dd3758",
+        "gold_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+      },
+      {
+        "prompt_id": "math-algebra-train-1198",
+        "level": "Level 4",
+        "problem_sha256": "a856b2d9d15da8512816293d72d61d0f32ebf56c602414cc06e0dfc251eff6d3",
+        "gold_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+      },
+      {
+        "prompt_id": "math-algebra-train-1252",
+        "level": "Level 3",
+        "problem_sha256": "ddeec636a4264934cb497ce02c9df1bbadd46f2a77ddb8a18e6274b5cc2dfeb6",
+        "gold_sha256": "004a9e0878ff83e6b91f50d50dad439d2065c6cbb0d20f1f328b2fd75e085d6a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1093",
+        "level": "Level 5",
+        "problem_sha256": "62297714d3561a0ee017e30b63e11e89e9c1186446a6ce0c0da685145bb3a523",
+        "gold_sha256": "83cf8b609de60036a8277bd0e96135751bbc07eb234256d4b65b893360651bf2"
+      },
+      {
+        "prompt_id": "math-algebra-train-611",
+        "level": "Level 5",
+        "problem_sha256": "94de9ed7aa053b56b1a7100eca7c44ebeb0c01bfeac9403e15d958527ad8e66a",
+        "gold_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+      },
+      {
+        "prompt_id": "math-algebra-train-1414",
+        "level": "Level 4",
+        "problem_sha256": "4f3af73e46339ea2605876a5e7ebfc847ffcd8cb07b15dfa17dbf750a4ecd900",
+        "gold_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      },
+      {
+        "prompt_id": "math-algebra-train-323",
+        "level": "Level 3",
+        "problem_sha256": "dc9fd2a7b770bf72254fce4f90ee06aa28ecad085a526050fa9596b8cd3598d9",
+        "gold_sha256": "2747b7c718564ba5f066f0523b03e17f6a496b06851333d2d59ab6d863225848"
+      },
+      {
+        "prompt_id": "math-algebra-train-223",
+        "level": "Level 4",
+        "problem_sha256": "8c1d40e9a2845ead8da3b030ea82ceb1e7a2fe1283920b0897d57e60ab513f5b",
+        "gold_sha256": "08c93ec5febd48a904c6f2cb2506ca925c5667dbd4ef25b472d2565a1f0e8e59"
+      },
+      {
+        "prompt_id": "math-algebra-train-501",
+        "level": "Level 5",
+        "problem_sha256": "762fef297100bc106c930c036ca1870675bdc87a2a7e541e74b388887838838d",
+        "gold_sha256": "a9bb0c6a1c139f97be6ac776b930d570c80a1befacd72d22097531f868e9e4b9"
+      },
+      {
+        "prompt_id": "math-algebra-train-356",
+        "level": "Level 5",
+        "problem_sha256": "027fa833022a6b5b2f781617d1bb5dee8b79b0c847cfa1465900d11148203bef",
+        "gold_sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+      },
+      {
+        "prompt_id": "math-algebra-train-973",
+        "level": "Level 5",
+        "problem_sha256": "568bf3e6fd1081d2bf820254ba0a72d9860e7cf1b29d6c534bf88794e9e2ea48",
+        "gold_sha256": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b"
+      },
+      {
+        "prompt_id": "math-algebra-train-200",
+        "level": "Level 4",
+        "problem_sha256": "3a9a8908979a7373dce872a7ca7351a18c08e12931d61b653e67ec6547fc9f6e",
+        "gold_sha256": "cd70bea023f752a0564abb6ed08d42c1440f2e33e29914e55e0be1595e24f45a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1146",
+        "level": "Level 4",
+        "problem_sha256": "935a6afbef72dba88c9616bc6d2de3320e3d5e148a1c63242cc12e2a9ad2767a",
+        "gold_sha256": "dbae772db29058a88f9bd830e957c695347c41b6162a7eb9a9ea13def34be56b"
+      },
+      {
+        "prompt_id": "math-algebra-train-201",
+        "level": "Level 5",
+        "problem_sha256": "569fcac53b78d6d96b9b65d9b5ad9eaa80b38c38a0213ee99b4fdc583dabd0da",
+        "gold_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278"
+      },
+      {
+        "prompt_id": "math-algebra-train-467",
+        "level": "Level 4",
+        "problem_sha256": "b7bc4f51a3fdbd631ccf13aab6953d6005f150d188c503acfdbc1381c1ec3add",
+        "gold_sha256": "239f55d6193ade085ecffd6e9227da596230105cf5d2e3786d234d4292684dd0"
+      },
+      {
+        "prompt_id": "math-algebra-train-1583",
+        "level": "Level 5",
+        "problem_sha256": "4b7e175cb248ad18787a1c1389ffaede0b6fdece25527f7bc1450d290a100dfc",
+        "gold_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+        "prompt_id": "math-algebra-train-1628",
+        "level": "Level 5",
+        "problem_sha256": "687639e8188c4741e5e687a8310e0fd1969489bc9ca92b9675f6ac5c8c9840d7",
+        "gold_sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+      },
+      {
+        "prompt_id": "math-algebra-train-39",
+        "level": "Level 3",
+        "problem_sha256": "a5af52bf5ecdd0800031a0f83f4b86bfc9a1ffdd33b495500bf636cbe42dfc08",
+        "gold_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1428",
+        "level": "Level 4",
+        "problem_sha256": "3e9721792d083c0c38e1caebbdc7bbf27ce84012b8e12da5e603e0c7e7f0a6e9",
+        "gold_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+        "prompt_id": "math-algebra-train-460",
+        "level": "Level 3",
+        "problem_sha256": "996536a580f7cf6db4a75ad9f6c059a0aebed4231eff7b6f50013e408fe75065",
+        "gold_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+        "prompt_id": "math-algebra-train-385",
+        "level": "Level 4",
+        "problem_sha256": "a808ec2facf3770af85d213b9cfa9c145386c149b672d32943c4d6721d3ded55",
+        "gold_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1462",
+        "level": "Level 5",
+        "problem_sha256": "5bde4ffb42c1097481622241c2b19d59a23d7d4386cc1f5831c826e0c9a99bcc",
+        "gold_sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+      },
+      {
+        "prompt_id": "math-algebra-train-375",
+        "level": "Level 5",
+        "problem_sha256": "14ccaedef5962712d3dfd006acc675550f8d6589495a682dce91a9ff8bcab65d",
+        "gold_sha256": "7d0297917a95464ad9dc7ad78a2434ac0e8dbdfbb8044e9912ef444555835a0b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1221",
+        "level": "Level 4",
+        "problem_sha256": "adad3c6fd4e3eda2590ec36a54fd36dbcff288ad3540baf0f7f4d6b4ee2dd7c1",
+        "gold_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      },
+      {
+        "prompt_id": "math-algebra-train-469",
+        "level": "Level 4",
+        "problem_sha256": "69c5f6bb149f3516c7b7afae09c531391148f67ed210697b17ecf39be0b264bf",
+        "gold_sha256": "2afb3f01378b3c26bd87a72e27299ae8011a3c0b743d58aa931ff030e4a0cda6"
+      },
+      {
+        "prompt_id": "math-algebra-train-1285",
+        "level": "Level 3",
+        "problem_sha256": "d41bf13f66fb0add9dd45dfcdcd260a38f4ff0514bfcb2025a76fc7ca20a36da",
+        "gold_sha256": "37ad0b9c1cf53caa5b02c86e63aa496ab78d6a61f6ddeb225e80832b5b649d94"
+      },
+      {
+        "prompt_id": "math-algebra-train-1113",
+        "level": "Level 4",
+        "problem_sha256": "453da16fe235af628b5e671fcef9717e375fd5e8a6bf09039c139cf7bb916183",
+        "gold_sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443"
+      },
+      {
+        "prompt_id": "math-algebra-train-1429",
+        "level": "Level 3",
+        "problem_sha256": "d84c19b242e68de52597e927f38035347610020df86881da42e866c8701359d9",
+        "gold_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "prompt_id": "math-algebra-train-276",
+        "level": "Level 3",
+        "problem_sha256": "36426a0fa8c209df42f68c54001bf273ac072e136ca876863d640db3b78f689f",
+        "gold_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+      },
+      {
+        "prompt_id": "math-algebra-train-1143",
+        "level": "Level 3",
+        "problem_sha256": "879023d2ae851fe7b4588fa88e9e04e1f2e32484406e32ed89f3e5a4d20098cb",
+        "gold_sha256": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61"
+      },
+      {
+        "prompt_id": "math-algebra-train-1737",
+        "level": "Level 3",
+        "problem_sha256": "8766899d92b384c24ed10cce2f91ab4ced92f63c83cc0b063a4e98d3d438a040",
+        "gold_sha256": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767"
+      },
+      {
+        "prompt_id": "math-algebra-train-1370",
+        "level": "Level 4",
+        "problem_sha256": "2cca21bf344b502e6fe8d4827dc3e19a007d69a63ccb6f9cfb816d51f1f3edfb",
+        "gold_sha256": "3a1dfb05d7257530e6349233688c3e121945c5de50f1273a7620537755d61e45"
+      },
+      {
+        "prompt_id": "math-algebra-train-789",
+        "level": "Level 4",
+        "problem_sha256": "55a364faf7ac810b5ec234d00fdaf5fd8e2d0679c86f562a1464e954fc047f49",
+        "gold_sha256": "37aa1ccf80e481832b2db282d4d4f895ee1e31219b7d0f6aee8dc8968828341b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1236",
+        "level": "Level 3",
+        "problem_sha256": "5582bc643196d268bb7c90825eb24cb7a9d340c703389d45382600d329e624dc",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1405",
+        "level": "Level 5",
+        "problem_sha256": "4516aca1491721a3216419f123e1e7e8abfe14656c31ea7ee93782e79cc3f791",
+        "gold_sha256": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b"
+      },
+      {
+        "prompt_id": "math-algebra-train-446",
+        "level": "Level 4",
+        "problem_sha256": "f817d467580f7a6e976a8e29ad60c1b6e59070c700b60942127bb26ca4249592",
+        "gold_sha256": "6879c1ab53111229749a5bf2e2dcb32f1d18c9b0fca98559dd3b5c0a63d873c9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1552",
+        "level": "Level 5",
+        "problem_sha256": "523f034106734fabd0fc459af26c810b82a7169ebc8684054b30ba5680f4983a",
+        "gold_sha256": "6aeecb4a89370d5492df95114a7e1f51f5f4a114968f4d46bb5b229b4d0363bb"
+      },
+      {
+        "prompt_id": "math-algebra-train-299",
+        "level": "Level 3",
+        "problem_sha256": "2727d5ef3d5694e7d8dc3327661aa89a36e989b536f4122412c70bc999f5d043",
+        "gold_sha256": "ad5f9478d603fe97eae2bbff07f76fe7f18610343b5f3bc8e00945ee51b30d2c"
+      },
+      {
+        "prompt_id": "math-algebra-train-199",
+        "level": "Level 4",
+        "problem_sha256": "d884a37e307126633d78642056d78bc360189fbcf4da5726f972053cc9c2d0b9",
+        "gold_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+      },
+      {
+        "prompt_id": "math-algebra-train-639",
+        "level": "Level 4",
+        "problem_sha256": "464e57278ba74c72f7d4f1b8c25c16f2783ff7336c1d338339a174c4b4766609",
+        "gold_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+        "prompt_id": "math-algebra-train-222",
+        "level": "Level 4",
+        "problem_sha256": "936bd0a5d5d4315c38cc542a0ad42c14c6dd1c2089ba9b31758783354a99da3d",
+        "gold_sha256": "ccfa4e38a3486672bd721de80d56fb6d4bf3e1af021d144991570b072a914c73"
+      },
+      {
+        "prompt_id": "math-algebra-train-1170",
+        "level": "Level 4",
+        "problem_sha256": "93a71aa68751aea4a5d5359a47fbef77a5d2691c02bd5bed36ea6b48f8163a3b",
+        "gold_sha256": "e5255b4c1f57ec8cb7c5c3d025566196e7322ea4c8cad37bae457a9c089be8a9"
+      },
+      {
+        "prompt_id": "math-algebra-train-822",
+        "level": "Level 5",
+        "problem_sha256": "07f6f8f88992a6d8e123813f6ddddccf52812ec0b6c800a8191d7320644ddd51",
+        "gold_sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+      },
+      {
+        "prompt_id": "math-algebra-train-536",
+        "level": "Level 5",
+        "problem_sha256": "2f916e2987f159461035a7ef16fb81ad78ebc6ffb0116b105dd2d89cdd3fc670",
+        "gold_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-85",
+        "level": "Level 4",
+        "problem_sha256": "7983f089e9b9fbeb45daa47d8103410ebfd1d9818fe383a6fe980f399ff0d42a",
+        "gold_sha256": "aae649f4454bb7ff87637449b17f271335974bcf4573dd88b1b1b261d6a34581"
+      },
+      {
+        "prompt_id": "math-algebra-train-1725",
+        "level": "Level 5",
+        "problem_sha256": "4557c5d18811356ea33352ac5300a57d359cf28b7d55d97f9911f07996676b41",
+        "gold_sha256": "628eee823448ed34c634b578436a53dcbb6559f18b696db721fb25ab0aa1fb4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1110",
+        "level": "Level 3",
+        "problem_sha256": "99e59c3ea3a6f7bf6d885c516f487f4074c56a5c0e177f1fcecc19e32118b9fb",
+        "gold_sha256": "5966abd0cbfc86f98a186531b2b4ee5f6e910120ce13222f98207203dfc9a9a2"
+      },
+      {
+        "prompt_id": "math-algebra-train-102",
+        "level": "Level 4",
+        "problem_sha256": "abd98c46bd27c79f0c5c3e225f15264c2e719cc7c8faed2dd4aa6593aefd9ea3",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1193",
+        "level": "Level 3",
+        "problem_sha256": "1d9087d984c8b2dbbafb5e7be1fad3eef4b67c7820c5a85cd5a3f846099c7f14",
+        "gold_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+      },
+      {
+        "prompt_id": "math-algebra-train-627",
+        "level": "Level 3",
+        "problem_sha256": "04f58b79420c4d16fb32e75bd975657bcb46a8a3994d01e2858cadf18c06e296",
+        "gold_sha256": "6092718b1c9d6a675a7f5a3c33e7eaff59624e36be081d2990af684fe3cd754e"
+      },
+      {
+        "prompt_id": "math-algebra-train-665",
+        "level": "Level 5",
+        "problem_sha256": "1fa46118fd083dde04e947106ed1e167ebaa4d30c308c5d1e950d0171a7153e2",
+        "gold_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      },
+      {
+        "prompt_id": "math-algebra-train-626",
+        "level": "Level 4",
+        "problem_sha256": "c73315a7df2efcf7d4e089967aacd9de7fb0418836d6f9bdbd2e211c68ee87f7",
+        "gold_sha256": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1454",
+        "level": "Level 4",
+        "problem_sha256": "11535d5676da72448cc55e31a398871ec5ceb2474db3b35c88b4c1507b9607a9",
+        "gold_sha256": "524b2d27a1e7fbc3a1614fa661e2dcad68462352feeb8bf633deaccfb8aa84f3"
+      },
+      {
+        "prompt_id": "math-algebra-train-1402",
+        "level": "Level 5",
+        "problem_sha256": "875082cb44481a612a347d2146f143541fcb4fc7d62b2751186f0a8538089af5",
+        "gold_sha256": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48"
+      },
+      {
+        "prompt_id": "math-algebra-train-41",
+        "level": "Level 3",
+        "problem_sha256": "5664f1c199ef30e2b10465ad680e5271e72fb1c92eff22877fd9c690e250ba9c",
+        "gold_sha256": "811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c"
+      },
+      {
+        "prompt_id": "math-algebra-train-87",
+        "level": "Level 5",
+        "problem_sha256": "614d98a9fc488b363e153a2eb3531ed41df3eaca57ffbfd5a4113c7a7001245c",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-497",
+        "level": "Level 4",
+        "problem_sha256": "0f0e01c78d771e0f75e99dcacb73185fabc5a013a4a33a52327f4bfeeb3b534f",
+        "gold_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+      },
+      {
+        "prompt_id": "math-algebra-train-929",
+        "level": "Level 4",
+        "problem_sha256": "a9f009dce2da9607daf53abc08b3cf1445fee7bc42745e5d7a7e4cb6a26c5e7e",
+        "gold_sha256": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf"
+      },
+      {
+        "prompt_id": "math-algebra-train-1588",
+        "level": "Level 3",
+        "problem_sha256": "837d80179a400f6381ec68b50685f6172532836a2d96972bd3b88e91c382ddc5",
+        "gold_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+        "prompt_id": "math-algebra-train-907",
+        "level": "Level 5",
+        "problem_sha256": "5af5554290f3592c0aea2efab8866f27548e1a60b0a30a86bf7fc8bcc50bbce5",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-736",
+        "level": "Level 4",
+        "problem_sha256": "3fbecc8aa302fba5482f93ff58a71623eb3d34a516e1de905e9c572d8d69cbf8",
+        "gold_sha256": "377adeb4cd4096adc7ca64b533938cffc6294a9b3534f883b2336a26252cda9a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1139",
+        "level": "Level 4",
+        "problem_sha256": "c730bd494a1ede6499d6d063e0c47bb0e5a56b9d024848bc4d422ee744b0c835",
+        "gold_sha256": "0e6523810856a138a75dec70a9cf3778a5c70b83ac915f22c33f05db97cb3e68"
+      },
+      {
+        "prompt_id": "math-algebra-train-231",
+        "level": "Level 4",
+        "problem_sha256": "92858e264d15947885a2ddbdaf4c84a5c7a60e8cccb36644b838664abb215e8f",
+        "gold_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+      },
+      {
+        "prompt_id": "math-algebra-train-461",
+        "level": "Level 3",
+        "problem_sha256": "2b63cd177409c24e1d6727d9f4fb37127a103d7d1c020bdd416e6e991acd8564",
+        "gold_sha256": "a45c41c7c8170583b223628d524b905ea075618ece8b26f6799d4bd93b18fc00"
+      },
+      {
+        "prompt_id": "math-algebra-train-671",
+        "level": "Level 4",
+        "problem_sha256": "254e8e6974e7c8ac5df03f7a4c20c3620f5623be107e3cafe3e9016c7694baf5",
+        "gold_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+      },
+      {
+        "prompt_id": "math-algebra-train-852",
+        "level": "Level 5",
+        "problem_sha256": "1e12579a7bc135a9abcfd372c2ebfd2f97a8921998a5ad393057a8203a513f67",
+        "gold_sha256": "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389"
+      },
+      {
+        "prompt_id": "math-algebra-train-897",
+        "level": "Level 3",
+        "problem_sha256": "12818ada6b158c77d590bec8d7dd3eaac9be46e24fcf87be5aa6dcfb47f20e80",
+        "gold_sha256": "cf3bae39dd692048a8bf961182e6a34dfd323eeb0748e162eaf055107f1cb873"
+      },
+      {
+        "prompt_id": "math-algebra-train-1487",
+        "level": "Level 5",
+        "problem_sha256": "88e490108d56a06f8a21c0224a84855118dcd5a0c3830f54c6641a9f237f9bd4",
+        "gold_sha256": "9537f32ec7599e1ae953af6c9f929fe747ff9dadf79a9beff1f304c550173011"
+      },
+      {
+        "prompt_id": "math-algebra-train-1675",
+        "level": "Level 4",
+        "problem_sha256": "5e303e2c0f7553ac4a39d9ec0a12568fc8e9e589dd4fbb531caa4fe7c6a9e477",
+        "gold_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-80",
+        "level": "Level 5",
+        "problem_sha256": "4fdb0082cbd526f97eae2af932ea889808ead29ac1ef3e8adecc90280bfe58f6",
+        "gold_sha256": "10eca8e29ca8d113f346b2782ff4440401f6242b1bb8dc87be6d62af987d28e9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1486",
+        "level": "Level 5",
+        "problem_sha256": "20ca80bc798e9ddaa524fec39351836fe96e5af190ffeab27e41433b1df0ab02",
+        "gold_sha256": "f09c8199cf272a3b1d68029c333e77e13983f724f4a3a69059ae9910747a4b0e"
+      },
+      {
+        "prompt_id": "math-algebra-train-871",
+        "level": "Level 5",
+        "problem_sha256": "a8c4c8509606c3d116e85a87b324e8e4a648c132f5603e1b423bba53a180e067",
+        "gold_sha256": "c429d407c3451cda3d4ba4291bea23cfaa2f581192f6873c0fec7f873a105bf7"
+      },
+      {
+        "prompt_id": "math-algebra-train-539",
+        "level": "Level 5",
+        "problem_sha256": "d3c7c8cf12f26fd77bb40851a3e201ff1d304ea64b01bd819e06537cb838c174",
+        "gold_sha256": "0a2d5c0e35e040cccca81df2b15f0bfd66a618b31f55d7f0eaf49be43e7d98ea"
+      },
+      {
+        "prompt_id": "math-algebra-train-1720",
+        "level": "Level 5",
+        "problem_sha256": "aacee4db7b9792f98133b018895fd4e4dd4c8e97d5c1d9a7ba901ceb9aaa3d59",
+        "gold_sha256": "e888a676e1926d0c08b5f11fb9116df58b62604b05846f39f8d6fc4dd0ba31f1"
+      },
+      {
+        "prompt_id": "math-algebra-train-581",
+        "level": "Level 5",
+        "problem_sha256": "f1e2d89914175007796e4db0db4d2a4ce22090fc0cb8cdd80d2dc6092127a290",
+        "gold_sha256": "03b26944890929ff751653acb2f2af795cee38f937f379f52ed654a68ce91216"
+      },
+      {
+        "prompt_id": "math-algebra-train-304",
+        "level": "Level 4",
+        "problem_sha256": "9ac3c936b5c4082d3b8277a286fba414fda33b558f3ec2d12ad699b8b1b74a3f",
+        "gold_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      },
+      {
+        "prompt_id": "math-algebra-train-1699",
+        "level": "Level 5",
+        "problem_sha256": "62dcfb4b6f1fa1427125d96822e42bde45a6a26fb98645438bfc5fa9b44fb2e7",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-992",
+        "level": "Level 5",
+        "problem_sha256": "c347e18d043b176c7dc360229e40c6095d9767ef14baa71dbda6a8dc532137e7",
+        "gold_sha256": "cf3bae39dd692048a8bf961182e6a34dfd323eeb0748e162eaf055107f1cb873"
+      },
+      {
+        "prompt_id": "math-algebra-train-271",
+        "level": "Level 5",
+        "problem_sha256": "c527e5b7207bd69a469ce5f1a72eb15d4ca9ede4a193d56a6d5250726d2b9ce1",
+        "gold_sha256": "0a2d643bfd24a028cd236e76575d828424ccffbfa47392bd09d8ca9dc85e2f8d"
+      },
+      {
+        "prompt_id": "math-algebra-train-512",
+        "level": "Level 5",
+        "problem_sha256": "f1fb152479c682269f943f40890860da3676423a1b2a36d431e0c6cc2c784e92",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-1731",
+        "level": "Level 5",
+        "problem_sha256": "0fb5a10fd73b5274822bed6e8a8fcfc5575193ce110d4200b081deb1cbff8d10",
+        "gold_sha256": "455ac0afc0741e7e4055f125491ddce08a7aba4001c2627562b8b09604ee86b9"
+      },
+      {
+        "prompt_id": "math-algebra-train-155",
+        "level": "Level 4",
+        "problem_sha256": "57b64cb4f8206e1f2160148cdc50c53d7f12b620ad0e3e0603dd8bb7aa2a87e7",
+        "gold_sha256": "e5e0093f285a4fb94c3fcc2ad7fd04edd10d429ccda87a9aa5e4718efadf182e"
+      },
+      {
+        "prompt_id": "math-algebra-train-1320",
+        "level": "Level 3",
+        "problem_sha256": "7647cd4c007c72099a9a7a5576ed4491e1d5dfb5af2f44e4578c8c6a3a3981bc",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+        "prompt_id": "math-algebra-train-425",
+        "level": "Level 3",
+        "problem_sha256": "72d0c7c26559d430590d04aa59eea2ac4ac6105f8a24aaa68c5ae0c0fff24a2b",
+        "gold_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+      },
+      {
+        "prompt_id": "math-algebra-train-1276",
+        "level": "Level 5",
+        "problem_sha256": "efbc48c2bf54bb8f8da088fd81273ff403dadd98619a68b0ec991481e34a0f18",
+        "gold_sha256": "22adcd6063c4819c5118ed097cf9e0bb2beca56cfca0f1f4b4d5d2069e19a260"
+      },
+      {
+        "prompt_id": "math-algebra-train-518",
+        "level": "Level 4",
+        "problem_sha256": "2cc99e286bbc43ef0f1f6e7d9d4d1ed8e83b3a94795deb50f822aadced897827",
+        "gold_sha256": "b900157bbe25716350bad94e08a998142ee8173938aa973e690f408d20df6ecb"
+      },
+      {
+        "prompt_id": "math-algebra-train-1643",
+        "level": "Level 5",
+        "problem_sha256": "e3fa58d717e90019e0163e28f5dead8918cfa577a992b6ddd5fb457847afce94",
+        "gold_sha256": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b"
+      },
+      {
+        "prompt_id": "math-algebra-train-47",
+        "level": "Level 4",
+        "problem_sha256": "f2f1f1695f55426e8374b90808bb8a6f74586d7ecb725b3e9e81ec95c1c6a05f",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1528",
+        "level": "Level 5",
+        "problem_sha256": "67a99232e93a0db566fdba6feba3cea3705dd05ca1288843888244f3a931c940",
+        "gold_sha256": "dabc4b1c58574fe898c4c218a0856669d55f817ee7df27b63c534892fd1fb5d9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1598",
+        "level": "Level 3",
+        "problem_sha256": "e903f66594febbddf0dafcf28dc993dfaeed128137d58fecdd7109fe66911498",
+        "gold_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1158",
+        "level": "Level 5",
+        "problem_sha256": "631e877c7a4795cb5fdc759989626fbe54d65bbad2c839f3ed320483defdba3c",
+        "gold_sha256": "f67cba930539e2d455fff8b73d9d77874208f1bf4b7f8ed53069b2312eacddd5"
+      },
+      {
+        "prompt_id": "math-algebra-train-269",
+        "level": "Level 4",
+        "problem_sha256": "68cf75439c0e73d9825d4ae18aafad934fb52321957e649a3b6e52f00412a62b",
+        "gold_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      },
+      {
+        "prompt_id": "math-algebra-train-370",
+        "level": "Level 4",
+        "problem_sha256": "a5b457bb586db085a9c1873162afa976d691d33d694c989f98f0434eac65381b",
+        "gold_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+        "prompt_id": "math-algebra-train-1676",
+        "level": "Level 5",
+        "problem_sha256": "604f1cd59e8a9f1bd83b903ddb0f8c051f8dc602e1bd8eb19f4384d424608928",
+        "gold_sha256": "8d8a46ceb9ba56b1d3f3e706d2038379483dfb8cb5eccb149531d29e775eaeda"
+      },
+      {
+        "prompt_id": "math-algebra-train-1537",
+        "level": "Level 3",
+        "problem_sha256": "804b4f601f4c7175c1d56193362572d1a160c88763a669656a63c3f452a43fcf",
+        "gold_sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+      },
+      {
+        "prompt_id": "math-algebra-train-16",
+        "level": "Level 5",
+        "problem_sha256": "444bfb075b70fc0a836d6ae336fbf82344032017aa9d76656db937be542f6c03",
+        "gold_sha256": "01df4876aa5d1a4b209f92141c871e8d1681140605c4795e798633a708ac5315"
+      },
+      {
+        "prompt_id": "math-algebra-train-1333",
+        "level": "Level 5",
+        "problem_sha256": "ff3c50eee5017c04d173f4f4b84ee8e00f5c4e3589e3853ef4409e09247db13c",
+        "gold_sha256": "811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c"
+      },
+      {
+        "prompt_id": "math-algebra-train-534",
+        "level": "Level 3",
+        "problem_sha256": "a5258ee547123874304807354b2cf3949b8313ccf63cdca6c5872829a87fe072",
+        "gold_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+      },
+      {
+        "prompt_id": "math-algebra-train-76",
+        "level": "Level 4",
+        "problem_sha256": "2db93a5d8353dc0e92d6692bd7cdd626f79418528b91684cca6d8eaa9e84a47e",
+        "gold_sha256": "ff519e5daaaec3a53438f1380fc37703f29b36ebe092f460890179e5e2651700"
+      },
+      {
+        "prompt_id": "math-algebra-train-873",
+        "level": "Level 5",
+        "problem_sha256": "63246bccac4ca53201eb517f0261a508e86c518a37d481a149c680c12e72f8af",
+        "gold_sha256": "bb668ca95563216088b98a62557fa1e26802563f3919ac78ae30533bb9ed422c"
+      },
+      {
+        "prompt_id": "math-algebra-train-1148",
+        "level": "Level 3",
+        "problem_sha256": "b158dad9e92c225d566bf3684cdba796812614fb157f60c2d1484e9f0f6fd805",
+        "gold_sha256": "7ed00270e394c3e190d18a977f5d0e1ed889bdc03a637e8fe35f00946841b0bf"
+      },
+      {
+        "prompt_id": "math-algebra-train-1032",
+        "level": "Level 5",
+        "problem_sha256": "bb9c12b9def2a69f669781127f56ed9ef1040df1cb6a35efecf17e51472f1138",
+        "gold_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+      },
+      {
+        "prompt_id": "math-algebra-train-1450",
+        "level": "Level 4",
+        "problem_sha256": "bec3932bda44e7014626fe47b6d59138304d164d308ae59bd1a748aa78097698",
+        "gold_sha256": "a5f558df943f3e011d9771cc875a6fbd2b3dfcd4129710ba54abee5cf950c07b"
+      },
+      {
+        "prompt_id": "math-algebra-train-306",
+        "level": "Level 5",
+        "problem_sha256": "5fdc7845f73e1baebc7f5a5357e59187a61a8c2d643f4dbb7185547a09b1adb0",
+        "gold_sha256": "6c012cfd4706cee7eafbc79a694cdf8a69dc77f9998cf34bd493691edb08685f"
+      },
+      {
+        "prompt_id": "math-algebra-train-1408",
+        "level": "Level 3",
+        "problem_sha256": "7d38253de2a870b5a162ae5578167f288496717a6b6787b3d776b428c80c90fc",
+        "gold_sha256": "2be68f5a9ba37ab12dd39905f83a46c381df280c6d52363ef392be957f7fd097"
+      },
+      {
+        "prompt_id": "math-algebra-train-936",
+        "level": "Level 3",
+        "problem_sha256": "c586e68f064b48f1c9c75cba6f75b8501003959d182c49ba1fe571a5dfa991fc",
+        "gold_sha256": "a770d3270c9dcdedf12ed9fd70444f7c8a95c26cae3cae9bd867499090a2f14b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1718",
+        "level": "Level 4",
+        "problem_sha256": "6fde4b0a1caf9395c2d019093967f23c98e80d20df5654a6f8091920efefe4cb",
+        "gold_sha256": "031b4af5197ec30a926f48cf40e11a7dbc470048a21e4003b7a3c07c5dab1baa"
+      },
+      {
+        "prompt_id": "math-algebra-train-804",
+        "level": "Level 5",
+        "problem_sha256": "dd0fc9cb4bbfc332586ceed03a37f87e89d7d50a82db01a15013a3241a2da33e",
+        "gold_sha256": "44c8031cb036a7350d8b9b8603af662a4b9cdbd2f96e8d5de5af435c9c35da69"
+      },
+      {
+        "prompt_id": "math-algebra-train-1619",
+        "level": "Level 4",
+        "problem_sha256": "b18702f389b12b8da2638660e5857c6dfb6ad2d15171a747142fca15ab9f8ba2",
+        "gold_sha256": "1605bd59bbada9a5158dacccf11d5ca55db314213667ba90062b1105ec6832ac"
+      }
+    ],
+    "validation": [
+      {
+        "prompt_id": "math-algebra-train-1360",
+        "level": "Level 5",
+        "problem_sha256": "ce0255df37dbddec60d59312a8065ee7740c288be6a014123cc86cf2ca9cb9c6",
+        "gold_sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1398",
+        "level": "Level 4",
+        "problem_sha256": "925a5b80f41ca581468796e9f4fd4243c0f3a7f3d6d5680405b2f14bcbf83d48",
+        "gold_sha256": "cf3bae39dd692048a8bf961182e6a34dfd323eeb0748e162eaf055107f1cb873"
+      },
+      {
+        "prompt_id": "math-algebra-train-859",
+        "level": "Level 3",
+        "problem_sha256": "290cd4a454a884318d809ff0c1cffae732dff3a63bbf4e1623fe2e4e4d02bfae",
+        "gold_sha256": "b8b6ae347e616024054c178be32766c0f7572e52c62c3bc52bf184a3ae2a3ad1"
+      },
+      {
+        "prompt_id": "math-algebra-train-757",
+        "level": "Level 5",
+        "problem_sha256": "120d9fd99635cc9c923d0084c684a22326bc709f466c2ba1a1013873f5934c91",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-1127",
+        "level": "Level 3",
+        "problem_sha256": "c2c367b51d3018656f53d7d82b5f52e3ac200157f3cbe6920133827796d55a6c",
+        "gold_sha256": "f22a89e4aacbd63bf7365ae0d20fc4e2045ccfe72a5487c3e2638440b5bc83a0"
+      },
+      {
+        "prompt_id": "math-algebra-train-434",
+        "level": "Level 5",
+        "problem_sha256": "a1026f1a04f6877c4aae9d555e23441dde6c05a521e4d44ac4f18fead00cf615",
+        "gold_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      },
+      {
+        "prompt_id": "math-algebra-train-830",
+        "level": "Level 5",
+        "problem_sha256": "43a193ec73a3647b61696a5879b22efad52bdaeefb7e7629f0bb3fd9c4888021",
+        "gold_sha256": "baa9098616c056c12196e6ebf64346cf01580081091bbec94f2be7032fd4ce01"
+      },
+      {
+        "prompt_id": "math-algebra-train-136",
+        "level": "Level 5",
+        "problem_sha256": "a427f93011b5cfbb89e72077c71e8d6a443f544106dd3d302607f58821ec8df2",
+        "gold_sha256": "a21cc67fe3482493bd6aca34e0a2b16bbdf3c90c34b182d76995e62a96a8c9e4"
+      },
+      {
+        "prompt_id": "math-algebra-train-1433",
+        "level": "Level 5",
+        "problem_sha256": "522eb38ac4000d95da58cde3e4bc61d80aef09b1c49c3bc2e9ed341aab7351f0",
+        "gold_sha256": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48"
+      },
+      {
+        "prompt_id": "math-algebra-train-928",
+        "level": "Level 5",
+        "problem_sha256": "aa267606a69474268d8f269edcdcca462dc423735340b8b15e18db2a22f28295",
+        "gold_sha256": "0fd42b3f73c448b34940b339f87d07adf116b05c0227aad72e8f0ee90533e699"
+      },
+      {
+        "prompt_id": "math-algebra-train-784",
+        "level": "Level 3",
+        "problem_sha256": "81912844b1e010e2acc14b65752e8fe91e1ccc7761efcc45700bc1ba3ef83456",
+        "gold_sha256": "e54dc15ccafa608142ffa6340b035c327f972e24882052cfc3345f240f4ee237"
+      },
+      {
+        "prompt_id": "math-algebra-train-1547",
+        "level": "Level 4",
+        "problem_sha256": "7e7f15b088ab165a3b96c5b0d88591be0b20f827ac5e576e3c849f3c0a9bdce6",
+        "gold_sha256": "0bba869d7f392cbcaca6b8935ddc7fc3a8c50846d884959333fb7da475957511"
+      },
+      {
+        "prompt_id": "math-algebra-train-560",
+        "level": "Level 5",
+        "problem_sha256": "08d06e7c4df1e9a5b0b108dcb7e116adf91f30159a6a155eff48163a778aebf4",
+        "gold_sha256": "b027feeb60b70f0d34ece10aead660113cf06408da4c6477c7b2606839475de4"
+      },
+      {
+        "prompt_id": "math-algebra-train-431",
+        "level": "Level 5",
+        "problem_sha256": "b7eb51b0c0d1fb9d286651638740d90e0586d0f089a1966719e59e9c08c5736c",
+        "gold_sha256": "60734f174b2035e5b2ba85fef8c648cc0cb18c5995b419d3cd1c025c5b09d0c7"
+      },
+      {
+        "prompt_id": "math-algebra-train-45",
+        "level": "Level 3",
+        "problem_sha256": "5ee17c4f43d6e0c8ab6905841f2aea2634a54ffe0c63078a38bd5917e625725c",
+        "gold_sha256": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61"
+      },
+      {
+        "prompt_id": "math-algebra-train-1291",
+        "level": "Level 5",
+        "problem_sha256": "d88047ec740a05acd693ed926181da3a96f1723c48fdd42344304026625bbb95",
+        "gold_sha256": "eb1e33e8a81b697b75855af6bfcdbcbf7cbbde9f94962ceaec1ed8af21f5a50f"
+      },
+      {
+        "prompt_id": "math-algebra-train-717",
+        "level": "Level 5",
+        "problem_sha256": "f372f559e33e2991d44f4a3cfacc17b3a86a65aea887bba78a93186c63d1f923",
+        "gold_sha256": "4948963369b682612d22b081bdc92c13d23fb921cdd44e50f45d7e86b4b52022"
+      },
+      {
+        "prompt_id": "math-algebra-train-127",
+        "level": "Level 3",
+        "problem_sha256": "11b700e362df0856b923001ff70fdd3359d328bba4b9f688eca1bfc7d7f9ec47",
+        "gold_sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+      },
+      {
+        "prompt_id": "math-algebra-train-351",
+        "level": "Level 4",
+        "problem_sha256": "2d8a05ecedb6a54590d03ac870a5b6e267585298f5b78e1daedc9936f7bd4e08",
+        "gold_sha256": "e1c4abac4df5a1cacf08cb20e5b44ecad01846a9ed830b6f1f42b82d0f0773bc"
+      },
+      {
+        "prompt_id": "math-algebra-train-1639",
+        "level": "Level 4",
+        "problem_sha256": "369080b0a220e7de031d8bc3d1a53ee8fbead99e54897dac952f1f1d6e91380f",
+        "gold_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-1068",
+        "level": "Level 3",
+        "problem_sha256": "88668c6dcc1bd2eb2c1ae2bc4f76aba65b4f972790e124ec572adb3e38b6c134",
+        "gold_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+      },
+      {
+        "prompt_id": "math-algebra-train-1355",
+        "level": "Level 3",
+        "problem_sha256": "9fe47531b31cccc8d8ef6ef8593901185eff16b40e2bbb0e1e3dd683add1ab8d",
+        "gold_sha256": "0eb28956da2e427de8a9a3c8b151d34fc0e51ec36ba21e22964022085047f93f"
+      },
+      {
+        "prompt_id": "math-algebra-train-1243",
+        "level": "Level 3",
+        "problem_sha256": "6d920e6e7e6fcf191efd23a3ed098e15bc7822bd04aebed69862f19e8526956e",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-401",
+        "level": "Level 5",
+        "problem_sha256": "8357b741b0de84d96832a9cc9d4416c7fc1ede8e0e5eca6917cb7727cf860fc3",
+        "gold_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "prompt_id": "math-algebra-train-1061",
+        "level": "Level 5",
+        "problem_sha256": "057522bd6a8a0065c5c8695164316e73d1b8255d6acdfd36a71a674c033a0c66",
+        "gold_sha256": "3275f7dc1d698fa4b76bd4265f77d5b359fffb10214840e606fde2d2d506f15b"
+      },
+      {
+        "prompt_id": "math-algebra-train-26",
+        "level": "Level 3",
+        "problem_sha256": "5ffbe26f76cfb21269c749a1b029cc9d1e41cde79b9dadd06b3800f7fc8225b5",
+        "gold_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+      },
+      {
+        "prompt_id": "math-algebra-train-1587",
+        "level": "Level 4",
+        "problem_sha256": "4617a1ed01848403c80fa845c26d0c1f97b0a2917ab4cc2fc71abf32f8728944",
+        "gold_sha256": "d103bbf440f114321e1e4d51dbb213f9460e05f8400bd51fbc8118916c7ea7cf"
+      },
+      {
+        "prompt_id": "math-algebra-train-24",
+        "level": "Level 4",
+        "problem_sha256": "88400b22c10efdeb324f6920953914b2e70e5d328f6ba2d489f14d6d3c1321c7",
+        "gold_sha256": "7e7761f209bfcc66de4bd832384a4423f4210235a8a7a650c8ebe67f6b062aff"
+      },
+      {
+        "prompt_id": "math-algebra-train-498",
+        "level": "Level 4",
+        "problem_sha256": "19226adc748f5a5b002224a489fb6d283949064d702ad49312db86b6b64d9615",
+        "gold_sha256": "5a0b83e19c5750eed6d8d46cb858d15c956a657093c08afa53133c0fbe5f04fb"
+      },
+      {
+        "prompt_id": "math-algebra-train-760",
+        "level": "Level 4",
+        "problem_sha256": "f1e787f27e3bcafea2b48c0b2a8b9c9fa17dc15acbfd680903bcc2f540cdaf9d",
+        "gold_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+      },
+      {
+        "prompt_id": "math-algebra-train-1268",
+        "level": "Level 4",
+        "problem_sha256": "8da8fd91a85c0737222a98f3c3aaa19a33f50060de6f52409f9512a8707301a3",
+        "gold_sha256": "b3283388304e0189c8b794a85a9c5e95f4ca3aaf9090f2cbb054c5a8043cc688"
+      },
+      {
+        "prompt_id": "math-algebra-train-987",
+        "level": "Level 3",
+        "problem_sha256": "1b52bc28a5a4864c3e38a8f2778b8cc40cda0d190295fef4246117dc6d21bcf4",
+        "gold_sha256": "a78290763891c2c07995ea266d32474169dc556e3aa2d2223da5ccf5d2a3e579"
+      },
+      {
+        "prompt_id": "math-algebra-train-1531",
+        "level": "Level 5",
+        "problem_sha256": "f89117025099892a005b1db505d4274a45901e33e6b114ed2806f12d9486b328",
+        "gold_sha256": "cf3bae39dd692048a8bf961182e6a34dfd323eeb0748e162eaf055107f1cb873"
+      },
+      {
+        "prompt_id": "math-algebra-train-188",
+        "level": "Level 3",
+        "problem_sha256": "a89d5ea34dc375b586c57385a6e7f2f2ec6fb860a83dc277e0ae53b85584eae7",
+        "gold_sha256": "23edbe3a3cf88c6cf40651871c35292336e8b061517271d7f8101090d9ec0a47"
+      },
+      {
+        "prompt_id": "math-algebra-train-833",
+        "level": "Level 4",
+        "problem_sha256": "9120a35c96c762102633e1c2508b760ccdbdfcac402ed73ee6bee836339893c3",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-261",
+        "level": "Level 5",
+        "problem_sha256": "3eccc4838f57ab78c4b5515c8ba2213d987ddb76c4b53ebfb02f5fc91fa2d7ca",
+        "gold_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+      },
+      {
+        "prompt_id": "math-algebra-train-820",
+        "level": "Level 4",
+        "problem_sha256": "b402869c02c6bbb30eaf49c45e43d0990e96985f0407776d62faa22ac8c740fd",
+        "gold_sha256": "2ac878b0e2180616993b4b6aa71e61166fdc86c28d47e359d0ee537eb11d46d3"
+      },
+      {
+        "prompt_id": "math-algebra-train-1696",
+        "level": "Level 4",
+        "problem_sha256": "e9e6c92ab26f7238fc68ae5c7556b63bf16e55d397a967194bf176b449d1e170",
+        "gold_sha256": "e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932"
+      },
+      {
+        "prompt_id": "math-algebra-train-631",
+        "level": "Level 4",
+        "problem_sha256": "3dbf697f2dc98b1393ee2ee379995914ac90e4c0a8d4a7ae9b02867e2bda568d",
+        "gold_sha256": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767"
+      },
+      {
+        "prompt_id": "math-algebra-train-1295",
+        "level": "Level 4",
+        "problem_sha256": "bc3608de256819315735477154246acd0e8c1312931e25a105548d8aa3774f64",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-1647",
+        "level": "Level 4",
+        "problem_sha256": "8fe368f0b51ede6a1ddc2001c405c732e06de9478f3898f4ae85db75a9e7b5df",
+        "gold_sha256": "2ee881da095c64e8b818d883fc507aabc8a34c34a0836d262d1811a74dc20453"
+      },
+      {
+        "prompt_id": "math-algebra-train-709",
+        "level": "Level 4",
+        "problem_sha256": "35da4f2172d5e552dffaaa2de030d18de85411ce8c71e9ca34c802ae5634c2df",
+        "gold_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "prompt_id": "math-algebra-train-418",
+        "level": "Level 3",
+        "problem_sha256": "5167b47273431e513a4d05be17d66006b60459c35f54ee5deda8203b5754481d",
+        "gold_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+      },
+      {
+        "prompt_id": "math-algebra-train-476",
+        "level": "Level 4",
+        "problem_sha256": "31f84f2fa1836966ae44484be3cc2869795f9dc6261beb4d9fc76768bc03f5b7",
+        "gold_sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+      },
+      {
+        "prompt_id": "math-algebra-train-1308",
+        "level": "Level 5",
+        "problem_sha256": "1dca2af9de49b9c80e6feeefce446027b6a48bc0029f49b40887ebc8248be490",
+        "gold_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+      },
+      {
+        "prompt_id": "math-algebra-train-1017",
+        "level": "Level 5",
+        "problem_sha256": "4cad09b88ad145e0ec3ebcc2447efca46af931338ba19faa635fa3d71bb0e3a0",
+        "gold_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+      },
+      {
+        "prompt_id": "math-algebra-train-345",
+        "level": "Level 5",
+        "problem_sha256": "14bcb3b9fe4c0cdd1043311726214f25dc00fd977e6d5c5da870015787ccd12a",
+        "gold_sha256": "cf3bae39dd692048a8bf961182e6a34dfd323eeb0748e162eaf055107f1cb873"
+      },
+      {
+        "prompt_id": "math-algebra-train-364",
+        "level": "Level 4",
+        "problem_sha256": "07ff4adf19cf002cf9ebf49a73894c99db983522cf2b27f18bc1cd11cd8f10d5",
+        "gold_sha256": "d936af77fc10fda8c88cd2e76530ec91ee55f0d6120d80d75a8657520176ee70"
+      },
+      {
+        "prompt_id": "math-algebra-train-1155",
+        "level": "Level 4",
+        "problem_sha256": "fc4e2067e6bfa3e5600db08bada7f935cc31d4c6ca523727d98d5f3185300f2c",
+        "gold_sha256": "b957b67a0732201d9507f1ee0a54d8132e20f8c16476fdbd4c93a3abe821a123"
+      },
+      {
+        "prompt_id": "math-algebra-train-845",
+        "level": "Level 5",
+        "problem_sha256": "250a99729e88b2a06f25d286c1982c2d5bab346ec45b00d1be9cc1d8fb1111a3",
+        "gold_sha256": "385cc7722a9916ace20e8e9c66f21dc8c80399b74771c5a4bbc95badf758a564"
+      },
+      {
+        "prompt_id": "math-algebra-train-708",
+        "level": "Level 4",
+        "problem_sha256": "ee6c0d485463f0c0d9c02086f0d7f7c75090946b23315198441993082106cc58",
+        "gold_sha256": "edf7e08f3c9fff05ba26376df5eea44ab64dd83490f9c891e6e8ad2443fc3073"
+      },
+      {
+        "prompt_id": "math-algebra-train-1604",
+        "level": "Level 5",
+        "problem_sha256": "5b0399b74f8ebdd75afedee388c823a9aef6539079f893af0cfb40363d18dba7",
+        "gold_sha256": "9bed7e59fd4d1d207dc07f720f8638497d9ac847962d95795c4b53a1dd4dec5a"
+      },
+      {
+        "prompt_id": "math-algebra-train-436",
+        "level": "Level 5",
+        "problem_sha256": "f597c43375ea3a16d82f2d836a5869127df98a42683971bb4d3bed72275c38b3",
+        "gold_sha256": "5ec1a0c99d428601ce42b407ae9c675e0836a8ba591c8ca6e2a2cf5563d97ff0"
+      },
+      {
+        "prompt_id": "math-algebra-train-916",
+        "level": "Level 3",
+        "problem_sha256": "e9d4aeb7693e8f4ba11e2bdc5108d8fd14b3a0c90f4c9a4d152cdabe8b036b8f",
+        "gold_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+      },
+      {
+        "prompt_id": "math-algebra-train-1606",
+        "level": "Level 3",
+        "problem_sha256": "06e307c31fead5de4f475afefcff656a185c951c26c3a221e89d0221a5a8047b",
+        "gold_sha256": "47e34777225f2e05853dbb1fdfc0745ac338e0f70d4ce076601338bad579160a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1338",
+        "level": "Level 5",
+        "problem_sha256": "cc4580e5bea367644e132d2d13ea112e01324292945edbb6f2a60d4495a670d1",
+        "gold_sha256": "cde95a4803a404edbe7c1d573adc22db69601a22222bd01c02960c3dadb2f39e"
+      },
+      {
+        "prompt_id": "math-algebra-train-1440",
+        "level": "Level 5",
+        "problem_sha256": "1795076dcabc35c674a85c5fdd2181e45b30ad8c336707c81f7bda32840b7405",
+        "gold_sha256": "c5d46e7bbfd97f1625a56ba6eb29325de3b6490fd5a8a2d02f9dca6303d65ab2"
+      },
+      {
+        "prompt_id": "math-algebra-train-1030",
+        "level": "Level 5",
+        "problem_sha256": "59e159c0d89c6a330627eb4acb19922ec8f065bf0fb8b604fb95cd09b7ea018b",
+        "gold_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+        "prompt_id": "math-algebra-train-1593",
+        "level": "Level 3",
+        "problem_sha256": "2230d4b7d686134e7cdcd88e5663cf63b2933cbf14d98df708e8b9ba2c98ed07",
+        "gold_sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+      },
+      {
+        "prompt_id": "math-algebra-train-368",
+        "level": "Level 4",
+        "problem_sha256": "2c02d04046ce7e74a9b291b79295cfb4584092d700cdfd92bedc5c208d5952a2",
+        "gold_sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+      },
+      {
+        "prompt_id": "math-algebra-train-213",
+        "level": "Level 3",
+        "problem_sha256": "43d78e3b8ab54d063d57ff55c0472720c288a67b50d861eeba1d4fe8f577f545",
+        "gold_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "prompt_id": "math-algebra-train-274",
+        "level": "Level 4",
+        "problem_sha256": "885e33280f2be116ddf91de86902c98406b247af84a60980bcea68e09df0b4b2",
+        "gold_sha256": "c0dd7dca45b7d77021ff1ca0f681783a11e213727c2194f51b4858e8eedc8e3e"
+      },
+      {
+        "prompt_id": "math-algebra-train-1085",
+        "level": "Level 4",
+        "problem_sha256": "e3dff35682da617cf2cbc213753e5623ae53ca784fcbe2c38b022f3f5eaaba53",
+        "gold_sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+      },
+      {
+        "prompt_id": "math-algebra-train-1077",
+        "level": "Level 4",
+        "problem_sha256": "8dee49e141916fcdd7810f74230c2043a740b7355e9ffcd6fc86e241ca6bbf81",
+        "gold_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      }
+    ]
+  },
+  "config_sha256": "e6eeff29ed5a1d6a2cd219ace44f8f13b8eabfbb32efb802b14ef8f1ec58dc30"
+}

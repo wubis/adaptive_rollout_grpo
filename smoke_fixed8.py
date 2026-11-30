@@ -23,7 +23,7 @@ LOGPROB_TOLERANCE = 0.01
 LEARNING_RATE = 1e-6
 
 
-def load_policy():
+def load_policy(*, lora=False):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     torch.set_float32_matmul_precision("highest")
@@ -31,6 +31,12 @@ def load_policy():
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID, revision=MODEL_REVISION, dtype=torch.float32, attn_implementation="eager",
     ).to("cuda").eval()
+    if lora:
+        from peft import LoraConfig, get_peft_model
+        model = get_peft_model(model, LoraConfig(
+            task_type="CAUSAL_LM", r=8, lora_alpha=16, lora_dropout=0.0,
+            target_modules=["q_proj", "v_proj"], bias="none",
+        )).eval()
     return model, tokenizer
 
 
@@ -58,9 +64,11 @@ def load_fixture(path):
 
 
 @torch.no_grad()
-def generate(model, tokenizer, prompt, max_new_tokens, *, sample):
+def generate(model, tokenizer, prompt, max_new_tokens, *, sample, group_size=GROUP_SIZE):
     from transformers import GenerationConfig
 
+    if type(group_size) is not int or group_size < 1:
+        raise ValueError("Generation count must be a positive integer")
     text = "Solve the problem and put the final answer in \\boxed{}.\n\n"
     text += f"Problem: {prompt}\nSolution:"
     encoded = tokenizer(text, return_tensors="pt").to(model.device)
@@ -72,7 +80,7 @@ def generate(model, tokenizer, prompt, max_new_tokens, *, sample):
     pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else eos_ids[0]
     config = GenerationConfig(
         do_sample=sample,
-        num_return_sequences=GROUP_SIZE if sample else 1,
+        num_return_sequences=group_size if sample else 1,
         max_new_tokens=max_new_tokens,
         eos_token_id=eos_ids,
         pad_token_id=pad,
@@ -107,17 +115,60 @@ def completion_logps(model, prompt_ids, completion_ids):
     return F.log_softmax(logits, dim=-1).gather(1, completion_ids[:, None]).squeeze(1)
 
 
+@torch.no_grad()
+def generate_greedy_batch(model, tokenizer, prompts, max_new_tokens):
+    """Greedy evaluation of distinct prompts with masked left padding."""
+    from transformers import GenerationConfig
+    if not prompts or max_new_tokens < 1:
+        raise ValueError("A nonempty batch and positive cap are required")
+    original_side = tokenizer.padding_side
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"
+    try:
+        texts = ["Solve the problem and put the final answer in \\boxed{}.\n\n"
+                 + f"Problem: {prompt}\nSolution:" for prompt in prompts]
+        encoded = tokenizer(texts, return_tensors="pt", padding=True).to(model.device)
+    finally:
+        tokenizer.padding_side = original_side
+    eos = model.generation_config.eos_token_id
+    if eos is None:
+        eos = tokenizer.eos_token_id
+    eos_ids = [eos] if isinstance(eos, int) else list(eos)
+    config = GenerationConfig(do_sample=False, num_return_sequences=1, max_new_tokens=max_new_tokens,
+                              eos_token_id=eos_ids, pad_token_id=tokenizer.pad_token_id)
+    result = model.generate(**encoded, generation_config=config, return_dict_in_generate=True)
+    answers = []
+    for i, row in enumerate(result.sequences[:, encoded.input_ids.shape[1]:].tolist()):
+        end = next((j+1 for j, token in enumerate(row) if token in eos_ids), None)
+        length = len(row) if end is None else end
+        prompt_ids = encoded.input_ids[i][encoded.attention_mask[i].bool()]
+        completion = Completion(result.sequences[i, encoded.input_ids.shape[1]:][:length], None,
+                                tokenizer.decode(row[:length], skip_special_tokens=True), end is None)
+        answers.append((prompt_ids, completion))
+    return answers
+
+
 def make_optimizer(model):
     return torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=0, foreach=False)
 
 
-def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True):
+def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
+                  group_size=GROUP_SIZE):
+    if not groups:
+        raise ValueError("An update needs at least one group")
+    if group_size is not None and (type(group_size) is not int or group_size < 2):
+        raise ValueError("Invalid training group size")
+    for _, completions, advantages in groups:
+        count = len(completions)
+        if count < 2 or len(advantages) != count or (group_size is not None and count != group_size):
+            raise ValueError("Completion/advantage group size mismatch")
     if optimizer is None:
         optimizer = make_optimizer(model)
     optimizer.zero_grad(set_to_none=True)
-    denominator = len(groups) * GROUP_SIZE
     update_start = perf_counter()
     for prompt_ids, completions, advantages in groups:
+        denominator = len(groups) * len(completions)
         for completion, advantage in zip(completions, advantages, strict=True):
             logps = completion_logps(model, prompt_ids, completion.ids)
             log_ratio = logps - completion.old_logps

@@ -1,6 +1,6 @@
 # Rollout-allocation experiments
 
-Updated November 30, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; the latest screen is DEV-006 below.
+Updated November 30, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; the latest learning-control study is DEV-007 below.
 
 **Conclusion:** the added methods have not established a robust collection-yield, prediction or GRPO learning improvement. Batch uncertainty changes allocation, but its final prediction advantage reverses between two response caches on the same 60 questions.
 
@@ -16,6 +16,7 @@ Updated November 30, 2026. This is the shared protocol, status and result record
 | DEV-004 | Twenty fresh questions collected; inconclusive. | Only 3 eligible all-fail questions and 2 spend-comparable questions, below both support floors of 5. No method promotion or training comparison. |
 | DEV-005 | Separate scorer candidate tested and rejected for adoption. | v2/v3 each have seven mismatches in 31 clear validation views. Historical/default scorers remain unchanged. |
 | DEV-006 | Implemented and executed November 30; stopped. | All primary pairs reach the fixed target, but median token savings versus full-eight filtering are −0.68%/0% on A100/L4 and 0%/0% versus SARA step-two. No GPU training advancement. |
+| DEV-007 | Shared learner extended and fixed-4/8/16 controls trained on T4; replacement candidates stopped. | One-seed LoRA pilot scores 34/34/35 of 64, versus 32 initially. Fixed-4/16 spend 7.14%/4.80% more training tokens than fixed-8 and fail the frozen improvement gates. |
 
 ## Inputs and shared settings
 
@@ -308,3 +309,15 @@ The 12,288 checkpoint has higher candidate target attainment (22/25 A100, 25/25 
 The supervised run took **9.67 seconds**, peak worker RSS **95.83 MiB**, and generated **zero new model tokens, optimizer updates or GPU allocations**. All 151 tests pass. A separate reconciliation verified all 600 runs and 6,805 actions, reservations/debits, full-eight groups, fold separation and unchanged source/input identities. Summary SHA256 `7d77ef27d728a876cd8843f745eaa7d517423476c0495f8c779169a15cb43975`; detailed JSON/traces remain private artifacts. Preserve this negative result; do not launch a larger lookahead training run or repeatedly tune these inspected caches. The actual-learning stage still requires a new justified candidate, a fresh manifest and a separate resource/scoring freeze.
 
 **Subsequent source review.** The [learning-utility review](learning_utility_review.md) checks primary papers and pinned public implementations. The selected next control is fixed-4/8/16 learning at matched cumulative compute, followed by gradient/cost allocation only after a common learner, non-ceiling development evaluation, resource preflight and scorer checks. This is a design direction, not another executed or approved-for-promotion method.
+
+## DEV-007: shared-learner fixed-group learning controls
+
+The [versioned protocol and full result](dev007_learning_controls.md) freeze the common FP32 LoRA profile, fresh development splits, budgets, support and improvement criteria before comparative generation. The first serial-evaluation attempt is retained as a resource abort before training; v2 excludes all its assigned questions and uses a separately preflighted, common greedy batch of four. No sample-support or accuracy threshold is lowered. Both attempts and preflights count toward the shared resource envelope.
+
+The successful v2 execution initializes each arm identically and trains sixteen answers per update, grouped as 4/8/16. Each completes four updates, then evaluates the same 64 new development questions. Initial recorded accuracy is **32/64**. Fixed-4/8/16 finish at **34/34/35 of 64**, spending **18,315/17,095/17,915** generated and optimized training tokens. They see 16/eight/four training questions. A fixed eight-answer reference remains available with unchanged default behavior; a three-update CPU comparison with historical source matches loss, gradients, parameters and AdamW state bit for bit.
+
+**Decision: stop both replacement candidates in this configuration.** Spend is comparable within the predeclared 10%, and all 64 pairs are available. Fixed-4 has one win/one loss against eight, p=0.75, zero net gain and 7.14% more training tokens. Sixteen has two wins/one loss, p=0.50, one net gain and 4.80% more tokens. Both fail the four-question gain, p<=0.025 and no-extra-token margins. Slightly lower measured training time does not override those gates. This is an adequate-support failed screen, not a universal group-size result. Independent scoring and seed replication remain absent.
+
+V2 generates **119,654 tokens** (53,325 training, 66,329 evaluation), with 32,400 logical input tokens and **2,642.57 supervised seconds** against 2,700. Across preflights and the aborted attempt, known generation is **126,152**, conservatively at most **126,536**, and summed stage time is **3,037.36 seconds**, within the 163,840/3,600 envelope. All 160 tests and independent reconciliation/re-scoring of 448 responses pass. The downloaded result archive SHA256 is `c9f3955c1d91c374259f457f41ec8a1903e90d695af57ec7eef6069b05fd8401`. Source/config seals remain unchanged; detailed outputs and model adapters remain private artifacts. The runtime was released after preservation.
+
+Keep fixed-eight as the reference and the count-parameterized generator/updater as infrastructure. Do not enlarge or retune this screen after outcomes. A longer shared warm-up and separately specified gradient-utility measurement, alongside independent scorer review, are prerequisites for a new adaptive learning experiment. The one-seed, four-update LoRA comparison does not establish superiority over the historical full-parameter model. No reserved final evaluation was performed.

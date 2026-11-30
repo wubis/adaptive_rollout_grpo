@@ -35,6 +35,7 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Full-eight budget-lookahead screen / matched stopping controls | `methods/budgeted_allocation.py`, `research/run_budgeted_allocation.py` |
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
+| Fixed-4/8/16 common-learner controls | `learning_controls.py`, `research/prepare_learning_controls.py`, `scripts/package_learning_controls.py` |
 
 ## 1. Specify the experiment
 
@@ -55,7 +56,7 @@ Keep fitting/evaluation questions separate and all answers for a question togeth
 Use Python 3.10 or newer. The complete suite was verified on Python 3.13 with the pinned verifier:
 
 ```bash
-uv run --no-project --with 'math-verify[antlr4_13_2]==0.9.0' \
+uv run --no-project --with 'torch==2.11.0' --with 'math-verify[antlr4_13_2]==0.9.0' \
   python -B -m unittest discover -s tests -v
 python3 -B research/synthetic_replay_smoke.py
 ```
@@ -120,9 +121,23 @@ This procedure does not block parallel research. A proxy improvement is supporti
 
 ## 6. Test learning and confirm
 
-The adaptive-versus-fixed-8 training runner is not yet implemented. It needs variable-size groups, within-group advantages, explicit prompt/completion loss weighting, checkpoint persistence and accuracy evaluation. Verify parity with fixed-8 on identical eight-answer inputs.
+The fixed-4/8/16 control runner reuses the original generator and updater with explicit group counts and prompt/completion weighting. Defaults retain the original eight-answer path. DEV-007 checks parity, fresh development accuracy and actual compute under a separately frozen common profile. Its explicit source package includes untracked runtime modules and verifies hashes. An adaptive training controller is still not integrated; it requires its own frozen comparison against the best fixed control and independent scorer checks.
 
 Each arm collects subsequent answers from its own changing policy. Match initialization, scorer, optimizer, data and cumulative-token checkpoints. Log discarded/optimized tokens, update count, time and memory. Use a non-ceiling development evaluation; freeze the method before evaluating questions unused in development.
+
+For the DEV-007 LoRA profile, install `peft==0.17.1` alongside `requirements-colab.txt` in the checked CUDA runtime. The original full-FP32 default does not require PEFT. Run the bounded functional preflight, then prepare a new output/config and explicit source package:
+
+```bash
+python -B learning_controls.py preflight --output artifacts/preflight-NEW --seconds 600
+python -B research/prepare_learning_controls.py \
+  --source artifacts/inputs/algebra-train.parquet \
+  --preflight artifacts/preflight-NEW/preflight.json \
+  --output artifacts/config-NEW.json --manifest artifacts/manifest-NEW.json
+python -B scripts/package_learning_controls.py artifacts/source-NEW.zip \
+  --config artifacts/config-NEW.json
+```
+
+This preparation reproduces the v2 development selection, including its v1 exclusions; it does not create an untouched confirmation split. Inspect the source/config hashes and the [versioned protocol](dev007_learning_controls.md), including batched-evaluation preflight and combined consumption, before any run. Do not overwrite the frozen manifests or reuse a completed output directory. The executed v2 controls failed their improvement gates; these commands are for reproduction, not automatic authorization to expand the study.
 
 ## What belongs in Git
 
