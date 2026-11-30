@@ -4,6 +4,8 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -48,6 +50,34 @@ class SuffixPackagingTests(unittest.TestCase):
             with patch.object(packaging,'SOURCES',('missing-required-source.py',)):
                 with self.assertRaises(FileNotFoundError): packaging.build(missing)
             self.assertFalse(missing.exists())
+
+    def test_later_cells_do_not_depend_on_the_previous_process_working_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/'study.ipynb'
+            packaging.build(target)
+            notebook=json.loads(target.read_text())
+            calls=[]
+            for cell in notebook['cells'][2:5]:
+                tree=ast.parse(''.join(cell['source']))
+                calls.extend(n for n in ast.walk(tree) if isinstance(n,ast.Call)
+                    and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name)
+                    and n.func.value.id=='subprocess' and n.func.attr=='run')
+            self.assertEqual(len(calls),4)
+            source=Path(tmp)/'source'; (source/'research').mkdir(parents=True)
+            run=Path(tmp)/'run'; run.mkdir()
+            program=("from pathlib import Path\nimport sys\n"
+                "target=Path(sys.argv[sys.argv.index('--output-dir')+1])/'executed.txt'\n"
+                "with target.open('a') as file: file.write(Path(__file__).name+':'+sys.argv[1]+'\\n')\n")
+            (source/'suffix_recovery.py').write_text(program)
+            (source/'research/audit_suffix_scoring.py').write_text(program)
+            (run/'scorer-audit').mkdir()
+            harness=('import subprocess,sys\nfrom pathlib import Path\n'
+                +f'SOURCE=Path({str(source)!r}); RUN=Path({str(run)!r}); INPUT=RUN/"input"\n'
+                +'\n'.join(ast.unparse(call) for call in calls))
+            subprocess.run([sys.executable,'-c',harness],cwd=tmp,check=True)
+            self.assertEqual((run/'executed.txt').read_text().splitlines(),[
+                'suffix_recovery.py:prepare','suffix_recovery.py:collect','suffix_recovery.py:analyze'])
+            self.assertTrue((run/'scorer-audit/executed.txt').exists())
 
     def test_preparation_rejects_config_protocol_or_prompt_manifest_drift(self):
         with tempfile.TemporaryDirectory() as tmp:

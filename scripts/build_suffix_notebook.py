@@ -79,12 +79,15 @@ INPUT = SOURCE/'artifacts'/'inputs'/'algebra-train.parquet'
 INPUT.parent.mkdir(parents=True, exist_ok=True)
 frozen = json.loads((SOURCE/'research/dev004_suffix_recovery.json').read_text())
 url = 'https://huggingface.co/datasets/' + frozen['dataset'] + '/resolve/' + frozen['dataset_revision'] + '/' + frozen['dataset_file']
-with urllib.request.urlopen(url, timeout=120) as response:
-    raw = response.read()
-assert hashlib.sha256(raw).hexdigest() == frozen['dataset_sha256']
-with INPUT.open('xb') as file:
-    file.write(raw)
-subprocess.run([sys.executable, '-B', 'suffix_recovery.py', 'prepare', '--source', str(INPUT), '--output-dir', str(RUN)], check=True)
+if INPUT.exists():
+    assert hashlib.sha256(INPUT.read_bytes()).hexdigest() == frozen['dataset_sha256']
+else:
+    with urllib.request.urlopen(url, timeout=120) as response:
+        raw = response.read()
+    assert hashlib.sha256(raw).hexdigest() == frozen['dataset_sha256']
+    with INPUT.open('xb') as file:
+        file.write(raw)
+subprocess.run([sys.executable, '-B', 'suffix_recovery.py', 'prepare', '--source', str(INPUT), '--output-dir', str(RUN)], cwd=SOURCE, check=True)
 plan = json.loads((RUN/'config.json').read_text())
 manifest = json.loads((SOURCE/'research/dev004_suffix_manifest.json').read_text())
 assert hashlib.sha256((SOURCE/'research/dev004_suffix_recovery.json').read_bytes()).hexdigest() == manifest['protocol_sha256']
@@ -104,12 +107,12 @@ print('Questions:', len(plan['prompts']), 'Token ceiling:', plan['max_generated_
     collect = '''# The collector supervises and kills its child at 3600 seconds, including model loading.
 for name, expected in PROVENANCE['sources'].items():
     assert hashlib.sha256((SOURCE/name).read_bytes()).hexdigest() == expected, name
-subprocess.run([sys.executable, '-u', '-B', 'suffix_recovery.py', 'collect', '--output-dir', str(RUN)], check=True)
+subprocess.run([sys.executable, '-u', '-B', 'suffix_recovery.py', 'collect', '--output-dir', str(RUN)], cwd=SOURCE, check=True)
 print('DEV004_COLLECTION_COMPLETE')
 '''
-    analyze = '''subprocess.run([sys.executable, '-B', 'suffix_recovery.py', 'analyze', '--output-dir', str(RUN)], check=True)
+    analyze = '''subprocess.run([sys.executable, '-B', 'suffix_recovery.py', 'analyze', '--output-dir', str(RUN)], cwd=SOURCE, check=True)
 subprocess.run([sys.executable, '-B', 'research/audit_suffix_scoring.py', '--run-dir', str(RUN),
-                '--output-dir', str(RUN/'scorer-audit'), '--seed', '907', '--per-stratum', '2', '--random-pairs', '12'], check=True)
+                '--output-dir', str(RUN/'scorer-audit'), '--seed', '907', '--per-stratum', '2', '--random-pairs', '12'], cwd=SOURCE, check=True)
 result = json.loads((RUN/'analysis.json').read_text())
 print('RECORDED_LABEL_DECISION:', result['gate']['decision'])
 print('Scorer judgments remain pending; no training advancement is authorized by packet export.')
@@ -122,8 +125,9 @@ with zipfile.ZipFile(final_archive, 'x', zipfile.ZIP_DEFLATED) as archive:
             archive.write(path, str(path.relative_to(RUN.parent)))
 print('ARCHIVE_SHA256:', hashlib.sha256(final_archive.read_bytes()).hexdigest())
 print('ARCHIVE:', final_archive, 'bytes:', final_archive.stat().st_size)
-from google.colab import files
-files.download(str(final_archive))
+if not os.environ.get('COLAB_CONTROL_NO_BROWSER_DOWNLOAD'):
+    from google.colab import files
+    files.download(str(final_archive))
 '''
     notebook = dict(nbformat=4, nbformat_minor=5, metadata={
         'colab':{'name':'DEV004_suffix_recovery.ipynb','provenance':[]},

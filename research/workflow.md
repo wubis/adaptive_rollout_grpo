@@ -162,6 +162,30 @@ If Math-Verify is absent, report skipped scorer tests separately. Metadata repla
 
 DEV-004 uses [dev004_suffix_recovery.json](dev004_suffix_recovery.json). Its twenty-question manifest is fixed in [dev004_suffix_manifest.json](dev004_suffix_manifest.json) before generation; all previously assigned and reserved questions are excluded. This is a new action-level diagnostic, distinct from four-new-answer continuation in the earlier replays.
 
+### Repeatable runtime control
+
+Install `requirements-control.txt` in the local control environment. The verified execution route uses a T4; requesting a paid accelerator can fail even when account allowance remains. Provision once, then reuse the named runtime:
+
+```bash
+python3 -B scripts/colab_control.py ensure --session suffix-dev004 --gpus T4
+```
+
+An explicit list such as `--gpus L4 T4` enables bounded fallback. Each allocation request has a 90-second timeout and no hidden retries. After an uncertain request, the controller reconciles live assignments before considering another GPU. It refuses duplicate allocations, hardware mismatches and replacement of an existing session. Reusing a live named session preserves its kernel.
+
+For a runtime already created in the web UI, find its endpoint with `colab sessions`, then use `scripts/colab_control.py attach --session NAME --endpoint ENDPOINT`. Attachment checks the account's live GPU assignment and joins its existing idle kernel. Multiple kernels require an explicit `--kernel-id`; a busy kernel is never restarted or interrupted. Runtime credentials stay in the CLI's private local state and are not printed.
+
+Build the dedicated notebook below. Execute one code cell at a time, using separate receipt paths for each step:
+
+```bash
+python3 -B scripts/colab_control.py exec --session suffix-dev004 \
+  --file artifacts/dev004-suffix-recovery-NEW.ipynb --cell 1 \
+  --receipt artifacts/dev004-control/setup.json
+```
+
+Code cells 1–5 are setup, preparation, bounded collection, analysis/audit export and preservation. The controller requires one explicit cell index; it cannot run an entire notebook implicitly. Check each receipt before the next step. Remote Python exceptions return failure even when the underlying CLI would exit zero; a lost connection records an unknown outcome and does not authorize repeating collection. Every study subprocess uses the explicit source directory, independent of the caller's working directory. Existing pinned dataset bytes may be reused after verifying their hash; run outputs are never overwritten.
+
+The preservation cell prints the archive path/hash and omits browser download prompts under CLI control. Download it with `colab download`, verify its SHA256 and input/output identities locally, then release the runtime created for the study with `colab stop -s NAME`. The notebook remains directly usable in the web UI and offers its usual archive download there.
+
 ```bash
 python3.13 -B scripts/build_suffix_notebook.py artifacts/dev004-suffix-recovery-NEW.ipynb
 ```

@@ -30,3 +30,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# DEV-004 generated result details are retained under artifacts/
+/research/dev004_suffix_recovery_results.json
