@@ -30,6 +30,7 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Prompt-disjoint first-mix evaluation | `analyze_replay_strategies.py` |
 | Batch uncertainty / matched evaluator | `methods/batch_uncertainty.py`, `batch_allocation_replay.py` |
 | Partial-label batch scenarios | `research/run_batch_screen.py` |
+| Status-aware contrast / fixed-trace review | `methods/status_contrast.py`, `research/run_status_contrast.py` |
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
 
@@ -124,3 +125,34 @@ Each arm collects subsequent answers from its own changing policy. Match initial
 ## What belongs in Git
 
 Commit reviewable source/tests, these guides, small reproducibility inputs and compact numerical summaries. Keep raw caches, full action traces, generated CSV/JSON reports, source-packed cells/notebooks and session logs under ignored `artifacts/` or a separate shared artifact location. Record hashes and reproduction commands. File extension alone does not determine repository suitability.
+
+Use the experiment as the unit of publication: write the protocol, implement and test, execute the bounded run, record results and the next decision, then commit and push the coherent change. Preserve negative and inconclusive results alongside successful ones. A substantial protocol can be committed before a costly run; do not publish temporary debugging steps merely to create more checkpoints.
+
+| Include in the shared repository | Keep outside version control |
+| --- | --- |
+| Method source and meaningful tests | Raw responses, token IDs and replay caches |
+| Frozen settings, split manifests and input hashes | Full traces, generated CSV/JSON exports, logs and model checkpoints |
+| Concise numerical results, limitations and stop/advance decisions | Source-packed notebooks, duplicate archives and temporary outputs |
+| Primary references and reproducible commands | Personal paths, connection troubleshooting and conversation notes |
+
+Store generated files under `artifacts/`; do not ignore all CSV or JSON files globally because frozen settings and compact evidence use those formats too. Ignore rules do not remove already tracked files. Inspect the exact staged file list and diff before each push, and stage named source/record files rather than generated output directories. Commit subjects describe the concrete research or implementation change; keep tooling and editor names out of them.
+
+Standalone Colab notebooks embed a source snapshot. Rebuild them for a new study rather than unpacking an older snapshot over newer code. The full-notebook builder packages tracked files, so new method modules and tests must be versioned before packaging. Each generated backup preserves the complete run identifier (`replay.colab-<timestamp>.zip`). Saved notebook outputs are historical evidence; check live runtime resources separately before estimating the next GPU budget.
+
+## Status-aware acquisition screen
+
+DEV-003 uses the original binary first-mix dispatcher and a separate selector. Only selected chunks reveal verifier categories; manual review labels annotate a completed trajectory and cannot change its dispatch. The binary posterior is an ablation, not full SARA. Every cutoff in this screen shares the probability-support eligibility filter; the historical cutoff implementation can continue without that filter and remains unchanged.
+
+Put each existing original cache/config pair at `artifacts/inputs/historical-a100/` and `artifacts/inputs/colab-l4/`. Verify their hashes against the protocol before running. Inputs are copied, never moved or rewritten. The default protocol rejects a different cache, prior or scorer contract; the underlying loader rejects reserved/non-calibration plans.
+
+```bash
+python3.13 -B -m unittest discover -s tests -p 'test_status_contrast.py' -v
+python3.13 -B research/run_status_contrast.py \
+  --input-root artifacts/inputs \
+  --protocol research/dev003_status_contrast.json \
+  --output-dir artifacts/dev003-status-contrast-NEW
+```
+
+Use a new output path. `protocol.json` freezes source and protocol identities before evaluation; per-cache reports include fitting/evaluation manifests, selected controls, all ceilings, actual-spend checks and partial-review coverage. `*-traces.json` preserves action-level accounting. Review `summary.json` and retain only compact durable results in `research/`.
+
+If Math-Verify is absent, report skipped scorer tests separately. Metadata replay and review-hash validation do not substitute for rerunning the scorer or establishing independent mathematical correctness. A rule failing its declared margins stays stopped; write a new experiment record before changing the mechanism or collecting fresh responses.

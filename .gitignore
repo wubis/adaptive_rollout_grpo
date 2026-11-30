@@ -1,6 +1,32 @@
-/artifacts/fixed8.*/
-/artifacts/replay.*/
-
-# Generated experiment outputs
+# Raw inputs and generated experiment outputs
 /artifacts/
+/outputs/
+/runs/
+/checkpoints/
+
+# Raw cache exports, including files accidentally saved outside artifacts/
+rollouts*.jsonl
+*.rollouts.jsonl
+metadata.jsonl
+audit-export.json
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.bundle
+
+# Local Python environments, caches and notebook checkpoints
+.venv/
+venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local configuration; example configuration may be versioned
+.env
+.env.*
+!.env.example

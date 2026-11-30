@@ -75,7 +75,7 @@ try:
     assert metrics['status'] == 'passed' and metrics['completions'] == 960, metrics
     print('COLLECTION_OK', metrics['generated_tokens'], 'tokens', flush=True)
 finally:
-    backup = RUN.with_suffix('.zip')
+    backup = RUN.with_name(RUN.name + '.zip')
     with zipfile.ZipFile(backup, 'w', zipfile.ZIP_DEFLATED) as archive:
         for path in RUN.rglob('*'):
             if path.is_file():
