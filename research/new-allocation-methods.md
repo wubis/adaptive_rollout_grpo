@@ -1,6 +1,6 @@
 # Allocation methods and next hypotheses
 
-Updated November 19, 2026. Executed experiments are in [experiments.md](experiments.md); implementation and evaluation procedures are in [workflow.md](workflow.md).
+Updated November 29, 2026. Executed experiments are in [experiments.md](experiments.md); implementation and evaluation procedures are in [workflow.md](workflow.md).
 
 ## Research question
 
@@ -42,4 +42,38 @@ The cache has completed answers and token IDs, not a trained partial-quality hea
 
 ## Next decision
 
-DEV-003 remains unassigned. Formulate one change from the current diagnosis instead of tuning many variants on the same 60 questions. Establish matched controls, a common scoring contract and compute accounting. Implement bounded mechanics while measurement continues; reserve new questions for confirmation after the method is fixed.
+DEV-003 below implements one change from the diagnosis, with matched controls and a fixed protocol. Its failed screen should not be tuned repeatedly on the same 60 questions. Reserve new questions for the next mechanism and independent confirmation.
+
+## November 29, 2026: DEV-003 selection before execution
+
+The next bounded screen targets the documented amplification of unparseable negatives. It changes the acquisition objective, rather than fitting another length regressor or minimizing success-probability Brier.
+
+| Candidate | Connection to observed failure | Decision for this screen |
+| --- | --- | --- |
+| Three-category posterior contrast probability | Binary rewards merge explicit wrong answers with extraction failures. Predict a next-chunk group containing a credited answer and a parseable incorrect answer. | Implement one fixed rule, with binary collapse as an ablation. This is a metadata proxy, not independently established mathematical contrast. |
+| VIP-style allocation | Directly targets a gradient-variance surrogate; requires success prediction and a compatible estimator. | Useful next comparator for training. Do not call the existing Bayesian uncertainty rule VIP or transfer VIP's guarantees to standard-deviation-normalized GRPO. |
+| PODS subset selection | Reduces update work after generation; could complement allocation. | Defer combination: it changes the update sample and normalization, confounding the first allocation-only screen. |
+| Capability-weighted allocation / all-fail exploration | Could recover later-success questions ignored by immediate first-mix yield. | Keep as a next hypothesis; dynamic capability needs policy checkpoints. |
+| Selectively extend truncated responses | Addresses missing final answers at the 384-token cap. | Existing caches contain no suffixes. Requires new GPU collection and a separate cap/extension control. |
+
+**Primary-source verification, November 29, 2026.**
+
+- [VIP v2](https://arxiv.org/html/2602.01601v2): *Adaptive Rollout Allocation for Online Reinforcement Learning with Verifiable Rewards*. The [official allocation module](https://github.com/HieuNT91/VIP/blob/main/src/vip/allocation/bernoulli_allocation.py), blob `b504851e69c9848ef95637162ab517a34363e6ff`, includes a `sum(p*(1-p)/n)` objective, constrained optimization and discrete marginal-gain rounding. Its default resource is a rollout count; per-token adaptation needs its own accounting.
+- [DeepSeekMath v3](https://arxiv.org/html/2402.03300v3): *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*. GRPO's within-group reward normalization motivates distinguishing reward contrast from additional learning value. Keep estimator/loss changes separate from allocation.
+- [PODS v5](https://arxiv.org/html/2504.13818v5): *Not All Rollouts are Useful: Down-Sampling Rollouts in LLM Reinforcement Learning*. The [official trainer](https://github.com/YixuanEvenXu/pods/blob/main/trainer/maxvargrpo_trainer.py), blob `3e44cc70854c0ffd575420479efb7495c75dfdf4`, sorts generated rewards, selects a high-variance subset, and then recomputes its advantages. It addresses update compute, not automatically generation-token savings.
+- [SARA v1](https://arxiv.org/html/2607.26253v1): *Early Verdicts, Better Budgets: Sequential Adaptive Rollout Allocation for Compute-Efficient RLVR*. The original arXiv search record confirms the title and binary Beta-posterior/sequential-allocation mechanism. Full-text retrieval was unavailable during this verification; its full derivations and any official implementation were not independently rechecked. The binary posterior arm below is an ablation, **not a reproduction of SARA**.
+- [Math-Verify](https://github.com/huggingface/Math-Verify) is the equivalence infrastructure. A parser status is an observed category, not calibrated confidence or adjudicated truth.
+
+**Selected mechanism.** Use a fixed Dirichlet prior `(correct, incorrect, unparseable) = (1, 1/2, 1/2)`. Its collapse to success/failure is exactly Beta(1,1), so the binary ablation shares total prior strength. Compute the exact posterior-predictive probability that the observed prefix plus four more answers contains both correct and parseable-incorrect categories. Divide by the same cross-fitted pooled chunk cost used by the controls. Preserve raw binary first-mix closure, eligibility, dispatch width, reservations and prompt cap across arms. This isolates ranking; it does not implement rechecking or change training rewards.
+
+The prior and protocol are fixed before results. No claim of novelty or GRPO variance optimality follows from this construction. The full pre-execution record is DEV-003 in [experiments.md](experiments.md).
+
+**Executed decision: stop this fixed rule.** Parsed-contrast yield versus pooled changes by +4.93% on the historical cache and -6.34% on the Colab cache, below the required consistent +10% margin. The rule shifts optional work toward initially all-fail questions, but that displacement helps one cache and hurts the other. The binary posterior coincides with fresh-only on both caches, so posterior smoothing alone also fails to deliver a distinct useful allocation here. See the complete matched results and all checkpoints in [experiments.md](experiments.md).
+
+**Next hypothesis — suffix recovery, not another prior sweep.** Both the 384-token cap and the absence of suffix data limit what the existing cache can answer. A small fresh paired-cap measurement can test whether unfinished original answers acquire correct, explicit conclusions at a lower marginal cost than restarting. This was proposed in the November 7 review but has not been executed; it is distinct from the old 192-versus-384 smoke comparison. Before collecting, fix a new development manifest, the common scorer, token accounting and stopping criteria. No reserved final questions or existing inspected questions should be used for that measurement.
+
+**DEV-004 implementation and selection.** The mechanism is now implemented in `suffix_recovery.py`; [the frozen protocol](dev004_suffix_recovery.json) specifies twenty fresh development questions, exact coupled 384/1024-token views, a common 1536-additional-token ceiling and fixed-order extension/restart controls. The selected study measures the value of completing unfinished reasoning; it does not claim a novel inference backend or reuse the existing length-prediction estimator. Broad combinations with VIP, capability weighting or pruning remain deferred until this mechanism is measured, so their effects do not confound the first comparison.
+
+The primary endpoint counts correct-answer recovery only from all-fail probes. All-correct responses becoming wrong cannot qualify. Require five all-fail eligible and five spend-comparable questions, a two-question recovery advantage and a 10% token-yield margin, with no substantial all-eligible reversal. Twenty questions may not supply that support; report inconclusive without post-outcome replenishment. The accompanying audit verifies source/data identities, covers all gate-critical views and separates short judgments from suffixes. The twenty-question study is now complete: 61,833 generated tokens and 1,177.91 collector seconds. Only three eligible all-fail and two spend-comparable questions were observed, below both support floors of five. Recorded extension/restart recoveries are 1/0 on the comparable population, below the required two-question advantage. The result is **inconclusive**; neither thresholds nor sample size were changed after outcomes. Preliminary paired-answer review also found extraction failures, so no method promotion or training comparison is justified. The next decision is to validate original-task extraction before a separately frozen larger efficacy study; independent adjudication remains pending.
+
+**DEV-005 scorer decision.** A separately frozen v3 improved inspected fitting cases but failed prompt-disjoint development validation: both v2 and v3 have seven canonical-answer mismatches in 31 clear primary views on eight questions. No new false credits were observed; the required two-error/two-question improvement was absent. The candidate is rejected for adoption, with v2/default labels unchanged. Secondary improvement only extracts an incorrect polynomial and does not establish better correctness measurement. Independent adjudication and a separately specified broader requested-answer/normalization version are next; the inspected validation questions are now development data. See the frozen protocol and negative result in [experiments.md](experiments.md). No new GPU work or training was performed.

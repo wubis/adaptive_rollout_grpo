@@ -1,0 +1,22 @@
+{
+  "version": "status-contrast-v1",
+  "prior": ["1", "1/2", "1/2"],
+  "folds": 5,
+  "fold_seed": 307,
+  "order_seeds": [53, 59, 61, 67, 71],
+  "checkpoint_fractions": [0.5, 0.75, 1.0],
+  "wall_seconds": 600,
+  "max_unused_tokens": 1535,
+  "max_arm_token_gap": 768,
+  "min_relative_gain": 0.1,
+  "min_changed_signatures": 3,
+  "min_comparable_pairs": 20,
+  "max_raw_yield_loss": 0.1,
+  "inputs": {
+    "historical-a100": "a4efe6183b39f5cef45edd3cda39f55b1e3c5d6cbb8776bc9b0bdf5990ee02ea",
+    "colab-l4": "bcf1b38b760950f137d137349bbf679b87269a2266859a7244526e78677191e4"
+  },
+  "config_sha256": "eac084b5e49c56923b47ab1274afbf10a4c34a6796f2334fba27307cb6e5a1b9",
+  "scorer_version": "final-answer-v2",
+  "review": "research/scorer_review.json"
+}

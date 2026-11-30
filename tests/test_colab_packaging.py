@@ -92,6 +92,27 @@ class NotebookPackagingTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 full.build(root / 'notebook.ipynb')
 
+    def test_full_notebook_backups_preserve_distinct_run_identifiers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'source.py').write_text('VALUE = 1\n')
+            with patch.object(full, 'ROOT', root), patch.object(full.subprocess, 'check_output',
+                    side_effect=[b'source.py\0', b'0123456789abcdef\n']):
+                full.build(root / 'notebook.ipynb')
+            notebook = json.loads((root / 'notebook.ipynb').read_text())
+            tree = ast.parse(''.join(notebook['cells'][2]['source']))
+            backup = next(node.value for node in ast.walk(tree)
+                          if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                          and node.targets[0].id == 'backup')
+            expression = compile(ast.Expression(backup), '<backup-path>', 'eval')
+            runs = [Path('/content/project/artifacts/replay.colab-20261119T172930Z'),
+                    Path('/content/project/artifacts/replay.colab-20261129T172930Z')]
+            paths = [eval(expression, {'RUN': run}) for run in runs]
+            self.assertEqual(len(set(paths)), 2)
+            for run, path in zip(runs, paths):
+                self.assertEqual(path.parent, run.parent)
+                self.assertEqual(path.name, run.name + '.zip')
+
 
 if __name__ == '__main__':
     unittest.main()

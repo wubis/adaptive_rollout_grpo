@@ -30,6 +30,8 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Prompt-disjoint first-mix evaluation | `analyze_replay_strategies.py` |
 | Batch uncertainty / matched evaluator | `methods/batch_uncertainty.py`, `batch_allocation_replay.py` |
 | Partial-label batch scenarios | `research/run_batch_screen.py` |
+| Status-aware contrast / fixed-trace review | `methods/status_contrast.py`, `research/run_status_contrast.py` |
+| Paired suffix-recovery measurement / fresh audit | `suffix_recovery.py`, `research/audit_suffix_scoring.py` |
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
 
@@ -124,3 +126,80 @@ Each arm collects subsequent answers from its own changing policy. Match initial
 ## What belongs in Git
 
 Commit reviewable source/tests, these guides, small reproducibility inputs and compact numerical summaries. Keep raw caches, full action traces, generated CSV/JSON reports, source-packed cells/notebooks and session logs under ignored `artifacts/` or a separate shared artifact location. Record hashes and reproduction commands. File extension alone does not determine repository suitability.
+
+Use the experiment as the unit of publication: write the protocol, implement and test, execute the bounded run, record results and the next decision, then commit and push the coherent change. Preserve negative and inconclusive results alongside successful ones. A substantial protocol can be committed before a costly run; do not publish temporary debugging steps merely to create more checkpoints.
+
+| Include in the shared repository | Keep outside version control |
+| --- | --- |
+| Method source and meaningful tests | Raw responses, token IDs and replay caches |
+| Frozen settings, split manifests and input hashes | Full traces, generated CSV/JSON exports, logs and model checkpoints |
+| Concise numerical results, limitations and stop/advance decisions | Source-packed notebooks, duplicate archives and temporary outputs |
+| Primary references and reproducible commands | Personal paths, connection troubleshooting and conversation notes |
+
+Store generated files under `artifacts/`; do not ignore all CSV or JSON files globally because frozen settings and compact evidence use those formats too. Ignore rules do not remove already tracked files. Inspect the exact staged file list and diff before each push, and stage named source/record files rather than generated output directories. Commit subjects describe the concrete research or implementation change; keep tooling and editor names out of them.
+
+Standalone Colab notebooks embed a source snapshot. Rebuild them for a new study rather than unpacking an older snapshot over newer code. The full-notebook builder packages tracked files, so new method modules and tests must be versioned before packaging. Each generated backup preserves the complete run identifier (`replay.colab-<timestamp>.zip`). Saved notebook outputs are historical evidence; check live runtime resources separately before estimating the next GPU budget.
+
+## Status-aware acquisition screen
+
+DEV-003 uses the original binary first-mix dispatcher and a separate selector. Only selected chunks reveal verifier categories; manual review labels annotate a completed trajectory and cannot change its dispatch. The binary posterior is an ablation, not full SARA. Every cutoff in this screen shares the probability-support eligibility filter; the historical cutoff implementation can continue without that filter and remains unchanged.
+
+Put each existing original cache/config pair at `artifacts/inputs/historical-a100/` and `artifacts/inputs/colab-l4/`. Verify their hashes against the protocol before running. Inputs are copied, never moved or rewritten. The default protocol rejects a different cache, prior or scorer contract; the underlying loader rejects reserved/non-calibration plans.
+
+```bash
+python3.13 -B -m unittest discover -s tests -p 'test_status_contrast.py' -v
+python3.13 -B research/run_status_contrast.py \
+  --input-root artifacts/inputs \
+  --protocol research/dev003_status_contrast.json \
+  --output-dir artifacts/dev003-status-contrast-NEW
+```
+
+Use a new output path. `protocol.json` freezes source and protocol identities before evaluation; per-cache reports include fitting/evaluation manifests, selected controls, all ceilings, actual-spend checks and partial-review coverage. `*-traces.json` preserves action-level accounting. Review `summary.json` and retain only compact durable results in `research/`.
+
+If Math-Verify is absent, report skipped scorer tests separately. Metadata replay and review-hash validation do not substitute for rerunning the scorer or establishing independent mathematical correctness. A rule failing its declared margins stays stopped; write a new experiment record before changing the mechanism or collecting fresh responses.
+
+## Fresh paired suffix collection
+
+DEV-004 uses [dev004_suffix_recovery.json](dev004_suffix_recovery.json). Its twenty-question manifest is fixed in [dev004_suffix_manifest.json](dev004_suffix_manifest.json) before generation; all previously assigned and reserved questions are excluded. This is a new action-level diagnostic, distinct from four-new-answer continuation in the earlier replays.
+
+### Repeatable runtime control
+
+Install `requirements-control.txt` in the local control environment. The verified execution route uses a T4; requesting a paid accelerator can fail even when account allowance remains. Provision once, then reuse the named runtime:
+
+```bash
+python3 -B scripts/colab_control.py ensure --session suffix-dev004 --gpus T4
+```
+
+An explicit list such as `--gpus L4 T4` enables bounded fallback. Each allocation request has a 90-second timeout and no hidden retries. After an uncertain request, the controller reconciles live assignments before considering another GPU. It refuses duplicate allocations, hardware mismatches and replacement of an existing session. Reusing a live named session preserves its kernel.
+
+For a runtime already created in the web UI, find its endpoint with `colab sessions`, then use `scripts/colab_control.py attach --session NAME --endpoint ENDPOINT`. Attachment checks the account's live GPU assignment and joins its existing idle kernel. Multiple kernels require an explicit `--kernel-id`; a busy kernel is never restarted or interrupted. Runtime credentials stay in the CLI's private local state and are not printed.
+
+Build the dedicated notebook below. Execute one code cell at a time, using separate receipt paths for each step:
+
+```bash
+python3 -B scripts/colab_control.py exec --session suffix-dev004 \
+  --file artifacts/dev004-suffix-recovery-NEW.ipynb --cell 1 \
+  --receipt artifacts/dev004-control/setup.json
+```
+
+Code cells 1–5 are setup, preparation, bounded collection, analysis/audit export and preservation. The controller requires one explicit cell index; it cannot run an entire notebook implicitly. Check each receipt before the next step. Remote Python exceptions return failure even when the underlying CLI would exit zero; a lost connection records an unknown outcome and does not authorize repeating collection. Every study subprocess uses the explicit source directory, independent of the caller's working directory. Existing pinned dataset bytes may be reused after verifying their hash; run outputs are never overwritten.
+
+The preservation cell prints the archive path/hash and omits browser download prompts under CLI control. Download it with `colab download`, verify its SHA256 and input/output identities locally, then release the runtime created for the study with `colab stop -s NAME`. The notebook remains directly usable in the web UI and offers its usual archive download there.
+
+```bash
+python3.13 -B scripts/build_suffix_notebook.py artifacts/dev004-suffix-recovery-NEW.ipynb
+```
+
+The dedicated builder uses an explicit fifteen-file list instead of `git ls-files`, so untracked suffix/audit modules are included. Its embedded source snapshot and every file are SHA256-checked before use and again before collection. It cannot overwrite an existing generated notebook or unpack over an existing runtime source directory. The older calibration notebook collects a different experiment; do not run its setup/collection cells for DEV-004.
+
+Check current GPU type and available account allowance, then run setup, preparation, bounded collection, analysis/audit export, and preservation cells in that order. Preparation must match the pre-generation protocol/config hashes and exact ordered prompt IDs, then prints the frozen config hash before model collection. The external supervisor caps collection at 3600 seconds including model loading; inference output scores are disabled. Partial failures preserve raw records, completed-prefix counts and the unknown in-flight reservation. A failed/incomplete collection cannot be analyzed as a successful run.
+
+Collection creates a preservation ZIP before analysis. The final notebook cell makes a separate `.final.zip` containing later analysis and audit files; it is also usable after failed collection. Download the final archive, compare its SHA256 locally, and check extracted file identities before releasing the runtime. Never upload either archive, raw responses or generated notebooks to GitHub.
+
+Audit export is not adjudication. Review and lock short extractions before viewing suffixes or reference keys, cover every gate-critical response, and retain judgments as evaluation-only annotations. Numeric success remains `hold_for_scorer_audit`; inadequate all-fail support remains inconclusive. Actual-spend sensitivity and whole collection costs must both be reported.
+
+## Versioned scorer validation
+
+Keep scorer candidates separate from historical/default modules. Before implementation, fix the extraction contract, hashes, fitting/validation questions, compute budget and decision gates in the experiment record. Seal candidate and test hashes before viewing validation responses. Export reference-free opaque packets, lock short judgments before long views, and lock every judgment before prediction/reference comparison. Assistant annotation does not satisfy independent adjudication.
+
+`research/audit_scorer_v3.py` implements the DEV-005 packet/freeze/evaluation procedure; [experiments.md](experiments.md) contains its exact commands and rejected-candidate result. Exports are restricted to `artifacts/`, existing freezes are never overwritten, and evaluation rejects source/packet/key drift or incomplete locks. Retain detailed generated JSON privately and publish only the source, tests, frozen settings and concise Markdown result. A candidate that fails validation stays frozen; a new implementation needs a new version and validation questions. Neither a scorer change nor a diagnostic rescore silently alters completed DEV-004 policy actions or gates.
