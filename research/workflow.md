@@ -32,6 +32,7 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Partial-label batch scenarios | `research/run_batch_screen.py` |
 | Status-aware contrast / fixed-trace review | `methods/status_contrast.py`, `research/run_status_contrast.py` |
 | Paired suffix-recovery measurement / fresh audit | `suffix_recovery.py`, `research/audit_suffix_scoring.py` |
+| Full-eight budget-lookahead screen / matched stopping controls | `methods/budgeted_allocation.py`, `research/run_budgeted_allocation.py` |
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
 
@@ -203,3 +204,9 @@ Audit export is not adjudication. Review and lock short extractions before viewi
 Keep scorer candidates separate from historical/default modules. Before implementation, fix the extraction contract, hashes, fitting/validation questions, compute budget and decision gates in the experiment record. Seal candidate and test hashes before viewing validation responses. Export reference-free opaque packets, lock short judgments before long views, and lock every judgment before prediction/reference comparison. Assistant annotation does not satisfy independent adjudication.
 
 `research/audit_scorer_v3.py` implements the DEV-005 packet/freeze/evaluation procedure; [experiments.md](experiments.md) contains its exact commands and rejected-candidate result. Exports are restricted to `artifacts/`, existing freezes are never overwritten, and evaluation rejects source/packet/key drift or incomplete locks. Retain detailed generated JSON privately and publish only the source, tests, frozen settings and concise Markdown result. A candidate that fails validation stays frozen; a new implementation needs a new version and validation questions. Neither a scorer change nor a diagnostic rescore silently alters completed DEV-004 policy actions or gates.
+
+## Full-eight target-cost screen
+
+DEV-006 uses [the frozen protocol and result](dev006_budgeted_allocation.md). Fit costs on other questions; planning sees only observed counts, remaining tokens and remaining fresh-question count. Full-eight filtering is a collection control, distinct from the original unfiltered fixed-8 learner. Compare actual cost only for a common attained target and report every target failure. An incomplete cheap batch, including a zero-action plan, is not a saving.
+
+`research/run_budgeted_allocation.py` seals the exact protocol, implementation and test identities before loading inputs, and enforces the whole 600-second CPU ceiling with a separate supervisor. Outputs require a new ignored artifact directory; incremental reservation/completion events survive interruption. Review labels annotate retained groups on fixed trajectories only. The implemented candidate failed its margins, so reproduction is diagnostic and does not authorize larger collection or training.

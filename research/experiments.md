@@ -1,6 +1,6 @@
 # Rollout-allocation experiments
 
-Updated November 29, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; [DEV-003 results](dev003_status_contrast_results.json) records the latest screen.
+Updated November 30, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; the latest screen is DEV-006 below.
 
 **Conclusion:** the added methods have not established a robust collection-yield, prediction or GRPO learning improvement. Batch uncertainty changes allocation, but its final prediction advantage reverses between two response caches on the same 60 questions.
 
@@ -14,6 +14,8 @@ Updated November 29, 2026. This is the shared protocol, status and result record
 | DEV-002 | Batch uncertainty and matched controls evaluated on both caches. | Allocation changes, but prediction benefits reverse sign. No adaptive training run. |
 | DEV-003 | Implemented and screened November 29; stopped. | Status-aware acquisition changes choices but parsed-contrast gain versus pooled reverses (+4.93% / -6.34%). Both caches fail the frozen margin. |
 | DEV-004 | Twenty fresh questions collected; inconclusive. | Only 3 eligible all-fail questions and 2 spend-comparable questions, below both support floors of 5. No method promotion or training comparison. |
+| DEV-005 | Separate scorer candidate tested and rejected for adoption. | v2/v3 each have seven mismatches in 31 clear validation views. Historical/default scorers remain unchanged. |
+| DEV-006 | Implemented and executed November 30; stopped. | All primary pairs reach the fixed target, but median token savings versus full-eight filtering are −0.68%/0% on A100/L4 and 0%/0% versus SARA step-two. No GPU training advancement. |
 
 ## Inputs and shared settings
 
@@ -292,3 +294,17 @@ On already inspected fitting data, clear-case mismatches decreased from 12/40 to
 Evaluation took **1.06 seconds** against the 600-second ceiling, excluding annotation and test time; actual new model tokens, optimizer updates and GPU allocations were all **zero**. All 137 tests passed with zero skips, including synthetic extraction contracts, packet blinding, complete judgment locks, identity checks and decision gates. Historical scorer/dependency and DEV-004 source hashes remain unchanged. The private evaluation summary SHA256 is `3879b2b91521bb692cfd014d89f7f0870177db94b8a22fa2d3e7da9cb757b161`; sealed provenance SHA256 is `eb737d09700aad15b20a237a760af5d06942f7ec165f4be407560959288e05c4`. Detailed responses, annotations and generated result JSON remain under ignored `artifacts/`.
 
 **Next decision.** Preserve v3 as the rejected, reproducible candidate; keep v2 as the default and DEV-004 inconclusive. Seek independent adjudication of the locked cases and specify any broader requested-answer/normalization implementation as a new version with a new prompt-disjoint scorer-validation split. Do not patch this sealed candidate against its validation failures, enlarge DEV-004 retrospectively, or begin adaptive-versus-fixed-8 training on this evidence.
+
+## DEV-006: budget-aware full-eight continuation — stopped
+
+The [design](dev006_budgeted_allocation.md) and [fixed settings](dev006_budgeted_allocation.json) specify one lookahead candidate, full-eight filtering and SARA step-two controls, and a global-cost ablation. All target the same four mixed eight-answer groups; the candidate changes continuation/abandonment rather than committing smaller contrasts. Five question folds and five shared orders reuse the existing two calibration caches, with fitting isolated from evaluation questions. The primary endpoint combines target attainment with actual tokens to that target; a cheaper incomplete batch is not an improvement.
+
+The CPU screen is limited to 600 seconds and generates zero new model tokens or optimizer updates. Source/test hashes and exact commands were sealed before execution. A sufficient-support pass needs at least 10% median paired token savings over both principal controls in each cache, no attainment loss, changed decisions and no partial-review ranking reversal. Even a pass would hold for scorer audit and physical GPU readiness. Full thresholds and inconclusive/stop rules are in the design.
+
+**Executed result:** all 25 primary fold/order pairs reach the target for the candidate and each principal control in each cache. Median paired savings versus filtering are **−0.68% A100 / 0% L4**, and versus SARA **0% / 0%**. Actual repeated-order tokens are candidate **270,359/235,750**, filtering **250,156/228,707** and SARA **265,605/236,121**. Changed uniform states are only two/one, below the required three. **Stop this candidate on both caches.** Partial-review sensitivities preserve the unfavorable ranking; they are incomplete and not independent adjudication.
+
+The 12,288 checkpoint has higher candidate target attainment (22/25 A100, 25/25 L4) than filtering (20/25, 24/25) or SARA (18/25, 23/25). At 8,192 the candidate's point-cost model instead stops without sampling, with zero targets attained. Neither observation overrides the predeclared primary result. The linked design records every checkpoint, actual consumption, ablation and diagnosis. No parameters or thresholds changed after outcomes.
+
+The supervised run took **9.67 seconds**, peak worker RSS **95.83 MiB**, and generated **zero new model tokens, optimizer updates or GPU allocations**. All 151 tests pass. A separate reconciliation verified all 600 runs and 6,805 actions, reservations/debits, full-eight groups, fold separation and unchanged source/input identities. Summary SHA256 `7d77ef27d728a876cd8843f745eaa7d517423476c0495f8c779169a15cb43975`; detailed JSON/traces remain private artifacts. Preserve this negative result; do not launch a larger lookahead training run or repeatedly tune these inspected caches. The actual-learning stage still requires a new justified candidate, a fresh manifest and a separate resource/scoring freeze.
+
+**Subsequent source review.** The [learning-utility review](learning_utility_review.md) checks primary papers and pinned public implementations. The selected next control is fixed-4/8/16 learning at matched cumulative compute, followed by gradient/cost allocation only after a common learner, non-ceiling development evaluation, resource preflight and scorer checks. This is a design direction, not another executed or approved-for-promotion method.

@@ -1,0 +1,89 @@
+{
+  "version": "dev006-budgeted-allocation-v1",
+  "status": "frozen_cpu_protocol",
+  "execution_ready": true,
+  "hypothesis": "Budget-aware continuation can assemble the same four mixed groups of eight answers using fewer actual tokens than fixed-threshold stopping or full-eight filtering.",
+  "stage": "cpu_development_screen",
+  "inputs": {
+    "historical-a100": "a4efe6183b39f5cef45edd3cda39f55b1e3c5d6cbb8776bc9b0bdf5990ee02ea",
+    "colab-l4": "bcf1b38b760950f137d137349bbf679b87269a2266859a7244526e78677191e4",
+    "config_sha256": "eac084b5e49c56923b47ab1274afbf10a4c34a6796f2334fba27307cb6e5a1b9",
+    "partial_review_sha256": "cfeb1a6f28e975f5b875d2d520e8424412a0059eebafb6b464c01147a407a2dd"
+  },
+  "scorer": {
+    "version": "final-answer-v2",
+    "source_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+    "dependency_sha256": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc",
+    "dispatch_labels": "recorded_only",
+    "independent_adjudication": "pending"
+  },
+  "split": {
+    "population": "the_existing_60_calibration_questions_only",
+    "folds": 5,
+    "fold_seed": 307,
+    "assignment": "sort prompt IDs lexicographically, shuffle once with Random(307), fold i = shuffled[i::5]",
+    "fit_questions_per_fold": 48,
+    "evaluation_questions_per_fold": 12,
+    "order_seeds": [53, 59, 61, 67, 71],
+    "order_rule": "shuffle each evaluation fold using Random(order_seed), identically for all arms and both caches",
+    "available_answer_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+    "reserved_data_allowed": false
+  },
+  "environment": {
+    "active_questions": 1,
+    "probe": 2,
+    "increment": 2,
+    "group_size": 8,
+    "commit_floor": 8,
+    "target_mixed_groups": 4,
+    "answer_token_cap": 384,
+    "token_ceilings": [8192, 12288, 16384],
+    "primary_token_ceiling": 16384,
+    "reserve": "full8_filter: 8*384 before revealing eight; other arms: 2*384 before each reveal",
+    "debit": "actual tokens of every revealed answer, including discarded uniform and unfinished groups",
+    "stop": ["target reached", "fresh stream exhausted and no useful active continuation", "next reservation cannot fit", "no modeled path to target"]
+  },
+  "arms": {
+    "full8_filter": {"samples_per_fresh_question": 8, "retain": "mixed full-eight groups only"},
+    "sara_step2": {"prior": [1, 1], "abandon_threshold": 0.45, "abandon_comparison": "strict_less_than", "warm_start": false},
+    "budget_lookahead": {"prior": [1, 1], "token_bin": 64, "objective": "probability of reaching the remaining target before the token cap", "finite_fresh_pool": true, "mixed_prefixes": "continue to eight; no early commit or abandonment", "tie_tolerance": 1e-12, "tie_rule": "lower expected remaining modeled token cost, then continue; stop when every feasible action has zero modeled value"},
+    "lookahead_global_cost": {"same_policy_as": "budget_lookahead", "cost_model": "one fitting-only global mean two-answer cost"}
+  },
+  "cost_model": {
+    "fit_answer_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+    "minimum_distinct_questions": 6,
+    "pool_order": ["exact observed (n,s)", "(n,all_fail_or_all_correct_or_mixed)", "n", "all continuation states"],
+    "fresh_cost": "mean first-two-answer cost across the 48 fitting questions",
+    "state_cost": "mean next-two-answer cost, using only fitting-question prefixes",
+    "global_cost": "mean of the per-question mean costs of consecutive pairs (0,1),(2,3),(4,5),(6,7) over fitting questions",
+    "planning_cost": "max(1,ceil(mean_cost/64)) bins; a point estimate independent of the modeled reward branch",
+    "insufficient_pooled_support": "stop_this_screen"
+  },
+  "evaluation": {
+    "primary": "completion of four mixed full-eight groups, then paired actual tokens to that same target",
+    "comparators": ["full8_filter", "sara_step2"],
+    "secondary": ["all three ceilings", "target failures", "groups retained", "actual tokens", "unused budget", "stream exhaustion", "discarded answers", "unique questions", "changed decision states", "planner cost"],
+    "label_scenarios": ["recorded", "colab clear corrections on fixed actions", "colab unresolved optimistic on fixed actions"],
+    "minimum_common_success_pairs_per_cache_and_comparator": 20,
+    "minimum_median_paired_token_saving": 0.1,
+    "minimum_nonnegative_order_seed_totals": 4,
+    "minimum_distinct_changed_uniform_states_per_cache_vs_sara": 3,
+    "allow_target_completion_count_loss": false,
+    "allow_partial_review_ranking_reversal": false,
+    "passed_screen_status": "hold_for_scorer_audit_and_gpu_readiness",
+    "can_promote_method_or_authorize_training": false
+  },
+  "budget": {
+    "cpu_wall_seconds": 600,
+    "new_model_tokens": 0,
+    "optimizer_updates": 0,
+    "gpu_allocations": 0,
+    "overwrite_or_automatic_resume": false
+  },
+  "execution_prerequisites": [
+    "implement and review candidate, controls, evaluator and meaningful tests",
+    "freeze source/test hashes and exact CLI commands before executing",
+    "validate cache/config/review identities and prompt-disjoint cost fits",
+    "verify reserve-before-reveal, full-eight retention and input immutability"
+  ]
+}
