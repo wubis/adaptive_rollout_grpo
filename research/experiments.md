@@ -13,6 +13,7 @@ Updated November 29, 2026. This is the shared protocol, status and result record
 | AUDIT-001 | Targeted preliminary review of 84 Colab answers and partial-label sensitivities completed. | 17 clear missed answers; two unresolved endpoint cases. Independent team adjudication pending. |
 | DEV-002 | Batch uncertainty and matched controls evaluated on both caches. | Allocation changes, but prediction benefits reverse sign. No adaptive training run. |
 | DEV-003 | Implemented and screened November 29; stopped. | Status-aware acquisition changes choices but parsed-contrast gain versus pooled reverses (+4.93% / -6.34%). Both caches fail the frozen margin. |
+| DEV-004 | Protocol and 20-question manifest frozen; not collected. | Fresh paired 384/1024-token suffix recovery; live GPU/allowance verification pending. |
 
 ## Inputs and shared settings
 
@@ -183,3 +184,57 @@ The deferral rule equals binary-posterior/fresh-only behavior in both caches. En
 Before publication, the runner's source-HEAD provenance was made dynamic. A verification repeat preserved every fitting manifest, comparison, metric, gate and action-trace byte; it is a reproduction check, not another empirical experiment. The compact record retains both source identities. The Colab packaging tests also pass, including distinct archive names for distinct run identifiers.
 
 **Publication review, November 29.** Reproduced DEV-003 on the same two hash-validated caches: all compact endpoint metrics, gates and complete action traces matched exactly, including +4.93% / -6.34% versus pooled. With Math-Verify 0.9.0 and ANTLR 4.13.2 installed in an isolated Python 3.13 environment, the current 109-test suite passed with zero skips. The synthetic replay smoke also passed; it is a mechanics check, not model evidence. The negative decision and frozen thresholds remain unchanged.
+
+## DEV-004: fresh suffix-recovery measurement — frozen, not executed
+
+**Hypothesis and change.** For initially all-fail probes containing unfinished original-task responses at 384 tokens, completing existing answers recovers correct conclusions more efficiently than generating new short answers. The 384-token caches contain no suffixes, so they cannot answer this question. This changes the generation action, rather than retuning the failed DEV-003 prior. The study is a fixed-policy mechanism/feasibility diagnostic, not a trained adaptive-versus-fixed-8 comparison.
+
+**Frozen protocol.** [dev004_suffix_recovery.json](dev004_suffix_recovery.json) records the settings and directional development gates before generation. The exact split is now fixed in [dev004_suffix_manifest.json](dev004_suffix_manifest.json), with the prepared config SHA256 `99e5f8b00905f278df3719238281971f366e67647e92519e4293808c1cbb435b`. Manifest order (Algebra training row IDs): `29, 1533, 211, 786, 372, 377, 927, 1224, 1617, 1480, 172, 846, 870, 367, 1505, 440, 248, 300, 1631, 145`. Preparation excluded 128 prior assignments and checked normalized-text exclusions. The runtime must reproduce this exact config and ordered split before collection; do not change source/config between preparation and analysis.
+
+| Component | Predeclared setting |
+| --- | --- |
+| Data | Twenty fresh Algebra training questions, four per Level 1–5, from `EleutherAI/hendrycks_math` revision `33229490b016455e76e3bdf1a14249ce207bf8b6`. Parquet SHA256 `73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f`. |
+| Split | Exclude all smoke, pilot, validation, calibration and reserved replay IDs and normalized texts; deduplicate normalized problem text and require parseable reference answers. Ascending source rows, split seed 1709; no fitting split or response-based prompt selection. |
+| Policy | Qwen2.5-Math-1.5B revision `4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2`, FP32/eager, temperature 1, top-p 1, top-k 0. Eight outputs per prompt; seed 2309 plus manifest position. |
+| Physical collection | Eight streams capped at 1024 tokens for each question: at most 160 completions and 163840 generated tokens, including EOS. External 3600-second supervisor includes model loading and kills blocked inference. No optimizer updates. |
+| Coupled short view | Decode the exact first 384 token IDs of each full stream, stopping at EOS; EOS exactly at 384 makes the short answer complete. Do not generate an independent short-cap batch or assume its RNG would match. |
+| Common probes | First four short views. Eligibility is uniform recorded rewards and at least one truncated probe; the primary population additionally requires all four rewards zero. |
+| Extension arm | Truncated probe indices in ascending order. Reserve 640 additional tokens before revealing each long view; debit its actual token length minus the already-paid short prefix. Replace the short view and stop at first mixed group. |
+| Restart baseline | Short views at indices 4–7 in ascending order. Reserve 384 before each reveal; debit actual tokens, append the response and stop at first mixed group. |
+| Common additional ceiling | 1536 tokens per eligible question in each arm. This can fit fewer extension actions. Report actual consumption and unused allowance separately. |
+| Scorer | Unmodified `final-answer-v2` and Math-Verify 0.9.0 at both endpoints, with source identities frozen in config. A complete original-task answer may count even if generation later truncates. No reference-assisted delimiter repair. |
+
+**Endpoints and matched sensitivity.** Primary: initially all-fail questions obtaining at least one correct answer, per 1000 additional actual tokens, on eligible question pairs whose realized extra-token difference is at most 384. Also report all eligible results, common probe costs, whole physical collection cost, per-question spend gaps/actions, short/long correctness and parseability, lost correctness, parsed contrasts and initially-all-correct groups separately. An all-correct group becoming mixed by losing a correct answer is not a recovery. The realized-spend subset is a development sensitivity, not randomized matching or independent efficacy confirmation. No Brier, pause/resume throughput, KV-cache savings or learning-accuracy claim is measured.
+
+**Success and stopping criteria.** Require at least five eligible all-fail questions and at least five spend-comparable eligible all-fail questions. On the comparable subset require at least two more recovered questions and at least 10% relative recovery-per-additional-token gain over restart; if restart recovers zero, require at least two extension recoveries. Also require no greater than 10% recovery-yield loss on the entire eligible all-fail population. Adequate support with failed margins stops this fixed rule. Inadequate support is **inconclusive**, not evidence of no effect: do not add replacement questions or lower thresholds after observing responses. Any identity/accounting/CUDA/scoring failure stops collection; preserve partial outputs and the unknown in-flight reservation (at most 8192 tokens). Automatic resume/overwrite is disabled. The 20-question sample may miss the support floor; it is deliberately a bounded feasibility study.
+
+**Concurrent scorer validation.** `research/audit_suffix_scoring.py` verifies collected scorer/config/raw/analysis identities, samples 12 pairs uniformly from the whole population before targeted sampling (two per stratum), and includes every common prefix and selected action on all eligible all-fail questions plus every reward reversal. Short and long packets are physically separate. Lock short-answer extraction judgments before opening long views/reference keys; report uncertainty and distinguish assistant annotation from independent adjudication. Packet export leaves `judgment_status=pending` and `can_advance=false`. A numeric pass returns `hold_for_scorer_audit`; it cannot promote a method or authorize training. Every gate-critical response must be reviewed before considering a new policy.
+
+**Exact commands fixed before execution:**
+
+```bash
+python3.13 -B -m unittest discover -s tests -p 'test_suffix*.py' -v
+python3.13 -B scripts/build_suffix_notebook.py artifacts/dev004-suffix-recovery-NEW.ipynb
+```
+
+The generated notebook embeds an explicit source list, including new/untracked method and audit modules, and checks every source hash before collection. It installs the existing pinned verifier/Transformers requirements plus PyArrow, records actual runtime package versions, verifies CUDA, downloads the hash-pinned Parquet, and executes the following sequence in a fresh source directory. First confirm live GPU type and account allowance; saved notebook GPU outputs are historical evidence only.
+
+```bash
+python3 -B suffix_recovery.py prepare \
+  --source artifacts/inputs/algebra-train.parquet \
+  --output-dir artifacts/suffix-dev004-RUN_ID
+python3 -B suffix_recovery.py collect --output-dir artifacts/suffix-dev004-RUN_ID
+python3 -B suffix_recovery.py analyze --output-dir artifacts/suffix-dev004-RUN_ID
+python3 -B research/audit_suffix_scoring.py \
+  --run-dir artifacts/suffix-dev004-RUN_ID \
+  --output-dir artifacts/suffix-dev004-RUN_ID/scorer-audit \
+  --seed 907 --per-stratum 2 --random-pairs 12
+```
+
+**Implementation validation and execution status.** Seventeen driver tests and eleven audit tests passed: exact paired prefixes/EOS, prior-data exclusion, history-only selection, reserve-before-reveal accounting, failed-scoring debit, supervisor timeout/archive, all-fail efficacy boundaries, all-correct degradation exclusion, source drift rejection, complete gate-critical audit coverage and separate short/long packets. These are CPU mechanics checks, not model results. The exact 20-question manifest has been materialized from the hash-pinned Parquet with the pinned verifier before any generation. No new GPU collection has run and no reserved final evaluation has been used. Actual GPU availability remains to be established before launch.
+
+Three packaging checks verify exact archive contents/source hashes, inclusion of new method/audit modules and the frozen manifest, syntactic validity of every generated code cell, rejection of config/protocol/split drift before generation, absence of the older collection command, and preservation of existing outputs. The generated DEV-004 notebook contains fifteen explicitly named source files; generated responses/notebooks remain outside version control. `git diff --check` passed.
+
+**Pre-generation review checkpoint, November 29.** All 110 tests passed with Math-Verify 0.9.0 / ANTLR 4.13.2, with zero skips. The dedicated fifteen-file package includes the suffix driver, audit exporter and frozen manifest; unpacking that exact source snapshot and executing preparation reproduced the config hash and all twenty ordered prompt IDs. The existing calibration notebook was inspected without execution and contains an older source snapshot. Live GPU type and account allowance are still unverified because an authenticated execution connection is unavailable. The bounded collection has **not started**: actual new generated tokens = 0, collection seconds = 0, optimizer updates = 0. This is an unexecuted study, not a measured inconclusive or negative result. No recovery comparison, scorer adjudication or method advancement has occurred.
+
+**Next decision.** After a complete bounded collection, retain the raw/config/collection/analysis/audit records under ignored `artifacts/`, download and verify the final archive before releasing the runtime, and append actual costs and all outcomes here. A credible audited recovery result would justify a separately frozen extension-versus-restart allocator, physical segment/checkpoint provenance and then an adaptive-versus-fixed-8 learning pilot on a non-ceiling development evaluation. A proxy pass alone does not establish improved training.

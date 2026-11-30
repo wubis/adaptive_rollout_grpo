@@ -31,6 +31,7 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Batch uncertainty / matched evaluator | `methods/batch_uncertainty.py`, `batch_allocation_replay.py` |
 | Partial-label batch scenarios | `research/run_batch_screen.py` |
 | Status-aware contrast / fixed-trace review | `methods/status_contrast.py`, `research/run_status_contrast.py` |
+| Paired suffix-recovery measurement / fresh audit | `suffix_recovery.py`, `research/audit_suffix_scoring.py` |
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
 
@@ -156,3 +157,19 @@ python3.13 -B research/run_status_contrast.py \
 Use a new output path. `protocol.json` freezes source and protocol identities before evaluation; per-cache reports include fitting/evaluation manifests, selected controls, all ceilings, actual-spend checks and partial-review coverage. `*-traces.json` preserves action-level accounting. Review `summary.json` and retain only compact durable results in `research/`.
 
 If Math-Verify is absent, report skipped scorer tests separately. Metadata replay and review-hash validation do not substitute for rerunning the scorer or establishing independent mathematical correctness. A rule failing its declared margins stays stopped; write a new experiment record before changing the mechanism or collecting fresh responses.
+
+## Fresh paired suffix collection
+
+DEV-004 uses [dev004_suffix_recovery.json](dev004_suffix_recovery.json). Its twenty-question manifest is fixed in [dev004_suffix_manifest.json](dev004_suffix_manifest.json) before generation; all previously assigned and reserved questions are excluded. This is a new action-level diagnostic, distinct from four-new-answer continuation in the earlier replays.
+
+```bash
+python3.13 -B scripts/build_suffix_notebook.py artifacts/dev004-suffix-recovery-NEW.ipynb
+```
+
+The dedicated builder uses an explicit fifteen-file list instead of `git ls-files`, so untracked suffix/audit modules are included. Its embedded source snapshot and every file are SHA256-checked before use and again before collection. It cannot overwrite an existing generated notebook or unpack over an existing runtime source directory. The older calibration notebook collects a different experiment; do not run its setup/collection cells for DEV-004.
+
+Check current GPU type and available account allowance, then run setup, preparation, bounded collection, analysis/audit export, and preservation cells in that order. Preparation must match the pre-generation protocol/config hashes and exact ordered prompt IDs, then prints the frozen config hash before model collection. The external supervisor caps collection at 3600 seconds including model loading; inference output scores are disabled. Partial failures preserve raw records, completed-prefix counts and the unknown in-flight reservation. A failed/incomplete collection cannot be analyzed as a successful run.
+
+Collection creates a preservation ZIP before analysis. The final notebook cell makes a separate `.final.zip` containing later analysis and audit files; it is also usable after failed collection. Download the final archive, compare its SHA256 locally, and check extracted file identities before releasing the runtime. Never upload either archive, raw responses or generated notebooks to GitHub.
+
+Audit export is not adjudication. Review and lock short extractions before viewing suffixes or reference keys, cover every gate-critical response, and retain judgments as evaluation-only annotations. Numeric success remains `hold_for_scorer_audit`; inadequate all-fail support remains inconclusive. Actual-spend sensitivity and whole collection costs must both be reported.

@@ -1,0 +1,105 @@
+{
+  "experiment": "DEV-004",
+  "version": "suffix-recovery-manifest-v1",
+  "frozen_before_generation": true,
+  "dataset": "EleutherAI/hendrycks_math",
+  "dataset_revision": "33229490b016455e76e3bdf1a14249ce207bf8b6",
+  "dataset_sha256": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f",
+  "protocol_sha256": "dfa007907db0ab458d34bf96f47ecaf5c9d72dfe66f41d0000f88972b2cd6d81",
+  "config_sha256": "99e5f8b00905f278df3719238281971f366e67647e92519e4293808c1cbb435b",
+  "split_seed": 1709,
+  "rollout_seed": 2309,
+  "prompts": [
+    {
+      "prompt_id": "math-algebra-train-29",
+      "level": "Level 3"
+    },
+    {
+      "prompt_id": "math-algebra-train-1533",
+      "level": "Level 3"
+    },
+    {
+      "prompt_id": "math-algebra-train-211",
+      "level": "Level 1"
+    },
+    {
+      "prompt_id": "math-algebra-train-786",
+      "level": "Level 5"
+    },
+    {
+      "prompt_id": "math-algebra-train-372",
+      "level": "Level 2"
+    },
+    {
+      "prompt_id": "math-algebra-train-377",
+      "level": "Level 3"
+    },
+    {
+      "prompt_id": "math-algebra-train-927",
+      "level": "Level 5"
+    },
+    {
+      "prompt_id": "math-algebra-train-1224",
+      "level": "Level 1"
+    },
+    {
+      "prompt_id": "math-algebra-train-1617",
+      "level": "Level 1"
+    },
+    {
+      "prompt_id": "math-algebra-train-1480",
+      "level": "Level 2"
+    },
+    {
+      "prompt_id": "math-algebra-train-172",
+      "level": "Level 4"
+    },
+    {
+      "prompt_id": "math-algebra-train-846",
+      "level": "Level 5"
+    },
+    {
+      "prompt_id": "math-algebra-train-870",
+      "level": "Level 4"
+    },
+    {
+      "prompt_id": "math-algebra-train-367",
+      "level": "Level 5"
+    },
+    {
+      "prompt_id": "math-algebra-train-1505",
+      "level": "Level 4"
+    },
+    {
+      "prompt_id": "math-algebra-train-440",
+      "level": "Level 3"
+    },
+    {
+      "prompt_id": "math-algebra-train-248",
+      "level": "Level 1"
+    },
+    {
+      "prompt_id": "math-algebra-train-300",
+      "level": "Level 4"
+    },
+    {
+      "prompt_id": "math-algebra-train-1631",
+      "level": "Level 2"
+    },
+    {
+      "prompt_id": "math-algebra-train-145",
+      "level": "Level 2"
+    }
+  ],
+  "excluded_ids_sha256": "d63d549ce4207d848dba2bdee2cea8e29f0c58ebb452bd51b215ddaa3cec9ff9",
+  "source_sha256": {
+    "suffix_recovery.py": "6ddf21a2cf82a6fb875d0fe0d177fcd6c9910b2651f2edeaeeb036fa07bc686b",
+    "fixed8.py": "df43d84caf8a69f4ecfedada26b37779baed974c2fa888115c8667cf1c37c9aa",
+    "smoke_fixed8.py": "57a5019255e3258b5b3a996bc242cd21e45c47ef586c2308afebd4c86ea380f3"
+  },
+  "verifier_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+  "verifier_dependency_sha256": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc",
+  "generated_model_tokens": 0,
+  "optimizer_updates": 0,
+  "note": "Prompt identities only. Raw questions, reference keys and full prepared configuration remain external artifacts. Reserved assignments are exclusion inputs only; no final evaluation is performed."
+}
