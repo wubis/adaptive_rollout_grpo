@@ -1,0 +1,55 @@
+{
+  "version": "dev005-scorer-validation-v1",
+  "purpose": "development validation of original-task extraction; no method promotion",
+  "baseline": "final-answer-v2",
+  "candidate": "final-answer-v3",
+  "baseline_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+  "dependency_sha256": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc",
+  "inputs": {
+    "historical-a100": "a4efe6183b39f5cef45edd3cda39f55b1e3c5d6cbb8776bc9b0bdf5990ee02ea",
+    "colab-l4": "bcf1b38b760950f137d137349bbf679b87269a2266859a7244526e78677191e4",
+    "calibration_config": "eac084b5e49c56923b47ab1274afbf10a4c34a6796f2334fba27307cb6e5a1b9",
+    "suffix_raw": "6ce793d303539dfcb1953d6930462d1d1d0a3ae859df2936168ca877ce180cb0",
+    "suffix_config": "99e5f8b00905f278df3719238281971f366e67647e92519e4293808c1cbb435b"
+  },
+  "primary_selection_seed": 3089,
+  "completion_selection_seed_base": 3191,
+  "primary": [
+    {"prompt_id": "math-algebra-train-140", "indices": [8, 10]},
+    {"prompt_id": "math-algebra-train-550", "indices": [7, 10]},
+    {"prompt_id": "math-algebra-train-995", "indices": [5, 10]},
+    {"prompt_id": "math-algebra-train-1375", "indices": [3, 11]},
+    {"prompt_id": "math-algebra-train-1167", "indices": [5, 12]},
+    {"prompt_id": "math-algebra-train-1491", "indices": [4, 5]},
+    {"prompt_id": "math-algebra-train-453", "indices": [5, 15]},
+    {"prompt_id": "math-algebra-train-1497", "indices": [0, 8]}
+  ],
+  "secondary": [
+    {"prompt_id": "math-algebra-train-377", "indices": [1, 6]},
+    {"prompt_id": "math-algebra-train-1505", "indices": [2, 7]}
+  ],
+  "packet_shuffle_seed": 3301,
+  "max_new_model_tokens": 0,
+  "optimizer_updates": 0,
+  "evaluation_wall_seconds": 600,
+  "gates": {
+    "minimum_primary_questions": 8,
+    "minimum_unambiguous_primary_views": 24,
+    "minimum_extraction_errors_removed": 2,
+    "minimum_improved_questions": 2,
+    "maximum_new_false_credits": 0,
+    "allow_per_cache_extraction_error_increase": false,
+    "independent_adjudication_required": true
+  },
+  "contract": [
+    "Extraction never receives the reference answer and never repairs incomplete math using it.",
+    "Stop at the first explicit new-task boundary; do not reenter the original task later.",
+    "An unmarked new problem after a completed conclusion can end the original solution; reasoning outlines and verification are not automatically new tasks.",
+    "Select the latest complete answer to the requested variable or quantity; do not select intermediate roots, component variables or unresolved alternatives.",
+    "Closed requested-variable assignments, explicit quantity/unit conclusions and complete final simplify/expand expressions can answer without a box.",
+    "An earlier complete answer survives a later unfinished derivation; an explicit unresolved retraction or conflicting final alternatives require abstention.",
+    "A balanced box can survive an unfinished outer wrapper; an incomplete answer payload or bare numeric tail at truncation cannot.",
+    "Ambiguous manual judgments remain unresolved and are excluded from clear-case metrics, with coverage reported.",
+    "Do not alter historical labels, DEV-004 eligibility, actions, stopping or conclusions."
+  ]
+}
