@@ -36,6 +36,7 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
 | Fixed-4/8/16 common-learner controls | `learning_controls.py`, `research/prepare_learning_controls.py`, `scripts/package_learning_controls.py` |
+| Staged blind learning-score audit / fresh warm-up manifest | `research/audit_learning_scores.py`, `research/prepare_learning_signal.py` |
 
 ## 1. Specify the experiment
 
@@ -139,6 +140,10 @@ python -B scripts/package_learning_controls.py artifacts/source-NEW.zip \
 
 This preparation reproduces the v2 development selection, including its v1 exclusions; it does not create an untouched confirmation split. Inspect the source/config hashes and the [versioned protocol](dev007_learning_controls.md), including batched-evaluation preflight and combined consumption, before any run. Do not overwrite the frozen manifests or reuse a completed output directory. The executed v2 controls failed their improvement gates; these commands are for reproduction, not automatic authorization to expand the study.
 
+DEV-008 adds [warmup_fixed8.py](../warmup_fixed8.py), atomic optimizer/RNG checkpoints and an explicit [source packager](../scripts/package_warmup_fixed8.py). Install `requirements-warmup.txt` for its pinned LoRA dependencies. A separate readiness plan must bind the frozen data/source identities, independently attested scoring result and live resource preflight; a plan cannot change the original design's false readiness flag. Clean pauses at 0/10 can resume only with unchanged logs/consumption and runtime profile; failures preserve reservations and cannot automatically retry. See the [design and preliminary diagnostic](dev008_learning_signal.md): scoring readiness remains unmet, so these tools do not yet authorize GPU execution.
+
+The separately registered [DEV-011 diagnostic](dev011_memory_repair.md) repairs the T4 training-memory path with non-reentrant activation checkpointing and zero-dropout train/eval parity checks, retaining the original loss and scorer. It adds input-length generation microbatches without filtering questions, every-update atomic recovery snapshots, live local downloads and SHA256 verification. Its twenty-update run completed, but neither this infrastructure result nor CPU unit tests establish adaptive-allocation superiority. Keep the earlier resource/OOM failures and their costs; record independent-scoring and replication limits alongside the positive recorded-reward signal.
+
 ## What belongs in Git
 
 Commit reviewable source/tests, these guides, small reproducibility inputs and compact numerical summaries. Keep raw caches, full action traces, generated CSV/JSON reports, source-packed cells/notebooks and session logs under ignored `artifacts/` or a separate shared artifact location. Record hashes and reproduction commands. File extension alone does not determine repository suitability.
@@ -215,6 +220,24 @@ Collection creates a preservation ZIP before analysis. The final notebook cell m
 Audit export is not adjudication. Review and lock short extractions before viewing suffixes or reference keys, cover every gate-critical response, and retain judgments as evaluation-only annotations. Numeric success remains `hold_for_scorer_audit`; inadequate all-fail support remains inconclusive. Actual-spend sensitivity and whole collection costs must both be reported.
 
 ## Versioned scorer validation
+
+For the complete DEV-011/012 learning endpoint review, run
+`python -m research.audit_fixed8_replication prepare --config RAW_CONFIG --rollouts RAW_LOG --output artifacts/NEW_REVIEW`.
+The exporter includes every step-zero/twenty evaluation view, deduplicates identical
+responses within question, and removes gold, scores and checkpoint/seed labels.
+Share only `extraction-review-bundle.zip` with a reviewer. Use the same module's
+`lock-extraction`, `reveal-gold`, and `report` commands with `--output` and, where
+required, `--judgments`. All exports, references and reviewer information remain
+under ignored `artifacts/`; nothing is sent automatically. Independent human
+and blinded attestations are required; automated review cannot become independent
+by being repeated. Unresolved answers/references block complete independent
+accuracy conclusions. Report reviewed and original labels separately.
+
+DEV-012's frozen seed list, conditional-data scope, budgets and decision rule are
+in [dev012_seed_replication.md](dev012_seed_replication.md). Its explicit execution
+package includes new untracked modules and verifies all source/config hashes.
+Do not modify or substitute a seed after learning starts, pool repeated questions
+as independent data, or reuse DEV-011's discovery result as a new replication.
 
 Keep scorer candidates separate from historical/default modules. Before implementation, fix the extraction contract, hashes, fitting/validation questions, compute budget and decision gates in the experiment record. Seal candidate and test hashes before viewing validation responses. Export reference-free opaque packets, lock short judgments before long views, and lock every judgment before prediction/reference comparison. Assistant annotation does not satisfy independent adjudication.
 

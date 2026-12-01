@@ -1,8 +1,8 @@
 # Rollout-allocation experiments
 
-Updated November 30, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; the latest learning-control study is DEV-007 below.
+Updated November 30, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; fixed-group controls are DEV-007, the longer fixed-eight discovery is [DEV-011](dev011_memory_repair.md), and its completed seed repetitions are [DEV-012](dev012_seed_replication.md).
 
-**Conclusion:** the added methods have not established a robust collection-yield, prediction or GRPO learning improvement. Batch uncertainty changes allocation, but its final prediction advantage reverses between two response caches on the same 60 questions.
+**Conclusion:** the added methods have not established a robust collection-yield, prediction or GRPO learning improvement. Batch uncertainty changes allocation, but its final prediction advantage reverses between two response caches on the same 60 questions. The longer fixed-eight discovery run gained six recorded correct answers; both registered new seeds lost one, so its positive recorded signal did not replicate. Adaptive GPU learning for the replay policies remains untested.
 
 ## Study status
 
@@ -17,6 +17,21 @@ Updated November 30, 2026. This is the shared protocol, status and result record
 | DEV-005 | Separate scorer candidate tested and rejected for adoption. | v2/v3 each have seven mismatches in 31 clear validation views. Historical/default scorers remain unchanged. |
 | DEV-006 | Implemented and executed November 30; stopped. | All primary pairs reach the fixed target, but median token savings versus full-eight filtering are −0.68%/0% on A100/L4 and 0%/0% versus SARA step-two. No GPU training advancement. |
 | DEV-007 | Shared learner extended and fixed-4/8/16 controls trained on T4; replacement candidates stopped. | One-seed LoRA pilot scores 34/34/35 of 64, versus 32 initially. Fixed-4/16 spend 7.14%/4.80% more training tokens than fixed-8 and fail the frozen improvement gates. |
+| DEV-008 | Staged preliminary scoring review and checkpointing runner completed; no GPU run. | 12 missed correct answers in 43 clear, targeted unique views; non-independent diagnostic only. Independent review/scorer validation precede the frozen 20-update fixed-eight reference. |
+| DEV-009 | Three GPU functional/resource screens executed; no main learning. | Update/generation checks passed, but forecast gates failed. Preserve the resource failures and charge 7,440 tokens / 298.95 seconds. |
+| DEV-010 | Actual fixed-eight GPU learning attempted; interrupted at update eight. | Seven complete updates, initial recorded score 35/64; CUDA OOM in training log-softmax. No terminal comparison: inconclusive. Local telemetry survives, but the full raw archive/checkpoints were not recovered before the Colab assignment ended. |
+| DEV-011 | Memory repair and all twenty fresh fixed-eight GPU updates completed. | Recorded 26→31→32/64 at steps 0/10/20; six wins, zero losses, p=0.015625. Single-run gate passes, but DEV-012 fails replication. Independent scoring and actual adaptive comparison remain pending. 143,702 tokens / 2,693.50 seconds; all 21 recovery snapshots and full raw archive verified locally. |
+| DEV-012 | Both twenty-update seed repetitions completed and raw results reconciled. | seed-97 26→25/64; seed-113 26→25/64. Registered both-seeds-pass rule not met; independent human scoring pending. 295,429 tokens / 5227.69 seconds combined. Same inspected split, not fresh-data confirmation; no adaptive promotion. |
+
+Unit tests validate implementation mechanics, not strategy efficacy. DEV-001/002/003/006 are offline replay studies, not adaptive GPU training comparisons. DEV-004 collected GPU action outcomes without policy learning. DEV-005 is scorer validation. DEV-007 trained fixed group-size controls only; DEV-010 attempted a longer fixed-eight trajectory but did not finish. The proposed gradient-utility controller and adaptive (4,12)/(8,8)/(12,4) learning comparison have not been implemented or executed. No added method has established a robust learning improvement.
+
+A failed replay margin means failure of that collection/prediction proxy under
+its frozen cache protocol. It does not establish failure of on-policy trained-model
+accuracy. Resource forecasts and OOM are feasibility/infrastructure outcomes,
+not method-efficacy estimates. Faithful GPU training comparisons of the replay
+policies remain unexecuted and require an explicit bridge from their original
+action space to the common learner. Merely generating a new cache or changing
+group sizes is not a substitute for those comparisons.
 
 ## Inputs and shared settings
 
@@ -321,3 +336,13 @@ The successful v2 execution initializes each arm identically and trains sixteen 
 V2 generates **119,654 tokens** (53,325 training, 66,329 evaluation), with 32,400 logical input tokens and **2,642.57 supervised seconds** against 2,700. Across preflights and the aborted attempt, known generation is **126,152**, conservatively at most **126,536**, and summed stage time is **3,037.36 seconds**, within the 163,840/3,600 envelope. All 160 tests and independent reconciliation/re-scoring of 448 responses pass. The downloaded result archive SHA256 is `c9f3955c1d91c374259f457f41ec8a1903e90d695af57ec7eef6069b05fd8401`. Source/config seals remain unchanged; detailed outputs and model adapters remain private artifacts. The runtime was released after preservation.
 
 Keep fixed-eight as the reference and the count-parameterized generator/updater as infrastructure. Do not enlarge or retune this screen after outcomes. A longer shared warm-up and separately specified gradient-utility measurement, alongside independent scorer review, are prerequisites for a new adaptive learning experiment. The one-seed, four-update LoRA comparison does not establish superiority over the historical full-parameter model. No reserved final evaluation was performed.
+
+## DEV-008: scoring readiness and longer fixed-eight reference
+
+The [design](dev008_learning_signal.md) and [fixed settings](dev008_readiness.json) separate gold-blind diagnostic review of DEV-007 from a twenty-update warm-up design. Selection includes all unparseable views, reward-disagreement questions and sixteen randomly selected questions. Exact duplicate views reduce 136 source-view mappings to **44 unique views on 34 questions**. Gold and recorded scores are withheld in stages; templates are blank and no independent annotation is claimed. Reviewer information and response packets remain local artifacts. This targeted audit cannot estimate a population-wide scorer error rate or retroactively change DEV-007.
+
+The [new manifest](dev008_warmup_manifest.json) fixes **40 training / 64 evaluation** questions after 532 exclusions. Warm-up endpoints are steps 0/10/20, with step 20 primary; the separately proposed envelope is 196,608 generated tokens and 3,600 supervised seconds. Qwen warm-up outcomes remain unknown. The runner now persists trainable weights, optimizer, RNG, progress and consumption; CPU 20-update versus pause-at-10/resume trajectories match bitwise using the existing loss. An explicit seventeen-file source package includes new untracked modules. All 186 tests pass. Source/data identities and live resource evidence remain required before supervised execution. The later 4/12 adaptive allocation contrast needs its own validated statistic, fitting/reference samples and frozen comparison protocol.
+
+**Preliminary diagnostic.** All 44 extraction judgments were locked before gold release, then correctness verdicts before score/checkpoint reveal. A model review explicitly declared non-independence: 37 complete answers, six unfinished, one ambiguous; 43 clear views included **12 complete correct answers recorded as unparseable/zero**, and no clear false credits. The deduplicated misses map to 34 source views and are not independent observations. Decision: `preliminary_only`; these targeted counts are not a population error-rate estimate. Original DEV-007 scores/results and the default scorer are unchanged. Independent review uses a separate blank export. Any correction needs a new version and prompt-disjoint validation before the warm-up; no threshold was relaxed and no DEV-008 GPU/model-generation budget was consumed.
+
+DEV-008 itself generated zero new model tokens, optimizer updates or GPU allocations. Its warm-up was not executed under that original readiness gate; DEV-009–012 are separately scoped diagnostics listed above. No historical scorer or learning result changed, and no allocator was promoted.

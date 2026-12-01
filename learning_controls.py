@@ -30,17 +30,19 @@ def init_metrics():
                 clipped_tokens=0, generated_tokens=0, input_tokens=0)
 
 
-def collected(model, tokenizer, problem, count, cap, ledger, *, phase, arm=None):
+def collected(model, tokenizer, problem, count, cap, ledger, *, phase, arm=None, microbatch=4):
     from smoke_fixed8 import generate
+    if type(microbatch) is not int or not 1<=microbatch<=count:
+        raise ValueError('Invalid generation microbatch')
     reserved = count * cap
     if ledger["generated_tokens"] + reserved > ledger["limit"]:
         raise RuntimeError("Whole-run token reservation cannot fit")
     ledger["pending"] = dict(phase=phase, arm=arm, tokens=reserved)
     save(ledger["path"], {k: v for k, v in ledger.items() if k != "path"})
     answers, input_tokens = [], 0
-    for start in range(0, count, 4):
+    for start in range(0, count, microbatch):
         prompt, chunk = generate(model, tokenizer, problem, cap, sample=phase != "evaluation",
-                                 group_size=min(4, count-start))
+                                 group_size=min(microbatch, count-start))
         answers.extend(chunk)
         # Count logical input tokens for each generated response, excluding padding.
         input_tokens += prompt.numel()*len(chunk)
@@ -48,7 +50,7 @@ def collected(model, tokenizer, problem, count, cap, ledger, *, phase, arm=None)
         ledger["input_tokens"] += prompt.numel()*len(chunk)
         ledger["pending"]["tokens"] -= len(chunk)*cap
         save(ledger["path"], {k: v for k, v in ledger.items() if k != "path"})
-        if len(chunk) != min(4, count-start) or any(not 1 <= c.ids.numel() <= cap for c in chunk):
+        if len(chunk) != min(microbatch, count-start) or any(not 1 <= c.ids.numel() <= cap for c in chunk):
             raise RuntimeError("Sampler returned an unexpected response count or length")
     ledger["pending"] = None
     save(ledger["path"], {k: v for k, v in ledger.items() if k != "path"})
