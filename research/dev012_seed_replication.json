@@ -1,0 +1,37 @@
+{
+  "experiment": "DEV-012",
+  "version": "fixed8-two-seed-replication-v1",
+  "base_config_sha256": "d78f1131b8c5283ed8148fe7e43bd7f61cdbef4671fec936d74d6bbb29540120",
+  "base_manifest_sha256": "6750587a2bad38340815536707ffef7a5dd86ba7bcd156900d55d0fb7bdd5059",
+  "original_result_sha256": "93a5634dad0b21b0c9bb2b2cc62b01a1772c941d8ca7bf1992802ddf32429cf6",
+  "scorer_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+  "new_runs": [
+    {"run_id": "seed-97", "initialization_seed": 97, "rollout_seed": 3467},
+    {"run_id": "seed-113", "initialization_seed": 113, "rollout_seed": 3911}
+  ],
+  "maximum_new_runs": 2,
+  "maximum_generated_tokens_per_run": 196608,
+  "maximum_supervised_seconds_per_run": 3600,
+  "maximum_memory_verification_seconds_per_run": 240,
+  "maximum_generated_tokens_combined": 393216,
+  "maximum_supervised_seconds_combined": 7200,
+  "verification_model_generated_tokens_per_run": 0,
+  "verification_synthetic_optimized_tokens_per_run": 6144,
+  "data_scope": "Reuse the exact DEV-011 forty training and sixty-four development questions in the same order. This measures training-seed robustness conditional on an already inspected split, not fresh-data confirmation. No reserved final data.",
+  "fixed_settings": "All base config fields unchanged except experiment/version and initialization/rollout seeds. Same FP32 eager LoRA/AdamW/GRPO loss, original updater, eight responses per question, cap 384, twenty updates, evaluations 0/10/20, and input-length-only generation microbatch rule.",
+  "primary": "For each new seed, use step 20 versus its own step 0 on all 64 pairs. Same DEV-011 gate: complete twenty updates/all pairs, baseline strictly between zero and ceiling, net >=4 correct and one-sided exact paired p<=0.05. Strong recorded-score replication requires BOTH new seeds to pass. No pooled question-by-seed significance test.",
+  "interpretation": "Report the original seed separately as discovery; report both new seeds and descriptive range/mean across all three. A positive seed without its registered significance margin is directional only. Any incomplete run is inconclusive; any complete nonpositive net demonstrates seed inconsistency. Do not replace failed seeds or choose checkpoint ten.",
+  "audit": "Export the complete step-0/20 evaluation matrix into shuffled deduplicated blind extraction packets without gold, scores, seed/checkpoint labels or selection reasons. Lock original-task answer extraction before revealing references. Automated judgments are non_independent. Independent human, blinded, complete judgments and resolution of disputed references are required for independent mathematical accuracy claims; changed labels remain separate from recorded scores.",
+  "snapshots": "Verify and download atomic adapter/optimizer/RNG/raw-prefix snapshots at steps 0..20, live logs/ledgers, full archive, and execution-source hashes. No automatic crash retry or budget refund.",
+  "stop_conditions": [
+    "Source/config/scorer mismatch",
+    "Memory check failure or 240 seconds",
+    "OOM, nonfinite update or log-probability mismatch",
+    "Token reservation cannot fit",
+    "3600 supervised seconds for a run",
+    "Twenty updates completed"
+  ],
+  "can_promote_allocator": false,
+  "can_claim_independent_mathematical_improvement": false,
+  "reserved_final_data_allowed": false
+}

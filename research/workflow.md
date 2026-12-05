@@ -32,8 +32,11 @@ Allocation research and measurement development proceed in parallel. Literature 
 | Partial-label batch scenarios | `research/run_batch_screen.py` |
 | Status-aware contrast / fixed-trace review | `methods/status_contrast.py`, `research/run_status_contrast.py` |
 | Paired suffix-recovery measurement / fresh audit | `suffix_recovery.py`, `research/audit_suffix_scoring.py` |
+| Full-eight budget-lookahead screen / matched stopping controls | `methods/budgeted_allocation.py`, `research/run_budgeted_allocation.py` |
 | Per-question cross-cache diagnosis | `research/diagnose_batch_replays.py` |
 | Actual fixed-8 learning | `fixed8.py`, `smoke_fixed8.py`, `pilot_fixed8.py` |
+| Fixed-4/8/16 common-learner controls | `learning_controls.py`, `research/prepare_learning_controls.py`, `scripts/package_learning_controls.py` |
+| Staged blind learning-score audit / fresh warm-up manifest | `research/audit_learning_scores.py`, `research/prepare_learning_signal.py` |
 
 ## 1. Specify the experiment
 
@@ -54,7 +57,7 @@ Keep fitting/evaluation questions separate and all answers for a question togeth
 Use Python 3.10 or newer. The complete suite was verified on Python 3.13 with the pinned verifier:
 
 ```bash
-uv run --no-project --with 'math-verify[antlr4_13_2]==0.9.0' \
+uv run --no-project --with 'torch==2.11.0' --with 'math-verify[antlr4_13_2]==0.9.0' \
   python -B -m unittest discover -s tests -v
 python3 -B research/synthetic_replay_smoke.py
 ```
@@ -119,9 +122,27 @@ This procedure does not block parallel research. A proxy improvement is supporti
 
 ## 6. Test learning and confirm
 
-The adaptive-versus-fixed-8 training runner is not yet implemented. It needs variable-size groups, within-group advantages, explicit prompt/completion loss weighting, checkpoint persistence and accuracy evaluation. Verify parity with fixed-8 on identical eight-answer inputs.
+The fixed-4/8/16 control runner reuses the original generator and updater with explicit group counts and prompt/completion weighting. Defaults retain the original eight-answer path. DEV-007 checks parity, fresh development accuracy and actual compute under a separately frozen common profile. Its explicit source package includes untracked runtime modules and verifies hashes. An adaptive training controller is still not integrated; it requires its own frozen comparison against the best fixed control and independent scorer checks.
 
 Each arm collects subsequent answers from its own changing policy. Match initialization, scorer, optimizer, data and cumulative-token checkpoints. Log discarded/optimized tokens, update count, time and memory. Use a non-ceiling development evaluation; freeze the method before evaluating questions unused in development.
+
+For the DEV-007 LoRA profile, install `peft==0.17.1` alongside `requirements-colab.txt` in the checked CUDA runtime. The original full-FP32 default does not require PEFT. Run the bounded functional preflight, then prepare a new output/config and explicit source package:
+
+```bash
+python -B learning_controls.py preflight --output artifacts/preflight-NEW --seconds 600
+python -B research/prepare_learning_controls.py \
+  --source artifacts/inputs/algebra-train.parquet \
+  --preflight artifacts/preflight-NEW/preflight.json \
+  --output artifacts/config-NEW.json --manifest artifacts/manifest-NEW.json
+python -B scripts/package_learning_controls.py artifacts/source-NEW.zip \
+  --config artifacts/config-NEW.json
+```
+
+This preparation reproduces the v2 development selection, including its v1 exclusions; it does not create an untouched confirmation split. Inspect the source/config hashes and the [versioned protocol](dev007_learning_controls.md), including batched-evaluation preflight and combined consumption, before any run. Do not overwrite the frozen manifests or reuse a completed output directory. The executed v2 controls failed their improvement gates; these commands are for reproduction, not automatic authorization to expand the study.
+
+DEV-008 adds [warmup_fixed8.py](../warmup_fixed8.py), atomic optimizer/RNG checkpoints and an explicit [source packager](../scripts/package_warmup_fixed8.py). Install `requirements-warmup.txt` for its pinned LoRA dependencies. A separate readiness plan must bind the frozen data/source identities, independently attested scoring result and live resource preflight; a plan cannot change the original design's false readiness flag. Clean pauses at 0/10 can resume only with unchanged logs/consumption and runtime profile; failures preserve reservations and cannot automatically retry. See the [design and preliminary diagnostic](dev008_learning_signal.md): scoring readiness remains unmet, so these tools do not yet authorize GPU execution.
+
+The separately registered [DEV-011 diagnostic](dev011_memory_repair.md) repairs the T4 training-memory path with non-reentrant activation checkpointing and zero-dropout train/eval parity checks, retaining the original loss and scorer. It adds input-length generation microbatches without filtering questions, every-update atomic recovery snapshots, live local downloads and SHA256 verification. Its twenty-update run completed, but neither this infrastructure result nor CPU unit tests establish adaptive-allocation superiority. Keep the earlier resource/OOM failures and their costs; record independent-scoring and replication limits alongside the positive recorded-reward signal.
 
 ## What belongs in Git
 
@@ -200,6 +221,30 @@ Audit export is not adjudication. Review and lock short extractions before viewi
 
 ## Versioned scorer validation
 
+For the complete DEV-011/012 learning endpoint review, run
+`python -m research.audit_fixed8_replication prepare --config RAW_CONFIG --rollouts RAW_LOG --output artifacts/NEW_REVIEW`.
+The exporter includes every step-zero/twenty evaluation view, deduplicates identical
+responses within question, and removes gold, scores and checkpoint/seed labels.
+Share only `extraction-review-bundle.zip` with a reviewer. Use the same module's
+`lock-extraction`, `reveal-gold`, and `report` commands with `--output` and, where
+required, `--judgments`. All exports, references and reviewer information remain
+under ignored `artifacts/`; nothing is sent automatically. Independent human
+and blinded attestations are required; automated review cannot become independent
+by being repeated. Unresolved answers/references block complete independent
+accuracy conclusions. Report reviewed and original labels separately.
+
+DEV-012's frozen seed list, conditional-data scope, budgets and decision rule are
+in [dev012_seed_replication.md](dev012_seed_replication.md). Its explicit execution
+package includes new untracked modules and verifies all source/config hashes.
+Do not modify or substitute a seed after learning starts, pool repeated questions
+as independent data, or reuse DEV-011's discovery result as a new replication.
+
 Keep scorer candidates separate from historical/default modules. Before implementation, fix the extraction contract, hashes, fitting/validation questions, compute budget and decision gates in the experiment record. Seal candidate and test hashes before viewing validation responses. Export reference-free opaque packets, lock short judgments before long views, and lock every judgment before prediction/reference comparison. Assistant annotation does not satisfy independent adjudication.
 
 `research/audit_scorer_v3.py` implements the DEV-005 packet/freeze/evaluation procedure; [experiments.md](experiments.md) contains its exact commands and rejected-candidate result. Exports are restricted to `artifacts/`, existing freezes are never overwritten, and evaluation rejects source/packet/key drift or incomplete locks. Retain detailed generated JSON privately and publish only the source, tests, frozen settings and concise Markdown result. A candidate that fails validation stays frozen; a new implementation needs a new version and validation questions. Neither a scorer change nor a diagnostic rescore silently alters completed DEV-004 policy actions or gates.
+
+## Full-eight target-cost screen
+
+DEV-006 uses [the frozen protocol and result](dev006_budgeted_allocation.md). Fit costs on other questions; planning sees only observed counts, remaining tokens and remaining fresh-question count. Full-eight filtering is a collection control, distinct from the original unfiltered fixed-8 learner. Compare actual cost only for a common attained target and report every target failure. An incomplete cheap batch, including a zero-action plan, is not a saving.
+
+`research/run_budgeted_allocation.py` seals the exact protocol, implementation and test identities before loading inputs, and enforces the whole 600-second CPU ceiling with a separate supervisor. Outputs require a new ignored artifact directory; incremental reservation/completion events survive interruption. Review labels annotate retained groups on fixed trajectories only. The implemented candidate failed its margins, so reproduction is diagnostic and does not authorize larger collection or training.

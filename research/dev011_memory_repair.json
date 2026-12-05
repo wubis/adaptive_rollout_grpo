@@ -1,0 +1,31 @@
+{
+  "experiment": "DEV-011",
+  "version": "activation-checkpointed-fixed8-v1",
+  "purpose": "Repair memory/preservation failures and run one fresh twenty-update fixed-eight diagnostic; no adaptive method or scorer is promoted.",
+  "config_sha256": "d78f1131b8c5283ed8148fe7e43bd7f61cdbef4671fec936d74d6bbb29540120",
+  "manifest_sha256": "6750587a2bad38340815536707ffef7a5dd86ba7bcd156900d55d0fb7bdd5059",
+  "scorer_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+  "maximum_generated_tokens": 196608,
+  "maximum_supervised_seconds": 3600,
+  "maximum_memory_verification_seconds": 240,
+  "verification_model_generated_tokens": 0,
+  "verification_synthetic_optimized_tokens": 6144,
+  "memory_verification": "Use the longest encoded new-study input and the prior OOM question, eight distinct fixed 384-token fixture answers each. Compute old log-probabilities without gradients, then apply the original updater with non-reentrant activation checkpointing and alternating synthetic rewards. Require finite nonzero gradient, parameter movement and the unchanged log-probability tolerance. Restore exact initialized trainable weights and discard the verification optimizer before learning.",
+  "checkpointing": "use_reentrant=False, enabled in train mode only for updates; require zero dropout and return to eval mode for generation. FP32/eager attention, LoRA profile and original GRPO loss unchanged.",
+  "generation_memory_rule": "Keep eight responses per question. Generation microbatch eight for input <=512 tokens, four for 513..1024, two above 1024; rule uses encoded input before generation and never response rewards.",
+  "data": "Forty new training and sixty-four development questions, seed 5789, same level counts, excluding all 636 previously assigned IDs and normalized text; no reserved final data.",
+  "evaluation": "Same 64 questions at steps 0/10/20; 20 sole primary. Require all 20 updates/all 64 pairs, nondegenerate baseline, >=4 extra recorded correct and exact paired one-sided p<=0.05; positive held for independent scoring and replication. Incomplete/ceiling is inconclusive. No checkpoint selection, replenishment or threshold changes.",
+  "snapshots": "Atomic adapter/optimizer/RNG/consumption/response-prefix snapshot after every completed update and step zero. Independently SHA256-verify and download each snapshot plus live response/ledger files while the job runs.",
+  "budget_scope": "This is a separately registered fresh-data study. Earlier DEV-009/010 consumption (61527 generated tokens and 1158.41 supervised seconds) remains reported; it is not reclassified or erased. The new 196608/3600 envelope includes its model load and zero-generation memory verification.",
+  "stop_conditions": [
+    "Source/data/scorer identity mismatch",
+    "Memory verification fails or exceeds 240 seconds",
+    "OOM/nonfinite update/log-probability disagreement",
+    "Generation reservation cannot fit",
+    "3600 supervised seconds",
+    "Twenty updates completed"
+  ],
+  "can_promote_allocator": false,
+  "can_claim_mathematical_accuracy_improvement": false,
+  "reserved_final_data_allowed": false
+}

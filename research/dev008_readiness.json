@@ -1,0 +1,149 @@
+{
+  "experiment": "DEV-008",
+  "version": "dev008-readiness-v1",
+  "status": "design_frozen_not_gpu_execution_ready",
+  "purpose": "Diagnose recorded-score reliability and specify a longer common fixed-eight warm-up before adaptive allocation.",
+  "inputs": {
+    "dev007_archive_sha256": "c9f3955c1d91c374259f457f41ec8a1903e90d695af57ec7eef6069b05fd8401",
+    "dev007_config_sha256": "6e121a09bff9173457b502889df8140ab116f63d9ef018dc3f9bb4295b3a7e50",
+    "scorer_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+    "scorer_dependency_sha256": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc"
+  },
+  "audit": {
+    "population": "DEV-007 v2 initial and fixed-4/8/16 terminal evaluation views only; 64 questions x 4 checkpoints",
+    "selection": [
+      "all recorded unparseable views",
+      "all four views of any question whose recorded reward differs between checkpoints",
+      "all four views of 16 questions sampled uniformly without replacement from the full 64-question population"
+    ],
+    "random_question_seed": 8813,
+    "random_question_count": 16,
+    "packet_shuffle_seed": 8821,
+    "deduplication": "same question ID, exact completion bytes and inferred truncation; preserve all source-view mappings privately",
+    "primary_critical": "all views of questions with fixed-4 versus fixed-8 or fixed-16 versus fixed-8 reward disagreement",
+    "stage_order": [
+      "gold/score/checkpoint-blind answer-extraction judgment lock",
+      "gold-reference correctness judgment lock bound to extraction lock",
+      "reveal recorded scores and report diagnostic errors"
+    ],
+    "annotations_generated_automatically": false,
+    "independence": "Both stages require explicit independent-human and blinding attestations for a readiness pass; software records declarations, not verified independence.",
+    "gates": {
+      "minimum_questions": 16,
+      "minimum_clear_unique_views": 32,
+      "minimum_clear_fraction": 0.9,
+      "maximum_false_credits": 0,
+      "maximum_missed_correct": 0,
+      "all_primary_critical_views_clear": true,
+      "pass_status": "eligible_for_next_protocol_review_only",
+      "can_change_scorer_or_historical_results": false
+    },
+    "maximum_unique_views": 256,
+    "cpu_wall_seconds": 600,
+    "new_model_tokens": 0,
+    "gpu_allocations": 0,
+    "report_scope": "targeted diagnostic audit; overlapping random and targeted strata are not a population error-rate estimate"
+  },
+  "warmup": {
+    "hypothesis": "A longer common fixed-eight trajectory provides a measurable learning reference and a fixed checkpoint for subsequent gradient-utility investigation.",
+    "execution_ready": false,
+    "group_size": 8,
+    "responses_per_update": 16,
+    "optimizer_updates_target": 20,
+    "initialization_seed": 83,
+    "rollout_seed": 3109,
+    "training_questions": 40,
+    "development_evaluation_questions": 64,
+    "training_level_counts": {
+      "3": 10,
+      "4": 15,
+      "5": 15
+    },
+    "evaluation_level_counts": {
+      "3": 16,
+      "4": 24,
+      "5": 24
+    },
+    "split_seed": 5713,
+    "exclusion_rule": "all previous assigned IDs and normalized text, including both DEV-007 manifests; no reserved final data",
+    "profile": {
+      "model": "Qwen/Qwen2.5-Math-1.5B",
+      "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+      "dtype": "float32",
+      "attention": "eager",
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "learning_rate": 0.0001,
+      "optimizer": "AdamW",
+      "weight_decay": 0,
+      "kl_beta": 0
+    },
+    "loss": "unchanged population-standard-deviation GRPO advantages; response token mean, then response mean within question, then question mean",
+    "answer_cap": 384,
+    "generation_microbatch": 4,
+    "evaluation_batch_size": 4,
+    "evaluation_checkpoints": [
+      0,
+      10,
+      20
+    ],
+    "primary_checkpoint": 20,
+    "checkpoint_persistence": "adapter, optimizer and RNG state at 0/10/20; create-only run, no automatic resume or best-checkpoint selection",
+    "maximum_generated_tokens": 196608,
+    "budget_derivation": "20*16*384 training + 3*64*384 evaluation; every discarded/uniform/truncated response charged",
+    "worker_wall_seconds": 3600,
+    "metrics": [
+      "recorded greedy development accuracy at steps 0/10/20",
+      "paired step-20 versus step-0 wins/losses",
+      "training/evaluation/logical-input/optimized tokens separately",
+      "actual wall time, training peak memory, mixed groups, truncation and unparseable coverage"
+    ],
+    "gates": {
+      "minimum_complete_evaluation_questions": 64,
+      "required_completed_updates": 20,
+      "baseline_strictly_between_zero_and_ceiling": true,
+      "minimum_extra_correct_at_step20": 4,
+      "one_sided_exact_p_limit": 0.05,
+      "intermediate_checkpoint_is_secondary": true,
+      "positive_status": "hold_for_independent_scoring_and_replication",
+      "failed_supported_margin": "stop_this_warmup_configuration",
+      "incomplete_or_ceiling_status": "inconclusive",
+      "can_promote_allocator": false
+    },
+    "stop_conditions": [
+      "identity or split violation",
+      "OOM or nonfinite gradient/update",
+      "rollout/training log-probability mismatch",
+      "token reservation cannot fit",
+      "3600 supervised seconds",
+      "20 updates completed"
+    ],
+    "prerequisites": [
+      "audit locks and diagnostic result reviewed; unresolved scorer failures require a separately validated version",
+      "fresh split/config/source hashes fixed",
+      "common-learner warm-up runner and checkpoint persistence implemented and tested",
+      "live GPU/allowance and a representative timing preflight checked before execution"
+    ]
+  },
+  "adaptive_followup": {
+    "status": "proposal_only_not_execution_ready",
+    "hypothesis": "Pre-generation counts informed by past learning signal and expected token cost can outperform uniform eight under common initialization, data, loss and actual compute.",
+    "baseline": "fixed eight; optional shuffled-utility control needed to isolate useful ranking",
+    "candidate": "two prompts per update; candidate counts (4,12), (8,8), (12,4); both questions always retained, no outcome pruning; counts chosen before new training responses",
+    "objective_scope": "Any within-group LoRA-gradient scatter is an empirical proxy, not posterior reward uncertainty or an unbiased estimator-variance theorem under standardized GRPO.",
+    "requirements": [
+      "define the exact gradient statistic, history window and cost estimator before probe outcomes",
+      "separate predictor fitting and reference samples; audit staleness and overhead",
+      "choose counts from past data only and preserve 1/B times per-question response-mean weighting",
+      "freeze separate manifests, seed count, actual-compute budget, numeric margins and stop rules before any adaptive comparison"
+    ],
+    "gpu_execution_authorized_by_this_design": false
+  },
+  "reserved_final_data_allowed": false,
+  "historical_results_mutable": false
+}

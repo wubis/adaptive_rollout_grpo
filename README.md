@@ -6,17 +6,21 @@ When all eight answers are correct or all eight are wrong, their relative advant
 
 **Current status.** The bounded 60-prompt calibration study is complete. Continuation support improved, but prompt-specific costs changed zero dispatches and produced zero yield gain over pooled costs. The recommendation is to rescope the current estimator before a held-out run. See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the results and remaining verifier failures.
 
+Subsequent development is recorded in [research/experiments.md](research/experiments.md). The [memory-repaired fixed-8 diagnostic](research/dev011_memory_repair.md) completed twenty T4 updates with recorded scores 26/31/32 of 64 at steps 0/10/20. [Two registered seed repetitions](research/dev012_seed_replication.md) both ended at 25/64 from 26/64, so the initial positive recorded signal did not replicate. Independent mathematical scoring remains pending; actual adaptive-allocation superiority has not been established.
+
+For the current checkpointed learning workflow, start with [the reproduction and handoff guide](research/fixed8_handoff.md). It rebuilds frozen inputs from the public dataset, packages untracked runtime modules explicitly, provides individual Colab steps and verifies per-update recovery. A Git pull contains source/settings/tests, not trained weights, raw responses or a live runtime. See [the seed repetitions](research/dev012_seed_replication.md) before treating the single positive discovery run as robust improvement.
+
 ## Quick start
 
 Run these commands from the repository root.
 
 ### Local tests
 
-Run the full local suite with the pinned Math-Verify dependency and Python 3.10 or newer.
+The full learning suite also uses PyTorch, Transformers and PEFT. Install the pinned learning dependencies in an existing Python environment, then run the suite. CPU tests have been verified with PyTorch 2.11.0; Colab learning uses PyTorch 2.14.1 with CUDA 13.0.
 
 ```bash
-uv run --no-project --with 'math-verify[antlr4_13_2]==0.9.0' \
-  python -B -m unittest discover -s tests -v
+python -m pip install -r requirements-warmup.txt
+python -B -m unittest discover -s tests -v
 ```
 
 With the original smoke and cap-comparison logs present locally, re-score both runs on CPU. The output goes to the ignored `artifacts/fixed8.verifier-review/` directory.
