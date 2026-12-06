@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "profile": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "weight_dtype": "float32",
+    "adapter_dtype": "float32",
+    "attention": "eager",
+    "seed": 7103,
+    "questions": [
+      "math-algebra-train-3",
+      "math-algebra-train-5"
+    ],
+    "group_size": 8,
+    "cap": 128,
+    "microbatch": 2,
+    "token_limit": 2048,
+    "max_updates": 1,
+    "worker_seconds": 600
+  },
+  "torch": "2.15.0",
+  "evaluation_tokens": 0,
+  "group_successes": [
+    3,
+    1
+  ],
+  "metrics": {
+    "max_logprob_error": 5.1975250244140625e-05,
+    "mixed_groups": 2,
+    "loss": 1.0058283805847168e-07,
+    "loss_tokens": 1758,
+    "clipped_tokens": 0,
+    "generated_tokens": 1758,
+    "input_tokens": 616,
+    "gradient_norm": 0.35944435000419617,
+    "optimizer_steps": 1,
+    "optimized_tokens": 1758,
+    "clipping_fraction": 0.0,
+    "parameter_probe": "base_model.model.model.layers.4.self_attn.v_proj.lora_B.default.weight",
+    "parameter_abs_change": 9.99999429041054e-07,
+    "update_seconds": 10.401392917032354
+  },
+  "estimator_seconds": 0,
+  "finished_updates": 1,
+  "source_sha256": {
+    "research/dev013_mps_smoke.py": "08b721b7e4c19893e5ce8a76b379a66bd049db9f589d2b8596f9877c39d7cc68",
+    "fixed8.py": "632bbe56763ab7ea9ce3ed9edbfbc92a63727f8b8e36903e9112c8b50d3de58c",
+    "learning_controls.py": "e3b77535a2fb3d8ecffcbab8cfec99ea5763b88fd32660ccd6c673357380e235",
+    "smoke_fixed8.py": "557044ed06cf09d8b89b4a2426ef136e0e028e738001ba31370fc695f7d0148c",
+    "memory_checkpointing.py": "4723984f329f6dbe9cb7af4f1f15fd09c3fa77311725cd70333196130933ea77",
+    "training_checkpoint.py": "526b627dc17cb65abff22dfd9dbbe3c8f877569adecb8d953a8c921d1a62b6a5",
+    "verifier.py": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc",
+    "verifier_v2.py": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+    "validation_smoke.jsonl": "eebab120e27175a9c4645a25e2e01c609457083e80bf49a78b0b2b771a7d6ee0"
+  },
+  "config_sha256": {
+    "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+  },
+  "collection_wall_seconds": 51.14645791694056,
+  "adapter_changed": true,
+  "checkpoint_sha256": "e123e9431132078fcc70888e7e9b463859d6f346ef65285c54697d0cbe678195",
+  "checkpoint_verified": true,
+  "ledger": {
+    "limit": 2048,
+    "generated_tokens": 1758,
+    "input_tokens": 616,
+    "pending": null
+  },
+  "elapsed_seconds": 72.54453212500084,
+  "sampled_peak_active_bytes": 2212706816,
+  "sampled_peak_driver_bytes": 3158081536
+}

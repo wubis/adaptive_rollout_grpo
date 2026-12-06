@@ -2,11 +2,9 @@
 
 This project studies how to spend a fixed generation budget when post-training a language model on math problems with Group Relative Policy Optimization (GRPO). A **rollout** is one sampled answer to a prompt. The fixed-8 baseline samples eight answers per prompt, checks each final answer, and uses their relative rewards to update the model.
 
-When all eight answers are correct or all eight are wrong, their relative advantages are zero. A group with both outcomes gives GRPO a reward contrast to learn from. The planned experiment compares giving the next four rollouts to a fresh prompt versus giving them to a prompt whose previous answers all received the same reward. The comparison holds the generated-token budget fixed because completions can differ substantially in length.
+Uniform rewards give a prompt zero reward-derived gradient. This project asks whether spending the next responses on a different prompt improves **held-out accuracy at the same cumulative number of generated training tokens**. A higher mixed-group count is a collection metric. The learning comparison must measure the trained model.
 
-**Current status.** The bounded 60-prompt calibration study is complete. Continuation support improved, but prompt-specific costs changed zero dispatches and produced zero yield gain over pooled costs. The recommendation is to rescope the current estimator before a held-out run. See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the results and remaining verifier failures.
-
-Subsequent development is recorded in [research/experiments.md](research/experiments.md). The [memory-repaired fixed-8 diagnostic](research/dev011_memory_repair.md) completed twenty T4 updates with recorded scores 26/31/32 of 64 at steps 0/10/20. [Two registered seed repetitions](research/dev012_seed_replication.md) both ended at 25/64 from 26/64, so the initial positive recorded signal did not replicate. Independent mathematical scoring remains pending; actual adaptive-allocation superiority has not been established.
+**Research results.** The first-token gradient predictor missed its prespecified screen on 36 decision prompts (Spearman 0.187, 95% interval −0.139 to 0.463) and lost to both random allocation and round-robin on paired extension value. A second screen used all 1,089,536 trainable LoRA coordinates on 16 prompts and 576 fresh T4 responses. It also lost to both controls (rho −0.234, interval −0.694 to 0.262). Neither qualified for a paired adaptive training trial. The fixed-8 discovery run rose from 26 to 32 recorded correct answers out of 64. Two replication seeds both went from 26 to 25. Mathematical adjudication remains open. The final report contains the results, cost accounting, learning curves and resource limitations. [Final research report](research/final_report.md) · [Experiment register](research/experiments.md) · [Reproduction instructions](research/workflow.md#reproduce-the-gradient-value-studies)
 
 For the current checkpointed learning workflow, start with [the reproduction and handoff guide](research/fixed8_handoff.md). It rebuilds frozen inputs from the public dataset, packages untracked runtime modules explicitly, provides individual Colab steps and verifies per-update recovery. A Git pull contains source/settings/tests, not trained weights, raw responses or a live runtime. See [the seed repetitions](research/dev012_seed_replication.md) before treating the single positive discovery run as robust improvement.
 
@@ -16,10 +14,10 @@ Run these commands from the repository root.
 
 ### Local tests
 
-The full learning suite also uses PyTorch, Transformers and PEFT. Install the pinned learning dependencies in an existing Python environment, then run the suite. CPU tests have been verified with PyTorch 2.11.0; Colab learning uses PyTorch 2.14.1 with CUDA 13.0.
+The full learning suite also uses PyTorch, Transformers and PEFT. Install the pinned learning dependencies in an existing Python environment, then run the suite. The gradient-study suite was run locally with PyTorch 2.15.0. The Colab T4 study used PyTorch 2.14.1 with CUDA 13.0.
 
 ```bash
-python -m pip install -r requirements-warmup.txt
+python -m pip install -r requirements-study.txt -r requirements-control.txt
 python -B -m unittest discover -s tests -v
 ```
 
