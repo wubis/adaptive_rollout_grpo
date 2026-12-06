@@ -17,7 +17,8 @@ from fixed8 import group_advantages
 from learning_controls import collected, identity, init_metrics, save
 from memory_checkpointing import enable, update
 from methods.gradient_disagreement import combine, mse_reduction, priority
-from research.dev013_inputs import ROOT, digest, load
+from training_checkpoint import digest
+ROOT = Path(__file__).resolve().parents[1]
 from smoke_fixed8 import (Completion, LOGPROB_TOLERANCE, MODEL_REVISION, completion_logps,
                           load_fixture, load_policy, make_optimizer)
 from training_checkpoint import load_checkpoint, save_checkpoint
@@ -79,12 +80,13 @@ def gradients(model, prompt, answers, rewards, params, *, also_four=False):
     return {n:combine(scores[:n],rewards[:n]) for n in sizes}, max_error
 
 
-def experiment(cache, out, resume=False):
+def experiment(out, resume=False):
     started = time.monotonic()
     spec = json.loads(SPEC.read_text())
-    _, prompts, cached, _ = load(cache)
-    if MODEL_REVISION != spec['model_revision'] or digest(cache) != spec['cache_sha256']:
-        raise ValueError('Frozen checkpoint or response cache mismatch')
+    config = ROOT/'calibration_study.json'
+    if MODEL_REVISION != spec['model_revision'] or digest(config) != spec['config_sha256']:
+        raise ValueError('Frozen checkpoint or public prompt manifest mismatch')
+    prompts={r['prompt_id']:r for r in json.loads(config.read_text())['calibration']}
     ids = sorted(prompts); random.Random(spec['split_seed']).shuffle(ids); ids = ids[:spec['questions']]
     if resume and not (out/'progress.json').is_file():
         raise ValueError('A completed checkpoint boundary is required')
@@ -168,28 +170,26 @@ def experiment(cache, out, resume=False):
                 save(out/'pending-point.json',dict(index=index,prompt_id=pid,priority=score,history_tokens=history_tokens))
                 prompt,fresh,fresh_rewards,fresh_s,fresh_input=sample(model,tokenizer,q,8,spec['cap'],seed+1,ledger,'fresh',log)
                 fresh_grad,e3=gradients(model,prompt,fresh,fresh_rewards,params,also_four=True)
-                prompt,extra,ref_rewards,reference_s,ref_input=sample(model,tokenizer,q,8,spec['cap'],seed+2,ledger,'reference',log)
-                ref,e4=gradients(model,prompt,extra,ref_rewards,params)
                 ref_blocks=[]
-                for j in (0,8):
-                    block=cached[pid][j:j+8]
-                    responses=[Completion(torch.tensor(r['token_ids'],device=model.device),None,'',r['truncated']) for r in block]
-                    vector,_=gradients(model,prompt,responses,[r['reward'] for r in block],params)
-                    ref_blocks.append(vector[8])
-                cached_ref=(ref_blocks[0]+ref_blocks[1])/2
-                ref_mean=(ref_blocks[0]+ref_blocks[1]+ref[8])/3
+                ref_tokens=ref_input=0
+                reference_s=e4=0.
+                for j in range(3):
+                    prompt,extra,ref_rewards,seconds,inputs=sample(model,tokenizer,q,8,spec['cap'],seed+2+j,ledger,f'reference-{j}',log)
+                    ref_tokens+=sum(c.ids.numel() for c in extra); ref_input+=inputs; reference_s+=seconds
+                    vector,error=gradients(model,prompt,extra,ref_rewards,params)
+                    ref_blocks.append(vector[8]);e4=max(e4,error)
+                first_two_ref=(ref_blocks[0]+ref_blocks[1])/2
+                ref_mean=sum(ref_blocks)/3
                 row=dict(prompt_id=pid,priority=score,binary=binary,
                          mse_reduction=mse_reduction(fresh_grad[4],fresh_grad[8],ref_mean),
-                         cached_mse_reduction=mse_reduction(fresh_grad[4],fresh_grad[8],cached_ref),
+                         two_block_mse_reduction=mse_reduction(fresh_grad[4],fresh_grad[8],first_two_ref),
                          history_tokens=history_tokens,fresh_tokens=sum(c.ids.numel() for c in fresh),
-                         extra_tokens=sum(c.ids.numel() for c in fresh[4:]),reference_tokens=sum(c.ids.numel() for c in extra),
-                         cached_tokens=sum(r['generated_tokens'] for r in cached[pid]),
+                         extra_tokens=sum(c.ids.numel() for c in fresh[4:]),reference_tokens=ref_tokens,
                          mixed4=len(set(fresh_rewards[:4]))==2,mixed8=len(set(fresh_rewards))==2,
                          input_tokens=history_input+fresh_input+ref_input,history_seconds=history_s,
                          fresh_seconds=fresh_s,reference_seconds=reference_s,online_seconds=online_s,
                          max_logprob_error=max(e1,e2,e3,e4))
-                report['prompts'].append(row); report['reference_cache_tokens']+=row['cached_tokens']
-                report['reference_cache_input_tokens']+=16*prompt.numel()
+                report['prompts'].append(row)
                 report.update(elapsed_seconds=time.monotonic()-started,generated=ledger['generated_tokens'],
                               input_tokens=ledger['input_tokens'],peak_bytes=torch.cuda.max_memory_allocated())
                 publish()
@@ -207,15 +207,15 @@ def experiment(cache, out, resume=False):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('cache',type=Path);p.add_argument('output',type=Path)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path)
     p.add_argument('--resume',action='store_true')
     p.add_argument('--worker',action='store_true');args=p.parse_args()
     if args.worker:
-        experiment(args.cache,args.output,args.resume)
+        experiment(args.output,args.resume)
     else:
         seconds=json.loads(SPEC.read_text())['worker_seconds']
         if args.resume:
             seconds=min(seconds,json.loads((args.output/'deadline.json').read_text())['unix']-time.time())
             if seconds<=0: raise TimeoutError('Original deadline expired')
-        subprocess.run([sys.executable,'-u','-m','research.run_dev014',str(args.cache),str(args.output),'--worker']+(['--resume'] if args.resume else []),
+        subprocess.run([sys.executable,'-u','-m','research.run_dev014',str(args.output),'--worker']+(['--resume'] if args.resume else []),
                        timeout=seconds,check=True)

@@ -17,7 +17,7 @@ def analyze(report, spec):
         raise ValueError('Role token totals do not reconcile')
     scores=[r['priority'] for r in rows]
     primary=correlation(scores,[r['mse_reduction']/r['extra_tokens'] for r in rows],spec)
-    cached=correlation(scores,[r['cached_mse_reduction']/r['extra_tokens'] for r in rows],spec)
+    cached=correlation(scores,[r['two_block_mse_reduction']/r['extra_tokens'] for r in rows],spec)
     pairs=[(j,j+1) for j in range(0,len(rows),2)]
     selected={key:[max(pair,key=lambda i:rows[i][key]) for pair in pairs] for key in ('priority','binary')}
     selected['round_robin']=[p[0] for p in pairs]
@@ -31,7 +31,7 @@ def analyze(report, spec):
                interval=bool(primary['interval'] and primary['interval'][0]>0),
                random=gain['priority']>gain['random_expectation'],round_robin=gain['priority']>gain['round_robin'],
                changes=changed>=spec['minimum_changed_pairs'],overhead=overhead<=spec['maximum_overhead_fraction'])
-    return dict(primary=primary,cached_reference=cached,paired_gain_per_token=gain,changed_pairs=changed,
+    return dict(primary=primary,two_block_reference=cached,paired_gain_per_token=gain,changed_pairs=changed,
                 overhead_fraction=overhead,online_seconds=sum(r['online_seconds'] for r in rows),
                 zero_priorities=scores.count(0),gates=gates,decision='advance' if all(gates.values()) else 'stop',
                 collected_tokens={k:sum(r[k] for r in rows) for k in ('history_tokens','fresh_tokens','reference_tokens')},

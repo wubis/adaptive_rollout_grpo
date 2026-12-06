@@ -1,8 +1,7 @@
 {
   "study": "DEV-014",
-  "version": 1,
+  "version": 2,
   "model_revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
-  "cache_sha256": "a4efe6183b39f5cef45edd3cda39f55b1e3c5d6cbb8776bc9b0bdf5990ee02ea",
   "config_sha256": "eac084b5e49c56923b47ab1274afbf10a4c34a6796f2334fba27307cb6e5a1b9",
   "split_seed": 7921,
   "questions": 16,
@@ -13,11 +12,12 @@
   "fresh_size": 8,
   "reference_size": 24,
   "cap": 384,
-  "maximum_generated_tokens": 124928,
-  "worker_seconds": 4200,
+  "maximum_generated_tokens": 223232,
+  "worker_seconds": 5400,
   "minimum_rho": 0.25,
   "minimum_changed_pairs": 3,
-  "maximum_overhead_fraction": 0.20,
+  "maximum_overhead_fraction": 0.2,
   "bootstrap_seed": 7919,
-  "bootstrap_repeats": 4000
+  "bootstrap_repeats": 4000,
+  "reference_source": "three independently seeded fresh groups of eight on the measured device"
 }
