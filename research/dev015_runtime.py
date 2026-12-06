@@ -4,7 +4,8 @@ import random
 from time import monotonic
 
 import torch
-from learning_controls import collected, evaluated_batch, identity, init_metrics, save
+from checkpointed_fixed8 import formatted
+from learning_controls import collected, evaluated_batch, init_metrics, save
 from memory_checkpointing import enable, update
 from methods.probe_reuse import collect_groups
 from smoke_fixed8 import make_optimizer
@@ -70,9 +71,13 @@ def evaluate(context, rows, step, cap, batch_size, ledger, log):
     rewards = []
     for block, offset in enumerate(range(0, len(rows), batch_size)):
         batch = rows[offset:offset+batch_size]
-        generated = evaluated_batch(model, tokenizer, batch, cap, ledger, 'common')
-        for row, (prompt, answer) in zip(batch, generated, strict=True):
-            grade = backend.grade(row, [answer])
-            record(log, row, 'evaluation', step, block, [answer], grade, prompt.numel())
-            rewards.append(grade[0].reward)
+        max_prompt = max(len(tokenizer(formatted(row['problem']))['input_ids']) for row in batch)
+        safe_batch = batch_size if max_prompt <= 512 else min(batch_size, 4)
+        for start_index in range(0, len(batch), safe_batch):
+            part = batch[start_index:start_index+safe_batch]
+            generated = evaluated_batch(model, tokenizer, part, cap, ledger, 'common')
+            for row, (prompt, answer) in zip(part, generated, strict=True):
+                grade = backend.grade(row, [answer])
+                record(log, row, 'evaluation', step, block, [answer], grade, prompt.numel())
+                rewards.append(grade[0].reward)
     return dict(rewards=rewards, generated=ledger['generated_tokens']-before, seconds=monotonic()-start)

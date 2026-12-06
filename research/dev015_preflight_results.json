@@ -1,0 +1,79 @@
+{
+  "gpu": "Tesla T4",
+  "memory": 15637086208,
+  "torch": "2.14.1+cu130",
+  "status": "complete",
+  "update": {
+    "step": 1,
+    "arm": "adaptive",
+    "probe_rewards": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "extensions": [
+      4,
+      4
+    ],
+    "coin": 0,
+    "prompts": [
+      "math-algebra-train-3",
+      "math-algebra-train-5"
+    ],
+    "sizes": [
+      8,
+      8
+    ],
+    "successes": [
+      6,
+      4
+    ],
+    "cap": 384,
+    "generated": 3392,
+    "optimized": 3392,
+    "mixed": 2,
+    "max_logprob_error": 5.626678466796875e-05,
+    "gradient_norm": 0.22191499173641205,
+    "gen_seconds": 79.40756587600004,
+    "update_seconds": 13.280746235000038,
+    "seconds": 92.69752257599998
+  },
+  "eval": {
+    "rewards": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "generated": 2320,
+    "seconds": 13.147140172000036
+  },
+  "checkpoint": "a85f15abffc8c5c1b072eb92e4b855a2b364a71be0e01e0989513dca227f3bb9",
+  "restored": true,
+  "tokens": 5712,
+  "inputs": 1232,
+  "seconds": 126.27802477900002,
+  "peak": 7265062912,
+  "archive_sha256": "646db3056f18ec3a7e69af10edfe97dd0d369579316e8bfadcf426b7f6dd154f"
+}

@@ -1,0 +1,62 @@
+{
+  "study": "DEV-015",
+  "version": 1,
+  "seeds": [
+    151,
+    173,
+    197
+  ],
+  "arms": [
+    "fixed8",
+    "adaptive",
+    "random"
+  ],
+  "orders": [
+    [
+      "fixed8",
+      "adaptive",
+      "random"
+    ],
+    [
+      "adaptive",
+      "random",
+      "fixed8"
+    ],
+    [
+      "random",
+      "fixed8",
+      "adaptive"
+    ]
+  ],
+  "targets": [
+    30000,
+    60000,
+    90000
+  ],
+  "answer_cap": 384,
+  "eval_batch": 16,
+  "train_levels": {
+    "3": 32,
+    "4": 48,
+    "5": 48
+  },
+  "evaluation_levels": {
+    "3": 32,
+    "4": 48,
+    "5": 48
+  },
+  "split_seed": 15061,
+  "order_seed_offset": 6700,
+  "manifest_sha256": "017d77ef56530eba12f1e1c090d3bc2594040f74200c4b3d33aa9b59eb7c23d8",
+  "max_generated_per_arm": 286608,
+  "max_seconds_per_arm": 5400,
+  "max_series_seconds": 43200,
+  "max_existing_units": 20,
+  "required_pairs": 3,
+  "meaningful_pp": 3.0,
+  "spend_tolerance_fraction": 0.005,
+  "audit_seed": 150713,
+  "audit_responses_per_seed_arm_checkpoint": 2,
+  "bootstrap_seed": 15073,
+  "bootstrap_repeats": 10000
+}
