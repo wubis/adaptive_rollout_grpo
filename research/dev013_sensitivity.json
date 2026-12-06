@@ -1,0 +1,20 @@
+{
+  "scope": "post-hoc prompt bootstrap across fitting, reference and decision populations",
+  "resamples": 4000,
+  "seed": 42719,
+  "defined_rhos": 4000,
+  "rho_percentiles": [
+    -0.3783272502454355,
+    0.04674417620705061,
+    0.4530231870779739
+  ],
+  "direction_cosine_percentiles": [
+    -0.48584797119770257,
+    -0.06566551018379824,
+    0.38055389211122276
+  ],
+  "distinct_first_tokens": 90,
+  "most_common_count": 148,
+  "uniform_first_token_questions": 0,
+  "questions": 60
+}

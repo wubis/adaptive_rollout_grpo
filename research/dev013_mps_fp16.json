@@ -1,0 +1,67 @@
+{
+  "status": "failed",
+  "profile": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "weight_dtype": "float16",
+    "adapter_dtype": "float32",
+    "attention": "eager",
+    "seed": 7103,
+    "questions": [
+      "math-algebra-train-3",
+      "math-algebra-train-5"
+    ],
+    "group_size": 8,
+    "cap": 128,
+    "microbatch": 2,
+    "token_limit": 2048,
+    "max_updates": 1,
+    "worker_seconds": 600
+  },
+  "torch": "2.15.0",
+  "evaluation_tokens": 0,
+  "group_successes": [
+    3,
+    3
+  ],
+  "metrics": {
+    "max_logprob_error": 0.04095268249511719,
+    "mixed_groups": 2,
+    "loss": 0.0,
+    "loss_tokens": 0,
+    "clipped_tokens": 0,
+    "generated_tokens": 0,
+    "input_tokens": 0
+  },
+  "estimator_seconds": 0,
+  "finished_updates": 0,
+  "source_sha256": {
+    "research/dev013_mps_smoke.py": "93c16fb997c9096689c46a260a232f4b9573aa1fa38c0ab1936d30c160d21a0d",
+    "fixed8.py": "632bbe56763ab7ea9ce3ed9edbfbc92a63727f8b8e36903e9112c8b50d3de58c",
+    "learning_controls.py": "e3b77535a2fb3d8ecffcbab8cfec99ea5763b88fd32660ccd6c673357380e235",
+    "smoke_fixed8.py": "557044ed06cf09d8b89b4a2426ef136e0e028e738001ba31370fc695f7d0148c",
+    "memory_checkpointing.py": "4723984f329f6dbe9cb7af4f1f15fd09c3fa77311725cd70333196130933ea77",
+    "training_checkpoint.py": "526b627dc17cb65abff22dfd9dbbe3c8f877569adecb8d953a8c921d1a62b6a5",
+    "verifier.py": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc",
+    "verifier_v2.py": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+    "validation_smoke.jsonl": "eebab120e27175a9c4645a25e2e01c609457083e80bf49a78b0b2b771a7d6ee0"
+  },
+  "config_sha256": {
+    "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+  },
+  "collection_wall_seconds": 32.90835729194805,
+  "error": "RuntimeError: Rollout versus training log-probability mismatch: 0.0409527",
+  "ledger": {
+    "limit": 2048,
+    "generated_tokens": 1650,
+    "input_tokens": 616,
+    "pending": null
+  },
+  "elapsed_seconds": 43.72152462496888,
+  "sampled_peak_active_bytes": 1173893888,
+  "sampled_peak_driver_bytes": 1243365376
+}
