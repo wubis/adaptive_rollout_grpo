@@ -110,7 +110,7 @@ class BaselineTests(unittest.TestCase):
         digits = list(range(10))
         log = io.StringIO()
         with TemporaryDirectory() as tmp:
-            ledger = Ledger(Path(tmp), 208)
+            ledger = Ledger(Path(tmp), 272)
             first, base = evaluate(model, tok, rows, digits, 211, ledger, log, 0, None)
             metrics = train(model, tok, optimizer, rows, digits, 211, 1, ledger, log)
             last, _ = evaluate(model, tok, rows, digits, 211, ledger, log, 1, base)
@@ -122,26 +122,104 @@ class BaselineTests(unittest.TestCase):
             self.assertAlmostEqual(first["kl"], 0)
             self.assertGreater(last["kl"], 0)
 
+            from research.dev016_control import restore_boundary
+            from training_checkpoint import save_checkpoint
+
+            checkpoint = Path(tmp) / "step-1"
+            raw = Path(tmp) / "draws.jsonl"
+            raw.write_text(log.getvalue())
+            identities = {"study": "fixture", "seed": 211}
+            save_checkpoint(
+                checkpoint,
+                model,
+                optimizer,
+                {"step": 1, "ledger": ledger.state},
+                identities,
+                raw,
+            )
+            recovered = Qwen2ForCausalLM(model.config).eval()
+            enable(recovered)
+            restored_optimizer = torch.optim.AdamW(
+                recovered.parameters(), lr=0.001, weight_decay=0
+            )
+            backup = Path(tmp) / "backup"
+            backup.mkdir()
+            restored_ledger = Ledger(backup, 272)
+            restored_ledger.path.write_bytes(ledger.path.read_bytes())
+            restore_boundary(
+                checkpoint,
+                recovered,
+                restored_optimizer,
+                identities,
+                raw,
+                restored_ledger,
+            )
+            draw_a, draw_b = io.StringIO(), io.StringIO()
+            train(model, tok, optimizer, rows, digits, 211, 2, ledger, draw_a)
+            train(
+                recovered,
+                tok,
+                restored_optimizer,
+                rows,
+                digits,
+                211,
+                2,
+                restored_ledger,
+                draw_b,
+            )
+            self.assertEqual(draw_a.getvalue(), draw_b.getvalue())
+            for left, right in zip(
+                model.parameters(), recovered.parameters(), strict=True
+            ):
+                self.assertTrue(torch.equal(left, right))
+            with self.assertRaisesRegex(ValueError, "ledger advanced"):
+                restore_boundary(
+                    checkpoint,
+                    recovered,
+                    restored_optimizer,
+                    identities,
+                    raw,
+                    restored_ledger,
+                )
+            restored_ledger.path.write_text(
+                json.dumps(
+                    json.loads((checkpoint / "state.json").read_text())["ledger"]
+                )
+            )
+            raw.write_text(raw.read_text() + "dirty")
+            with self.assertRaisesRegex(ValueError, "prefix differs"):
+                restore_boundary(
+                    checkpoint,
+                    recovered,
+                    restored_optimizer,
+                    identities,
+                    raw,
+                    restored_ledger,
+                )
+
     def test_pass_estimator(self):
         self.assertAlmostEqual(pass_at_k(8, 1, 4), 0.5)
         self.assertEqual(pass_at_k(8, 8, 4), 1)
         self.assertEqual(pass_at_k(8, 0, 4), 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ProductControlTests(unittest.TestCase):
     def test_disjoint_candidate_populations_and_decimal_oracle(self):
         from research.dev016_products import gold_token, product_populations
-        seen = {tuple(sorted(pair)) for rows in splits(CFG).values() for pair in rows} | DEMOS
+
+        seen = {
+            tuple(sorted(pair)) for rows in splits(CFG).values() for pair in rows
+        } | DEMOS
         for task, populations in product_populations(CFG).items():
             for rows in populations.values():
                 for pair in rows:
                     canonical = tuple(sorted(pair))
-                    self.assertNotIn(canonical,seen)
+                    self.assertNotIn(canonical, seen)
                     seen.add(canonical)
-                    string = str(pair[0]*pair[1])
-                    expected = int(string[-1 if task=='product-units-v1' else -2])
-                    self.assertEqual(gold_token(pair,list(range(10)),task),expected)
+                    string = str(pair[0] * pair[1])
+                    expected = int(string[-1 if task == "product-units-v1" else -2])
+                    self.assertEqual(gold_token(pair, list(range(10)), task), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 from collections import Counter
 import json
+import math
 from pathlib import Path
 import random
 from statistics import mean, median
@@ -13,6 +14,7 @@ import numpy as np
 from learning_controls import save
 from research.dev016_control import CFG, SPEC, GATE, pass_at_k
 from research.dev016_task import splits
+from research.dev016_products import PRODUCT_SPEC, SUM, product_populations
 from research.dev014_compute import usage_field
 from scripts.watch_dev015 import verify_file
 from scripts.dev016_watch import verify_checkpoints
@@ -67,9 +69,40 @@ def paired_interval(first, last):
     return np.quantile(samples, [0.025, 0.975]).tolist()
 
 
+def decimal_gold(row, digits, task):
+    value = sum(row) if task == SUM else math.prod(row)
+    place = -2 if task == "product-tens-v1" else -1
+    return digits[int(str(value)[place])]
+
+
+def verify_qualification(z):
+    r = json.loads(z.read("qualification.json"))
+    draws = [json.loads(s) for s in z.open("draws.jsonl")]
+    rows = product_populations(CFG)[r["task"]]["preflight"]
+    if len(rows) != len(draws) or r["ledger"]["generated"] != len(rows) * (
+        CFG["evaluation_draws"] + 1
+    ):
+        raise ValueError("Incomplete qualification")
+    for row, draw, cell in zip(rows, draws, r["point"]["cells"], strict=True):
+        gold = decimal_gold(row, r["digit_ids"], r["task"])
+        if (
+            list(row) != draw["row"]
+            or len(draw["tokens"]) != CFG["evaluation_draws"]
+            or draw["tokens"].count(gold) / len(draw["tokens"]) != cell["sampled"]
+            or (draw["greedy"] == gold) != cell["greedy"]
+        ):
+            raise ValueError("Qualification data or reward differs")
+    expected = mean(c["expected"] for c in r["point"]["cells"])
+    lo, hi = GATE["initial_expected_accuracy"]
+    if (lo <= expected <= hi) != r["eligible"]:
+        raise ValueError("Qualification decision differs")
+    return {**r, "point": {k: v for k, v in r["point"].items() if k != "cells"}}
+
+
 def verify_control(z):
     r = json.loads(z.read("result.json"))
-    sets = splits(CFG)
+    task = r.get("task_name", SUM)
+    sets = splits(CFG) if task == SUM else product_populations(CFG)[task]
     role = r["role"]
     train = sets["preflight" if role == "preflight" else "train"][:]
     random.Random(r["seed"]).shuffle(train)
@@ -91,7 +124,7 @@ def verify_control(z):
             row = tuple(raw["row"])
             if row != expected_rows[i]:
                 raise ValueError("Evaluation order/split differs")
-            gold = digits[int(str(sum(row))[-1])]
+            gold = decimal_gold(row, digits, task)
             n = len(raw["tokens"])
             if n != CFG["evaluation_draws"]:
                 raise ValueError("Incomplete evaluation")
@@ -124,7 +157,7 @@ def verify_control(z):
             for row, ids, rewards in zip(
                 raw["rows"], raw["tokens"], raw["rewards"], strict=True
             ):
-                gold = digits[int(str(sum(row))[-1])]
+                gold = decimal_gold(row, digits, task)
                 if len(ids) != 8 or rewards != [int(t == gold) for t in ids]:
                     raise ValueError("Training reward mismatch")
                 step_correct[step] += sum(rewards)
@@ -157,7 +190,7 @@ def verify_control(z):
     )
 
 
-def analyze(root):
+def analyze(root, *, released=True):
     state = json.loads((root / "downloads/latest.json").read_text())
     report = dict(
         study=SPEC["study"],
@@ -177,6 +210,10 @@ def analyze(root):
         with zipfile.ZipFile(path) as zipf:
             if name == "algebra":
                 report[name] = verify_algebra(zipf)
+            elif name.startswith("qualification-"):
+                report.setdefault("qualifications", {})[name] = verify_qualification(
+                    zipf
+                )
             elif name == "reference":
                 report[name] = json.loads(zipf.read("summary.json"))
             else:
@@ -187,6 +224,17 @@ def analyze(root):
     def gain(r, key):
         return r["curve"][-1][key] - r["curve"][0][key]
 
+    is_product = "qualifications" in report
+    if is_product:
+        report["study"] = PRODUCT_SPEC["study"]
+        selected = None
+        for candidate in PRODUCT_SPEC["candidates_in_order"]:
+            q = report["qualifications"]["qualification-" + candidate]
+            if q["eligible"]:
+                selected = candidate
+                break
+        if any(r["task_name"] != selected for r in report["trajectories"]):
+            raise ValueError("Unqualified task entered optimization")
     if report["selection"]:
         best = max(screens, key=lambda r: (gain(r, "expected"), -r["rate"]))
         if (
@@ -218,6 +266,8 @@ def analyze(root):
         )
         if passed != report["decision"]["learning_gate"]:
             raise ValueError("Readiness gate differs")
+    if not released:
+        return report
     before, after = [
         (root / "lease" / (n + ".txt")).read_text() for n in ("before", "after")
     ]
@@ -230,10 +280,13 @@ def analyze(root):
         ),
         assignment_seconds=release["seconds"],
         remaining_assignments=release["remaining_assignments"],
-        generated=report["algebra"]["generated"]
+        generated=report.get("algebra", {}).get("generated", 0)
+        + sum(
+            q["ledger"]["generated"] for q in report.get("qualifications", {}).values()
+        )
         + sum(r["ledger"]["generated"] for r in report["trajectories"]),
     )
-    cap = SPEC["resource"]
+    cap = (PRODUCT_SPEC if is_product else SPEC)["resource"]
     if (
         costs["generated"] > cap["max_generated"]
         or costs["units"] > cap["max_units"]
