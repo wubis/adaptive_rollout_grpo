@@ -32,6 +32,7 @@ def verify(archive, tokenizer_path):
     tokenizer=Tokenizer.from_file(str(tokenizer_path))
     counts=Counter(); tokens=Counter(); inputs=Counter(); literal=Counter(); short=Counter(); last4=Counter()
     backward_counts=Counter(); backward_tokens=Counter()
+    covered_by_prompt=Counter()
     with zipfile.ZipFile(archive) as z:
         if z.testzip(): raise ValueError('Archive CRC failure')
         report=json.loads(z.read('run/summary.json')); ledger=json.loads(z.read('run/ledger.json'))
@@ -61,6 +62,8 @@ def verify(archive, tokenizer_path):
                 if answer is not None and exact_gold is not None:
                     literal['covered']+=1; literal['strict_correct']+=answer==exact_gold
                     literal['disagreements']+=int(answer==exact_gold)!=g.reward
+                    if phase != 'smoke':
+                        covered_by_prompt[q['prompt_id']] += 1
                 counts[g.status]+=1; counts['truncated']+=r['truncated']; tokens[phase]+=cost
                 short[q['prompt_id'],phase]+=cost
                 if phase=='fresh' and i>=4:last4[q['prompt_id']]+=cost
@@ -77,12 +80,18 @@ def verify(archive, tokenizer_path):
             if (short[pid,'history']!=r['history_tokens'] or short[pid,'fresh']!=r['fresh_tokens']
                     or last4[pid]!=r['extra_tokens'] or sum(short[pid,'reference-'+str(i)] for i in range(3))!=r['reference_tokens']):
                 raise ValueError('Question-level costs differ')
-        for folder,field,n in [('initial','initial_checkpoint',0),('trained','smoke_checkpoint',16)]:
+        adapter_hashes = {}
+        for step,(folder,field,n) in enumerate([('initial','initial_checkpoint',0),('trained','smoke_checkpoint',16)]):
             prefix=f'run/{folder}/'; data=z.read(prefix+'manifest.json'); manifest=json.loads(data)
-            if (hashlib.sha256(data).hexdigest()!=report[field] or manifest['identities']!={'protocol':digest(spec_path)}
+            if (manifest['step']!=step or hashlib.sha256(data).hexdigest()!=report[field]
+                    or manifest['identities']!={'protocol':digest(spec_path)}
                     or hashlib.sha256(b''.join(raw[:n])).hexdigest()!=manifest['rollout_sha256']
                     or any(hashlib.sha256(z.read(prefix+k)).hexdigest()!=h for k,h in manifest['files'].items())):
                 raise ValueError('Checkpoint member, protocol or rollout-prefix identity differs')
+            adapter_hashes[folder] = manifest['files']['weights.pt']
+        if (adapter_hashes['initial'] == adapter_hashes['trained'] or report['optimizer_updates'] != 1
+                or report['smoke']['optimizer_steps'] != 1):
+            raise ValueError('Fixed-eight smoke update was not completed')
         if (sum(tokens.values())!=ledger['generated_tokens'] or sum(inputs.values())!=ledger['input_tokens']
                 or ledger['pending'] is not None or tokens['smoke']!=report['smoke']['optimized_tokens']):
             raise ValueError('Consumption or smoke-update reconciliation failed')
@@ -90,9 +99,14 @@ def verify(archive, tokenizer_path):
         if (boundary['rollouts_sha256']!=hashlib.sha256(b''.join(raw)).hexdigest()
                 or boundary['ledger_sha256']!=hashlib.sha256(z.read('run/ledger.json')).hexdigest()):
             raise ValueError('Last clean boundary differs from terminal data')
+    responses_per_prompt = spec['history_size'] + spec['fresh_size'] + spec['reference_size']
+    literal['fully_covered_measurement_prompts'] = sum(
+        covered_by_prompt[pid] == responses_per_prompt for pid in selected
+    )
     return dict(archive_sha256=digest(archive),verified_responses=len(rows),tokens_by_role=dict(tokens),
                 input_by_role=dict(inputs),recorded_status_counts=dict(counts),strict_literal=dict(literal),
-                checkpoint_hashes_verified=2,diagnostic_backward_passes=dict(backward_counts),
+                checkpoint_hashes_verified=2,adapter_checkpoint_sha256=adapter_hashes,
+                diagnostic_backward_passes=dict(backward_counts),
                 diagnostic_backward_completion_tokens=dict(backward_tokens),statistics=analyze(report,spec),execution=report)
 
 

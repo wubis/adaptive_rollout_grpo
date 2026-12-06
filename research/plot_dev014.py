@@ -23,6 +23,28 @@ def operational(rows,stats):
     return tables
 
 
+def paired_sensitivity(rows, stats):
+    """Descriptive pair-bootstrap differences of aggregate gain/cost ratios."""
+    pairs = np.arange(len(rows)).reshape(-1, 2)
+    selected = np.asarray(stats['selected_indices']['priority'])
+    costs = np.array([r['extra_tokens'] for r in rows])
+    gains = np.array([r['mse_reduction'] for r in rows])
+    if not np.all(np.any(pairs == selected[:, None], axis=1)):
+        raise ValueError("Each selected extension must belong to its registered pair")
+    resamples = np.random.default_rng(7919).integers(len(pairs), size=(4000, len(pairs)))
+
+    def ratios(pair_gains, pair_costs):
+        return pair_gains[resamples].sum(axis=1) / pair_costs[resamples].sum(axis=1)
+
+    candidate = ratios(gains[selected], costs[selected])
+    controls = {
+        'round_robin': ratios(gains[pairs[:, 0]], costs[pairs[:, 0]]),
+        'random_expectation': ratios(gains[pairs].mean(axis=1), costs[pairs].mean(axis=1)),
+    }
+    return {key: np.quantile(candidate - baseline, [.025, .975]).tolist()
+            for key, baseline in controls.items()}
+
+
 def draw(summary):
     stats,report=summary['statistics'],summary['execution'];rows=report['prompts']
     fig,(ax,bar)=plt.subplots(1,2,figsize=(10,3.8),layout='constrained')
@@ -44,4 +66,7 @@ if __name__=='__main__':
     summary=json.loads((Path(__file__).parent/'dev014_results.json').read_text())
     plt.rcParams.update({'font.size':9,'axes.titlesize':11,'axes.titleweight':'bold','axes.titlelocation':'left',
                          'axes.spines.top':False,'axes.spines.right':False,'axes.axisbelow':True})
-    draw(summary);print(json.dumps(operational(summary['execution']['prompts'],summary['statistics']),indent=2))
+    draw(summary)
+    rows, stats = summary['execution']['prompts'], summary['statistics']
+    print(json.dumps(dict(arms=operational(rows, stats),
+                          post_hoc_paired_difference_intervals=paired_sensitivity(rows, stats)), indent=2))
