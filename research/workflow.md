@@ -341,3 +341,15 @@ colab usage
 Use the pinned tokenizer from the DEV-013 reproduction section. When a process stops, compare its latest committed checkpoint, raw-prefix hash and actual ledger before resuming. In a clean directory boundary, `python -m research.run_dev015 DATA SEED ARM ORIGINAL_DIRECTORY --resume` verifies the source, runtime, checkpoint, ledger and raw prefix. A failed update with additional spend cannot rewind to the prior checkpoint. Running a fresh job from an old prefix would be a new experiment.
 
 Send only the study's `blind-review.zip` to an independent reviewer. The DEV-015 gold and lock steps use `research.dev013_audit reveal` and `research.finish_dev013_audit` with the DEV-015 directory. Retain all source-view mappings to weight duplicate views when reporting source-population error. The 36-case DEV-013 packet remains a separate review.
+
+**Rebuild the report.** The resource calculation reads the Colab usage transcripts before preflight and after release (`usage-preflight.txt` and `usage-end.txt`). In the same control directory, `proof.json` records the original series deadline in Unix seconds, verified Git commit, model-weight SHA256 and dataset SHA256 under `deadline`, `commit`, `weights` and `dataset`. The optional `gpu-samples.csv` has columns `unix,utilization_pct,memory_mib,power_w`, sampled every 15 seconds with `nvidia-smi`. The report integrates only adjacent samples at most 45 seconds apart inside the worker interval. The final watcher receipt supplies the series end time and failures.
+
+```bash
+python -m research.dev015_resources artifacts/dev015-results.json artifacts/dev015-control artifacts/dev015-downloads artifacts/dev015-compute.json
+python -m research.dev015_policy_sensitivity artifacts/dev015-downloads artifacts/dev015-verified artifacts/dev015-policy-sensitivity.json
+python -m research.build_dev015_report artifacts/dev015-results.json artifacts/dev015-compute.json artifacts/dev015-audit/summary.json artifacts/dev015-learning-results.md
+```
+
+The public [audit summary](dev015_audit_summary.json) records the extraction-packet and sealed-key hashes and all 36 sampling-cell counts. Compare these with the regenerated local audit summary before processing review forms.
+
+The post-hoc sensitivity analysis compares greedy completion token IDs for the same question and computes the Frobenius norm of the change in the effective query/value weights from the initial adapter. This calculation uses saved CPU checkpoints. [Learning curves and cost tables](dev015_learning_results.md) · [Public learning summary](dev015_results.json) · [Resource accounting](dev015_compute.json) · [Policy sensitivity](dev015_policy_sensitivity.json)
