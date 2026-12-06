@@ -71,3 +71,10 @@ class StudyResumeTests(unittest.TestCase):
             self.assertEqual(result['train_tokens'],6400)
             self.assertEqual(result['evaluations'],baseline['evaluations'])
             self.assertEqual((resumed/'draws.jsonl').read_bytes(),(full/'draws.jsonl').read_bytes())
+
+    def test_posthoc_effective_lora_weight_norm_matches_materialized_update(self):
+        from research.dev015_policy_sensitivity import effective_norm
+        torch.manual_seed(197)
+        a=torch.randn(3,7,dtype=torch.float64);b=torch.randn(5,3,dtype=torch.float64)
+        weights={'layer.lora_A.default.weight':a,'layer.lora_B.default.weight':b}
+        self.assertAlmostEqual(effective_norm(weights),(2*b@a).norm().item(),places=12)

@@ -50,8 +50,15 @@ def compare(completed, spec):
     seeds=[s for s in spec['seeds'] if all((s,a) in by for a in spec['arms'])]
     result={}
     by_arm_row={(r['seed'],r['arm']):r for r in arms}
+    initialization_checks={}
     for seed in seeds:
         group=[by[seed,a] for a in spec['arms']]
+        baseline_hashes=[r.get('evaluation_tokens_sha256',{}).get('0') for r in group]
+        initialization_checks[str(seed)]=dict(
+            adapter_sha256=group[0]['initial_adapter'],
+            baseline_response_sha256=baseline_hashes[0],
+            identical_baseline_responses=(len(set(baseline_hashes))==1 if all(baseline_hashes) else None),
+        )
         if (len({r['initial_adapter'] for r in group})!=1
                 or any(r['evaluations']['0']['rewards']!=group[0]['evaluations']['0']['rewards'] for r in group)):
             raise ValueError('Initial policy or paired baseline prediction differs')
@@ -84,7 +91,8 @@ def compare(completed, spec):
             wins=(paired>0).sum(axis=1).tolist(),losses=(paired<0).sum(axis=1).tolist())
     qualifies=(len(seeds)==spec['required_pairs'] and all(r['mean_pp']>=spec['meaningful_pp'] and
                      min(r['paired_seed_differences_pp'])>0 for r in result.values()))
-    return dict(arms=arms,complete_triplets=seeds,comparisons=result,favorable_recorded_endpoint=qualifies,
+    return dict(arms=arms,complete_triplets=seeds,initialization_checks=initialization_checks,
+                comparisons=result,favorable_recorded_endpoint=qualifies,
                 independent_adjudication=False)
 
 
