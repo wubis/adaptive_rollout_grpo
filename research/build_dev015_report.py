@@ -82,9 +82,10 @@ def render(results, resources, audit):
            '', '## Scoring and independent review','',
            f"The stratified blind audit selected {audit['sampled_source_views']} of {audit['source_population']:,} "
            f"evaluation views and deduplicated them to {audit['unique_cases']} original-task cases. A reviewer "
-           "must lock answer extraction before seeing the references. This packet and the earlier 36-case DEV-013 "
-           "packet await independent review. The public audit summary records the packet hash and the number "
-           "of views drawn from each cell. [Audit summary](dev015_audit_summary.json)",'',
+           "must lock answer extraction before seeing the references. A subsequent non-independent Codex review "
+           "covered both this packet and the 36 DEV-013 cases. Independent human adjudication remains open. "
+           "[Audit sampling and packet hashes](dev015_audit_summary.json) · "
+           "[Review findings and terminal-score sensitivity](final_report.md#what-the-scorer-review-changes)",'',
            '| Arm | Evaluation answers | Unparseable | Truncated | Strict numeric cross-check coverage | Strict disagreements |',
            '|---|---:|---:|---:|---:|---:|']
     for arm,label in labels.items():

@@ -1,0 +1,40 @@
+{
+  "reviewer": "Codex",
+  "annotation_origin": "non_independent",
+  "prior_access_to_aggregate_results": true,
+  "independent_human_attestation": false,
+  "supplied_review_sha256": "78cc48f24bf70a1f13348d7cf0e097832b5881ab8ab3b8d3c0f81474acdb0fec",
+  "studies": {
+    "dev015": {
+      "extraction_packet_sha256": "aae1fb9e2683e7528bf551ee3ee890feecee00139a06f557ef440c35248af7b0",
+      "extraction_lock_sha256": "949768915878c831c2da3e6287f8909e9bb5839e25337bd49de03402e9bfba03",
+      "gold_lock_sha256": "e6bd5247d38e292a8a4aa8a53f711866f3bc62f4dcd11a9d5fcb196b02e749e1",
+      "unique_cases": {
+        "agreements": 48,
+        "missed_correct": 8,
+        "false_credits": 1,
+        "unresolved": 1,
+        "total": 58
+      },
+      "sampled_views": {
+        "agreements": 56,
+        "missed_correct": 13,
+        "false_credits": 1,
+        "unresolved": 2,
+        "total": 72
+      }
+    },
+    "dev013": {
+      "extraction_packet_sha256": "9caf65a4befec100716e3fa32a5f157beececb102a5d221fb7c694f6c16e5619",
+      "extraction_lock_sha256": "7816597e05d1b1cca8fec59cb1156708c653d1b06769debcccfcdb0c9dd75eb5",
+      "gold_lock_sha256": "b56e0f8498b45dc7263116ec2606199b3e1bfda60e3d803d1119ec33e2fa7b58",
+      "unique_cases": {
+        "agreements": 30,
+        "missed_correct": 3,
+        "false_credits": 1,
+        "unresolved": 2,
+        "total": 36
+      }
+    }
+  }
+}

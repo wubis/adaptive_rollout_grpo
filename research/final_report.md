@@ -28,7 +28,19 @@ The nine trajectories generated and optimized **808,623 training tokens** and ge
 
 A post-hoc checkpoint comparison found nonzero effective LoRA weight changes in all nine runs (combined query/value Frobenius norms 0.00380–0.00392). Across the 384 terminal seed–question pairs, adaptive and fixed-8 produced different greedy token sequences once, in seed 173. Adaptive and randomized depth differed once, in seed 151. The optimizer changed the policies even where greedy scores tied. [Adapter and response diagnostics](dev015_policy_sensitivity.json)
 
-The representative blind review sampled 72 evaluation views, two from each seed/arm/checkpoint cell, out of 4,608. Deduplication yielded 58 cases. These and the 36 DEV-013 cases await independent human extraction and gold-stage adjudication. The verifier marked 1,224 of the 4,608 evaluation responses unparseable. The restricted terminal numeric-box check covered 1,800 responses and agreed with v2 on all of them. Every reported DEV-015 accuracy estimate uses recorded v2 rewards. Reserved final data stayed outside this study. [Sealed audit counts and hashes](dev015_audit_summary.json) · [Scorer cross-checks](dev015_learning_results.md#scoring-and-independent-review) · [Reviewer workflow](workflow.md#reproduce-dev-015-probe-reusing-learning)
+The representative blind review sampled 72 evaluation views, two from each seed/arm/checkpoint cell, out of 4,608. Deduplication yielded 58 cases. A subsequent model review covered all 58 DEV-015 cases and all 36 DEV-013 cases. The locked forms identify Codex as the reviewer. Independent human adjudication remains open. The verifier marked 1,224 of the 4,608 evaluation responses unparseable. The restricted terminal numeric-box check covered 1,800 responses and agreed with v2 on all of them. Every reported DEV-015 accuracy estimate uses recorded v2 rewards. Reserved final data stayed outside this study. [Sealed audit counts and hashes](dev015_audit_summary.json) · [Scorer cross-checks](dev015_learning_results.md#scoring-and-independent-review) · [Reviewer workflow](workflow.md#reproduce-dev-015-probe-reusing-learning)
+
+### What the scorer review changes
+
+| Review population | Agreement with v2 | Missed correct | False credit | Unresolved |
+|---|---:|---:|---:|---:|
+| DEV-015, 58 distinct question–response cases | 48 | 8 | 1 | 1 |
+| DEV-015, 72 sampled views including repeats | 56 | 13 | 1 | 2 |
+| DEV-013, 36 earlier cases | 30 | 3 | 1 | 2 |
+
+The extraction and gold-stage forms reproduced against the original packets and sealed keys. Codex had seen aggregate study results. Both extraction forms were locked before reference checking. Both reviews are recorded as non-independent model judgments. In DEV-015 it judged 14 of 70 resolved sampled views differently from v2 (20%). All 13 missed-correct views had been marked unparseable. The false credit accepted an expanded polynomial where the question requested complete factorization. One disputed reference accounts for both unresolved views. The sample spans all four checkpoints. Its error counts cannot be applied as a correction to individual terminal arm scores. DEV-013 sampled the first completion of each of the 36 decision prompts, so its counts describe that earlier packet. [Review counts and lock hashes](dev013_dev015_scorer_review.json)
+
+**Sensitivity of the terminal comparison.** At terminal evaluation, adaptive and fixed-8 produced identical answers on 383 of 384 paired seed–question observations. The same count holds against randomized depth. Any common binary grader that assigns the same score to identical question, answer and truncation status can change the observed mean adaptive-minus-control difference by at most 100/384 percentage points (approximately 0.2604) against either control. Even that maximum is below the registered three-point margin. This bound applies to rescoring the saved terminal answers. Different training rewards could have produced different policies. [Paired response comparison](dev015_policy_sensitivity.json)
 
 ## Motivation and background
 
@@ -175,7 +187,7 @@ The fresh CUDA archive contained 288 recorded correct, 145 incorrect and 159 unp
 
 Verifier studies also distinguish systematic category-dependent errors from random label noise. A low disagreement rate on closed numeric boxes cannot resolve the parser’s behavior on unfinished or prose-valued answers. [Category-level verifier audit](https://arxiv.org/abs/2609.01354) · [Systematic verification error](https://arxiv.org/abs/2605.02909)
 
-A shuffled packet contains 36 original problems and responses. The sealed key maps the cases to references and recorded labels. A reviewer first locks original-task extraction, including ambiguity, before the separate gold stage. All 36 cases await independent review. This includes partial arithmetic, alternative formatting and truncated answers wherever sampled. Only the blind bundle is intended for the first reviewer. [Reviewer workflow](workflow.md)
+A shuffled packet contains 36 original problems and responses. The sealed key maps the cases to references and recorded labels. A reviewer first locks original-task extraction, including ambiguity, before the separate gold stage. The subsequent Codex review recorded three missed correct answers, one false credit and two unresolved cases. Independent human adjudication is pending. This includes partial arithmetic, alternative formatting and truncated answers wherever sampled. Only the blind bundle is intended for the first reviewer. [Reviewer workflow](workflow.md)
 
 ## Implementation and numerical checks
 
