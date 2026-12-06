@@ -69,11 +69,14 @@ def verify(path, data, tokenizer, source, target=None):
             literals[phase,'disagree']+=int((numeric[pid]==literal)!=grade.reward)
         return r
 
+    eval_token_hashes={}
     def evaluate_at(t,step,spent):
-        before=generated['evaluation'];observations=[]
+        before=generated['evaluation'];observations=[];view_hash=hashlib.sha256()
         for j,q in enumerate(data['evaluation']):
             row=consume(q,'evaluation',step,j//spec['eval_batch'],0,spec['answer_cap'])
             observations.append(row['reward'])
+            view_hash.update(json.dumps([row['prompt_id'],row['ids']],separators=(',',':')).encode()+b'\n')
+        eval_token_hashes[str(t)]=view_hash.hexdigest()
         e=state['evaluations'][str(t)]
         if (e['step'],e['train_tokens'],e['generated'],e['rewards'])!=(step,spent,generated['evaluation']-before,observations):
             raise ValueError('Held-out evaluation differs')
@@ -115,5 +118,6 @@ def verify(path, data, tokenizer, source, target=None):
                  verified_responses=cursor,generated_by_role=dict(generated),input_by_role=dict(inputs),
                  statuses={f'{phase}_{k}':v for (phase,k),v in statuses.items()},peak_bytes=state['peak_bytes'],
                  strict_literal={f'{phase}_{k}':v for (phase,k),v in literals.items()},
-                 seconds=state['seconds'],evaluations=state['evaluations'],updates=state['updates'])
+                 seconds=state['seconds'],evaluations=state['evaluations'],evaluation_tokens_sha256=eval_token_hashes,
+                 updates=state['updates'])
     return summary, records

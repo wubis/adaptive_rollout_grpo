@@ -49,6 +49,7 @@ def compare(completed, spec):
     by={(r['seed'],r['arm']):r for r in completed}
     seeds=[s for s in spec['seeds'] if all((s,a) in by for a in spec['arms'])]
     result={}
+    by_arm_row={(r['seed'],r['arm']):r for r in arms}
     for seed in seeds:
         group=[by[seed,a] for a in spec['arms']]
         if (len({r['initial_adapter'] for r in group})!=1
@@ -70,7 +71,14 @@ def compare(completed, spec):
         margin={2:12.7062047364,3:4.3026527297}[n]*sd/math.sqrt(n) if n>1 else None
         question_mean=100*paired.mean(axis=0);rng=np.random.default_rng(spec['bootstrap_seed'])
         indices=rng.integers(len(question_mean),size=(spec['bootstrap_repeats'],len(question_mean)))
+        auc_changes=[100*(by_arm_row[s,'adaptive']['auc']-by_arm_row[s,control]['auc']) for s in seeds]
+        checkpoints={}
+        for t in (0,*spec['targets']):
+            checkpoints[str(t)]=[100*(np.mean(by[s,'adaptive']['evaluations'][str(t)]['rewards'])-
+                                      np.mean(by[s,control]['evaluations'][str(t)]['rewards'])) for s in seeds]
         result[control]=dict(paired_seed_differences_pp=d.tolist(),mean_pp=mean,sample_sd_pp=sd,
+            paired_auc_differences_pp=auc_changes,mean_auc_difference_pp=float(np.mean(auc_changes)),
+            paired_curve_differences_pp=checkpoints,
             seed_t_interval_pp=[mean-margin,mean+margin] if n>1 else None,sign_flip_p=p,
             conditional_question_interval_pp=np.quantile(question_mean[indices].mean(axis=1),[.025,.975]).tolist(),
             wins=(paired>0).sum(axis=1).tolist(),losses=(paired<0).sum(axis=1).tolist())
