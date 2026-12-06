@@ -18,6 +18,18 @@ The alternative question is the marginal learning value of another sample. Rewar
 
 VIP and Knapsack RL remain references for variance-informed and value/cost allocation in the original context. Math-Verify supplies scoring infrastructure. Reading implementations does not reproduce their published results.
 
+**DEV-017 implementation update, December 6:** the CoBA decision kernel and four
+simple probe-reusing controls are now implemented behind a reward-only interface.
+The current-probe CoBA input is an explicit adaptation, not the original history
+estimator or a reproduction of its training results. See [method review](dev017_literature_methods.md),
+[design](dev017_allocation_design.md) and [CPU readiness/handoff](dev017_allocation_readiness.md).
+The earlier section B proposal below is retained as historical context. The
+subsequently approved [15-trajectory arithmetic learning comparison](dev017_allocation_results.md)
+completed at exactly matched training-token spend. No non-fixed arm met its
+registered improvement criterion. This is a scoped one-action result, not a
+general rejection of adaptive allocation. No new Bayesian/token-aware extension
+is established.
+
 ## A. Batch-first uncertainty — implemented
 
 Probe every question, retain mixed groups, then rank extras by expected posterior-variance reduction per pooled expected token. With `a=successes+1`, `b=failures+1`, `s=a+b`, variance is `ab/[s²(s+1)]`; expected reduction after `m` observations is variance times `m/(s+m)`.
@@ -32,7 +44,7 @@ CoBA-RL combines a saturation term with a capability-dependent Beta preference d
 
 `V(B,p) = (1-exp(-B*p*(1-p)/tau)) * Density(p; alpha_t, beta_t)`.
 
-This method is not implemented here. A bounded experiment must specify the observable capability estimate, its effect on priority and parameters fixed before evaluation. Compare static versus dynamic weights, with round-robin/random controls in the same environment. Treat token-cost adaptation separately; it does not inherit an equal-cost greedy optimality claim.
+This was initially a proposal; DEV-017 now implements the decision-kernel port described above. A learning experiment must still freeze the observable capability estimate, its effect on priority and parameters before evaluation. Compare static versus dynamic weights, with round-robin/random controls in the same environment. Treat token-cost adaptation separately; it does not inherit an equal-cost greedy optimality claim.
 
 A static cache can verify allocation mechanics and history isolation. Dynamic capability claims need checkpoints and actual training.
 

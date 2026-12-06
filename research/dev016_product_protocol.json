@@ -1,0 +1,10 @@
+{
+  "study": "DEV-016-product-v1",
+  "parent_protocol_sha256": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+  "activation": "The sum-control preflight stopped at 0.929081 exact accuracy against its 0.90 upper bound.",
+  "candidates_in_order": ["product-units-v1", "product-tens-v1"],
+  "split_seed": 16052,
+  "seeds": {"preflight": 199, "screen": 211, "replication": [223,239]},
+  "exclude": "Every unordered pair in the addition control, all demonstrations, and the other product candidate's entire population.",
+  "resource": {"gpu": "T4", "max_active": 1, "max_hours": 1, "max_units": 1.5, "max_rate_per_hour": 1.5, "max_generated": 32000, "max_peak_gib": 13.5}
+}

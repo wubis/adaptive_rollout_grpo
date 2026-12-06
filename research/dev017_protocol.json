@@ -1,0 +1,176 @@
+{
+  "version": "DEV-017-product-execution-v1",
+  "status": "execution_registered",
+  "execution_authorized": true,
+  "scope": "product-tens-v1 one-action allocation positive control, not long-form Algebra",
+  "source_basis": "3fd8e0a06c8448a97cab07eaaa479e2a8cb68d9e",
+  "dev016_review_head": "cd9161c",
+  "dev016_worker": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+  "arms": [
+    "fixed8",
+    "uniform",
+    "mixed",
+    "random",
+    "coba"
+  ],
+  "proposed_seeds": [
+    331,
+    353,
+    379
+  ],
+  "arm_order": "rotate listed arms left by seed index; run serially on agreed device",
+  "prompts_per_update": 8,
+  "simple_arm_pairing": "adjacent slots in common seeded prompt permutation",
+  "probe_count": 4,
+  "total_responses_per_update": 64,
+  "group_bounds": [
+    4,
+    12
+  ],
+  "updates": 48,
+  "training_generated_token_target": 3072,
+  "training_token_tolerance": 0,
+  "evaluation_training_token_checkpoints": [
+    0,
+    768,
+    1536,
+    3072
+  ],
+  "evaluation_draws_per_prompt": 8,
+  "evaluation_greedy_per_prompt": 1,
+  "primary_endpoint": "mean exact one-action success probability on held-out development prompts at 3072 training tokens",
+  "primary_comparisons": "all four non-fixed arms minus fixed8; report full family",
+  "meaningful_effect_pp": 3,
+  "exploratory_favorable_rule": "mean gain >=3pp and lower two-sided 95% paired seed t bound >0; all three valid paired seeds required",
+  "uncertainty": [
+    "paired seed t interval df2",
+    "exact paired sign-flip p",
+    "Holm-adjusted four-comparison p",
+    "whole-question bootstrap conditional on trained policies"
+  ],
+  "bootstrap_seed": 1701701,
+  "bootstrap_replicates": 10000,
+  "same_learner": {
+    "model": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "precision": "float32",
+    "attention": "eager",
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "foreach": false
+    },
+    "loss": "prompt-balanced standardized GRPO; population SD+1e-6; token/response/prompt means",
+    "clip": [
+      0.8,
+      1.2
+    ],
+    "kl_beta": 0,
+    "gradient_clip": null,
+    "answer_cap": 1,
+    "sampling": {
+      "temperature": 1,
+      "top_p": 1,
+      "top_k": 0
+    },
+    "scorer_sha256": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5"
+  },
+  "coba": {
+    "source_commit": "3baa16ffd2d0fec434fdd9bc7a85a9db11a07156",
+    "source_sha256": "6336fdf22fd59faa8971c13c1a221f5387dec85bbefb9db5894cd23233b799f5",
+    "rate_estimator": "current four training probes, unsmoothed empirical rate before official utility clipping",
+    "capability_window_updates": 3,
+    "beta_sum": 7,
+    "initial_alpha_beta": [
+      5,
+      2
+    ],
+    "tau_min_max": [
+      3,
+      12
+    ],
+    "var_max": 0.1667,
+    "exploration_budget_ratio": 0.8,
+    "remaining_budget": "official ordered weighted fallback with weight_alpha1",
+    "label": "official decision-kernel reproduction with probe adaptation"
+  },
+  "data": {
+    "train_questions": 384,
+    "held_out_development_questions": 96,
+    "selection_seed": 1701702,
+    "manifest": "research/dev017_manifest.json",
+    "exclusion_manifest": "research/dev017_manifest.json#exclusions",
+    "rule": "fresh disjoint product prompts; exclude all earlier inspected/assigned tasks and duplicates; never use reserved Algebra final data",
+    "manifest_sha256": "4da51f4d067ced587a7d324bdcb6c2e80f95325b7a9706a208b10c13e03c890b",
+    "excluded_prior_unordered_pairs": 1634
+  },
+  "stop_conditions": [
+    "source/data/scorer mismatch",
+    "nonfinite update",
+    "OOM",
+    "behavior logprob error >0.01",
+    "dirty checkpoint/prefix",
+    "unresolved reservation",
+    "prompt exhaustion",
+    "agreed compute/time limit"
+  ],
+  "outcome_stopping": false,
+  "seed_replacement": false,
+  "resource_envelope": {
+    "gpu": "T4",
+    "max_active": 1,
+    "max_hours": 1.5,
+    "max_units": 2.5,
+    "max_rate_per_hour": 1.5,
+    "max_generated_tokens": 100000,
+    "expected_generated_tokens": 98272,
+    "max_peak_gib": 13.5,
+    "compute_purchase": false
+  },
+  "pending_before_registration": [],
+  "authorization": "User explicitly approved actual training in the main session after the CPU handoff.",
+  "seeds": [
+    331,
+    353,
+    379
+  ],
+  "generation_rng": "SHA256(dev017-generation-v1:seed:step:slot:phase:block) first64bits modulo2^63; no arm in seed",
+  "preflight": {
+    "seed": 317,
+    "arm": "coba",
+    "updates": 1,
+    "train_questions": 8,
+    "evaluation_questions": 16,
+    "evaluation_steps": [
+      0,
+      1
+    ],
+    "generated_tokens": 352,
+    "purpose": "functional/resource validation only; no allocator selection or tuning"
+  },
+  "integration": {
+    "dev016_source": "cd9161c8773957f074bc763eea4afdf277eb930b",
+    "learner": "unchanged research.dev016_control.objective/batch_logits/draw/evaluate and warmup_fixed8.Backend",
+    "checkpoint": "existing training_checkpoint; every update on worker, four registered boundaries archived per trajectory",
+    "scorer": "unchanged gold_token; independently verified from decimal product during reconciliation",
+    "accounting": "existing Ledger hooks; physical input once per reused behavior forward, logical perresponse; backward excluded",
+    "sampler": "allarms same probe/extension dispatch scheme under full-vocabulary categorical draws",
+    "scheduling": "0 active assignments observed before launch; one T4 sequentially; automatic release at completion/error/ceiling"
+  }
+}
