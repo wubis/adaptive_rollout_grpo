@@ -27,7 +27,7 @@ def render(results, resources, audit):
                      f"{r['sign_flip_p']:.3f} |")
     lines+=['','The seed columns use the registered seed order. Whole-question bootstrap resampling preserves '
            'all scores on a question and conditions on the trained models. The seed t interval treats the '
-           'development population as fixed. With three seeds, the minimum two-sided exact sign-flip p-value is 0.25.',
+           'development population as fixed. With three seeds, the minimum two-sided exact sign-flip p-value is 0.25. A zero-width resampling interval can arise when every observed paired difference is zero. It supplies no equivalence guarantee for new seeds or questions.',
            '', '## Learning curves','',
            '| Seed | Arm | Recorded correct at 0 / 30k / 60k / 90k (of 128) | Actual training tokens at those checkpoints | Normalized AUC |',
            '|---:|---|---|---|---:|']
@@ -36,7 +36,7 @@ def render(results, resources, audit):
         xs=' / '.join(f"{c['actual']:,}" for c in r['curve'])
         lines.append(f"| {r['seed']} | {labels[r['arm']]} | {scores} | {xs} | {r['auc']:.4f} |")
     lines+=['','![Recorded accuracy against actual cumulative training tokens](figures/dev015_learning.png)',
-           '', 'AUC uses linear interpolation between the four observed evaluation points. Dividing by each '
+           '', 'Concentric markers show coincident arm scores at their observed token coordinates. AUC uses linear interpolation between the four observed evaluation points. Dividing by each '
            "trajectory's actual terminal token count gives average recorded accuracy over its training budget.",
            '', '## Collection, optimization and compute','',
            '| Seed | Arm | Updates | Final group sizes 4/12 · 8/8 · 12/4 | Final mixed / groups | Short-cap updates | Training generated / optimized | Evaluation generated | Logical input | Worker min | Peak GiB |',
@@ -51,7 +51,7 @@ def render(results, resources, audit):
            '','At each milestone the shared budget rule reduces the per-response cap when a full update '
            'could exceed the remaining tokens. This permits exact whole-update accounting at the cost of '
            'more truncation near a checkpoint. Actual update counts and the number of distinct questions can differ.',
-           '', '| Arm, pooled descriptive counts | Unique training-prompt visits across seeds | Discordant probes | Uniform prompt given all eight extras | Uniform prompt ended mixed among discordant pairs | Final mixed groups per 1k training tokens |',
+           '', '| Arm, pooled descriptive counts | Prompt visits (unique within a seed) | Discordant probes | Uniform prompt given all eight extras | Uniform prompt ended mixed among discordant pairs | Final mixed groups per 1k training tokens |',
            '|---|---:|---:|---:|---:|---:|']
     for arm,label in labels.items():
         cells=[r for r in rows if r['arm']==arm]
@@ -60,6 +60,15 @@ def render(results, resources, audit):
         lines.append(f"| {label} | {total('unique_train_prompts')} | {total('uniform_in_discordant_pairs')} | "
                      f"{total('uniform_given_eight')} | {total('uniform_ended_mixed')} | "
                      f"{1000*total('mixed_groups')/total('train_tokens'):.3f} |")
+    lines+=['', '| Arm, summed over seeds | Training collection and scoring, min | Optimizer update, min | Held-out generation and scoring, min | Total worker time, min |',
+            '|---|---:|---:|---:|---:|']
+    for arm,label in labels.items():
+        cells=[r for r in rows if r['arm']==arm]
+        if cells:
+            durations=[sum(r[key] for r in cells)/60 for key in
+                       ('collection_seconds','update_seconds','evaluation_seconds','wall_seconds')]
+            lines.append('| '+label+' | '+' | '.join(f'{minutes:.1f}' for minutes in durations)+' |')
+    lines+=['', 'Total worker time also includes initialization, checkpointing and bookkeeping.']
     c=resources
     lines+=['',f"The completed learning arms generated **{c['comparative_training']:,} training tokens** "
            f"and **{c['comparative_evaluation']:,} greedy evaluation tokens**. They optimized "
@@ -74,7 +83,8 @@ def render(results, resources, audit):
            f"The stratified blind audit selected {audit['sampled_source_views']} of {audit['source_population']:,} "
            f"evaluation views and deduplicated them to {audit['unique_cases']} original-task cases. A reviewer "
            "must lock answer extraction before seeing the references. This packet and the earlier 36-case DEV-013 "
-           "packet await independent review. Historical labels are preserved.",'',
+           "packet await independent review. The public audit summary records the packet hash and the number "
+           "of views drawn from each cell. [Audit summary](dev015_audit_summary.json)",'',
            '| Arm | Evaluation answers | Unparseable | Truncated | Strict numeric cross-check coverage | Strict disagreements |',
            '|---|---:|---:|---:|---:|---:|']
     for arm,label in labels.items():
@@ -98,7 +108,8 @@ def render(results, resources, audit):
            'These results close the planned exploratory comparison. Independent scoring and a separately '
            'frozen confirmation would be needed for a mathematical-accuracy promotion claim.',
            '', '[Registered protocol](dev015_design.md) · [Machine-readable learning results](dev015_results.json) · '
-           '[Resource summary](dev015_compute.json) · [Execution and adjudication instructions](workflow.md#reproduce-dev-015-probe-reusing-learning)']
+           '[Resource summary](dev015_compute.json) · [Post-hoc adapter and greedy-response measurements](dev015_policy_sensitivity.json) · '
+           '[Execution and adjudication instructions](workflow.md#reproduce-dev-015-probe-reusing-learning)']
     return '\n'.join(lines)+'\n'
 
 

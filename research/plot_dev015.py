@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 COLORS={'fixed8':'#244f83','adaptive':'#08756b','random':'#a56925'}
-LABELS={'fixed8':'Fixed-8','adaptive':'Uniform-targeted','random':'Random depth'}
+LABELS={'fixed8':'Fixed-8','adaptive':'Adaptive (uniform)','random':'Random depth'}
 STYLES={'fixed8':('o','-'),'adaptive':('s','--'),'random':('^',':')}
 
 
@@ -23,12 +23,12 @@ def draw(result, directory):
             if not cells:continue
             curve=cells[0]['curve'];marker,style=STYLES[arm]
             axis.plot([c['actual']/1000 for c in curve],[100*c['accuracy'] for c in curve],
-                      marker=marker,ls=style,label=LABELS[arm],color=COLORS[arm],ms=5,lw=1.6,
-                      markerfacecolor='white' if arm!='fixed8' else COLORS[arm])
+                      marker=marker,ls=style,label=LABELS[arm],color=COLORS[arm],ms={'fixed8':9,'adaptive':5.5,'random':3.5}[arm],lw=1.6,
+                      markerfacecolor=COLORS[arm] if arm=='random' else 'none',markeredgewidth=1.2)
         axis.set_title(f'Paired seed {seed}',loc='left',fontweight='bold')
         axis.set_xticks([0,30,60,90]);axis.set_xlim(-3,93);axis.grid(axis='y',alpha=.22)
     axes[0][0].set_ylabel('Recorded held-out accuracy (%)')
-    axes[0][-1].legend(fontsize=8,frameon=False)
+    axes[0][-1].legend(fontsize=8,frameon=False,loc='upper right')
     fig.supxlabel('Actual cumulative generated training tokens (thousands)',fontsize=10)
     directory.mkdir(exist_ok=True,parents=True)
     fig.savefig(directory/'dev015_learning.png',dpi=240,bbox_inches='tight');plt.close(fig)
