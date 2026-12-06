@@ -1,0 +1,184 @@
+{
+  "status": "post_hoc_descriptive",
+  "arms": [
+    {
+      "seed": 151,
+      "arm": "fixed8",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.7337164536002092e-05,
+      "effective_weight_change_frobenius": 0.0038757227070949783,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 2,
+        "60000": 2,
+        "90000": 1
+      }
+    },
+    {
+      "seed": 151,
+      "arm": "adaptive",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.7643113096710294e-05,
+      "effective_weight_change_frobenius": 0.0038869206917202396,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 2,
+        "60000": 1,
+        "90000": 1
+      }
+    },
+    {
+      "seed": 151,
+      "arm": "random",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.7479449525126256e-05,
+      "effective_weight_change_frobenius": 0.0038001556425965965,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 1,
+        "60000": 1,
+        "90000": 2
+      }
+    },
+    {
+      "seed": 173,
+      "arm": "fixed8",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.746827911119908e-05,
+      "effective_weight_change_frobenius": 0.003920271093415597,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 1,
+        "60000": 1,
+        "90000": 2
+      }
+    },
+    {
+      "seed": 173,
+      "arm": "adaptive",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.835450530052185e-05,
+      "effective_weight_change_frobenius": 0.003886666729586491,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 0,
+        "60000": 0,
+        "90000": 1
+      }
+    },
+    {
+      "seed": 173,
+      "arm": "random",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.797844197426457e-05,
+      "effective_weight_change_frobenius": 0.003878051227681102,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 0,
+        "60000": 0,
+        "90000": 1
+      }
+    },
+    {
+      "seed": 197,
+      "arm": "fixed8",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.7018261132761836e-05,
+      "effective_weight_change_frobenius": 0.003883842807517112,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 0,
+        "60000": 0,
+        "90000": 0
+      }
+    },
+    {
+      "seed": 197,
+      "arm": "adaptive",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.739797335176263e-05,
+      "effective_weight_change_frobenius": 0.0038688827722915364,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 0,
+        "60000": 0,
+        "90000": 0
+      }
+    },
+    {
+      "seed": 197,
+      "arm": "random",
+      "changed_tensors": 112,
+      "tensor_count": 112,
+      "largest_parameter_change": 1.717077429930214e-05,
+      "effective_weight_change_frobenius": 0.003884689947698676,
+      "changed_greedy_sequences_from_initial": {
+        "30000": 0,
+        "60000": 0,
+        "90000": 0
+      }
+    }
+  ],
+  "adaptive_vs_control": [
+    {
+      "seed": 151,
+      "control": "fixed8",
+      "different_greedy_sequences": {
+        "0": 0,
+        "30000": 0,
+        "60000": 1,
+        "90000": 0
+      }
+    },
+    {
+      "seed": 151,
+      "control": "random",
+      "different_greedy_sequences": {
+        "0": 0,
+        "30000": 1,
+        "60000": 0,
+        "90000": 1
+      }
+    },
+    {
+      "seed": 173,
+      "control": "fixed8",
+      "different_greedy_sequences": {
+        "0": 0,
+        "30000": 1,
+        "60000": 1,
+        "90000": 1
+      }
+    },
+    {
+      "seed": 173,
+      "control": "random",
+      "different_greedy_sequences": {
+        "0": 0,
+        "30000": 0,
+        "60000": 0,
+        "90000": 0
+      }
+    },
+    {
+      "seed": 197,
+      "control": "fixed8",
+      "different_greedy_sequences": {
+        "0": 0,
+        "30000": 0,
+        "60000": 0,
+        "90000": 0
+      }
+    },
+    {
+      "seed": 197,
+      "control": "random",
+      "different_greedy_sequences": {
+        "0": 0,
+        "30000": 0,
+        "60000": 0,
+        "90000": 0
+      }
+    }
+  ]
+}
