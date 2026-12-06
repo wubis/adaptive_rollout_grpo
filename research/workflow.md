@@ -248,3 +248,64 @@ Keep scorer candidates separate from historical/default modules. Before implemen
 DEV-006 uses [the frozen protocol and result](dev006_budgeted_allocation.md). Fit costs on other questions; planning sees only observed counts, remaining tokens and remaining fresh-question count. Full-eight filtering is a collection control, distinct from the original unfiltered fixed-8 learner. Compare actual cost only for a common attained target and report every target failure. An incomplete cheap batch, including a zero-action plan, is not a saving.
 
 `research/run_budgeted_allocation.py` seals the exact protocol, implementation and test identities before loading inputs, and enforces the whole 600-second CPU ceiling with a separate supervisor. Outputs require a new ignored artifact directory; incremental reservation/completion events survive interruption. Review labels annotate retained groups on fixed trajectories only. The implemented candidate failed its margins, so reproduction is diagnostic and does not authorize larger collection or training.
+
+## Reproduce the gradient-value studies
+
+Read the [final report](final_report.md) and the two frozen protocols before interpreting a replay as a learning comparison. Use Python 3.12 with PyTorch, the pinned study/control requirements, NumPy and Matplotlib. Run from the repository root. Use fresh output directories for each attempted study. The machine-readable public DEV-013 results include the 36 prediction/target pairs and allow rebuilding its figures without a private cache.
+
+```bash
+python -m pip install -r requirements-study.txt -r requirements-control.txt matplotlib
+python -B -m unittest discover -s tests -v
+python -m research.plot_dev013
+python -m research.plot_dev014
+```
+
+**Replaying DEV-013.** Supply the locally retained A100 `rollouts.jsonl` with SHA256 `a4efe6183b39f5cef45edd3cda39f55b1e3c5d6cbb8776bc9b0bdf5990ee02ea`. The public tokenizer at the pinned checkpoint has SHA256 `c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539`. Downloads and raw audit packets belong under `artifacts/`.
+
+```bash
+mkdir -p artifacts/dev013-inputs
+curl -fL -o artifacts/dev013-inputs/tokenizer.json \
+  https://huggingface.co/Qwen/Qwen2.5-Math-1.5B/resolve/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2/tokenizer.json
+python -m research.dev013_audit prepare artifacts/replay.VgSpgmeu/rollouts.jsonl artifacts/dev013-audit-NEW
+python -m research.run_dev013 artifacts/replay.VgSpgmeu/rollouts.jsonl \
+  artifacts/dev013-inputs/tokenizer.json artifacts/dev013-audit-NEW artifacts/dev013-screen-NEW
+```
+
+Compare `result.json` to the [committed summary](dev013_results.json), excluding wall-time fields. The historical cache was generated from `calibration_study.json`. Independent regeneration gives a new sample and must have its own manifest. Retaining the original hash is necessary for byte-identical replay.
+
+**Blind adjudication.** Give a reviewer only `blind-review.zip`. Ask them to record the last complete answer to the original problem, abstain on ambiguity, leave unfinished arithmetic unfinished, and declare their independence and blinding on the form. After they return the complete locked extraction, run `python -m research.dev013_audit reveal AUDIT_DIR EXTRACTION_FORM`. Share only the gold packet and gold template for the second stage. `python -m research.finish_dev013_audit AUDIT_DIR GOLD_FORM` checks the lock, key and all cases, then writes a local adjudication summary. Neither stage modifies original rewards. Each independent reviewer needs a fresh copy of the original packet and seal. [Extraction and gold-stage contracts](audit_learning_scores.py)
+
+**Executing DEV-014.** The runner uses the public Algebra calibration manifest and generates all 576 measurement responses on one GPU. Each attempt also includes the two-group fixed-8 smoke. The expected ceilings are 223,232 total new tokens and 5,400 worker seconds. Record the Colab quota and GPU/price first. A run requires the user's own authorized account and allowance. The deployment package contains only the registered study files. The launcher fetches the public upstream baseline at its pinned commit and verifies source bytes before execution.
+
+```bash
+mkdir -p artifacts/dev014-reproduction
+colab usage
+python scripts/colab_control.py ensure --session dev014-NEW --gpus T4
+python scripts/package_dev014.py artifacts/dev014-reproduction/study.zip \
+  --launch-file artifacts/dev014-reproduction/launch.py
+colab upload -s dev014-NEW artifacts/dev014-reproduction/study.zip /content/dev014-public-code.zip
+python scripts/colab_control.py exec --session dev014-NEW \
+  --file artifacts/dev014-reproduction/launch.py \
+  --receipt artifacts/dev014-reproduction/launch-receipt.json --idle-timeout 300
+python scripts/watch_dev014.py dev014-NEW artifacts/dev014-reproduction/downloads
+```
+
+The watcher verifies every downloaded archive's SHA256 and ZIP CRCs. The initial clean boundary contains both CUDA checkpoints. Later even-numbered boundaries include the clean ledger and a hashed raw-response prefix. `final.zip` also includes the checkpoints and terminal worker log. A watcher restart only inspects and downloads. If the worker stops, inspect the final archive and live ledger before considering a clean-boundary resume. The worker's `--resume` option checks the existing source/runtime identity, original deadline, ledger and exact response prefix. An outstanding reservation or uncheckpointed response precludes a refund or automatic retry. To resume a genuinely clean interrupted worker, run `python -m research.run_dev014 run --resume` from the same remote project directory after confirming the old worker has exited. Retain all failed attempts.
+
+```bash
+python -m research.verify_dev014 artifacts/dev014-reproduction/downloads/final.zip \
+  artifacts/dev013-inputs/tokenizer.json > artifacts/dev014-reproduction/verified.json
+colab stop -s dev014-NEW
+colab usage
+```
+
+The reconciliation re-scores every response, re-tokenizes every prompt, decodes every saved completion, verifies checkpoint and response-prefix hashes, reconciles role-specific costs and recomputes all registered statistical gates. The published aggregate can also be analyzed without the private archive by passing the nested `execution` object from the public result to `research.analyze_dev014.analyze` with the registered JSON protocol. A stale Colab 0.7.5 client requested new authorization on this machine. The pinned 0.8.0 client used the existing account successfully.
+
+**Compute accounting.** The public [T4 summary](dev014_compute.json) records the worker wall time, peak PyTorch allocation, sampled board memory and utilization, sample coverage, and account balance before and after releasing the named runtime. To replicate utilization measurements, sample `nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits` every five seconds during execution. Write a CSV with columns `unix,utilization_pct,memory_mib,power_w` and record acquisition time in Unix seconds. The summarizer integrates adjacent samples by the trapezoid rule and omits gaps exceeding 30 seconds. It does not impute activity before sampling starts. Save the raw CLI readings as `usage-start.txt` and `usage-end.txt`, and provenance keys `archive_sha256`, `baseline` (upstream Git SHA), and `weight_sha256` in `final-proof.json` after checking the actual archive, checkout and weight bytes. With these receipts, the raw CSV as `gpu-samples.csv` and the verification output as `verified.json` in one directory, run `python -m research.dev014_compute DIRECTORY`. Public plots and allocation tables require only the committed summaries.
+
+**Local Metal smoke.** The two smaller-model attempts are a separate systems check. Their SHA-verified public weight file can be reconstructed without private inputs. With the study dependencies installed and an available Metal GPU, these commands reproduce the successful profile. The original FP16 attempt and its failure are retained in the [protocol](dev013_smoke_protocol.md).
+
+```bash
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-0.5B', revision='060db6499f32faf8b98477b0a26969ef7d8b9987', allow_patterns=['*.json','model.safetensors'], local_dir='artifacts/dev013-mps-model')"
+python -m research.dev013_mps_smoke artifacts/dev013-mps-model artifacts/dev013-mps-NEW --precision float32
+```
