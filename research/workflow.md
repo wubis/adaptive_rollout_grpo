@@ -309,3 +309,35 @@ The reconciliation re-scores every response, re-tokenizes every prompt, decodes 
 python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-0.5B', revision='060db6499f32faf8b98477b0a26969ef7d8b9987', allow_patterns=['*.json','model.safetensors'], local_dir='artifacts/dev013-mps-model')"
 python -m research.dev013_mps_smoke artifacts/dev013-mps-model artifacts/dev013-mps-NEW --precision float32
 ```
+
+## Reproduce DEV-015 probe-reusing learning
+
+The [registered comparison](dev015_design.md) freezes three arms, three seeds, a fresh public Algebra training/development partition and actual-token evaluation checkpoints. The [preflight](dev015_preflight_results.json) used the old systems fixtures. The comparative worker executed public Git commit `d3e76288235e077d8644f01fcadacf027faaa00a`. The checkout identity is part of each checkpoint. Use a separate clean checkout of that commit to reproduce the worker, and the current branch for the verifier and reporting scripts.
+
+From that checkout, install the study requirements on a CUDA GPU and download the pinned public Algebra *training* parquet. Run the following commands with unused output paths. Preparation checks the public dataset bytes, reconstructs the splits from the earlier tree and checks their identities on execution. Keep `data.json` and all generated records private.
+
+```bash
+python -m pip install -r requirements-study.txt
+mkdir -p artifacts
+curl -fL https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/33229490b016455e76e3bdf1a14249ce207bf8b6/algebra/train-00000-of-00001.parquet -o artifacts/dev015-public.parquet
+python -m research.dev015_data artifacts/dev015-public.parquet research/dev015_protocol.json artifacts/dev015-data
+cmp artifacts/dev015-data/manifest.json research/dev015_manifest.json
+USE_TF=0 python -B -m unittest discover -s tests -p test_dev015.py -v
+USE_TF=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -B -m research.dev015_series artifacts/dev015-data/data.json artifacts/dev015-series
+```
+
+On Colab the study checkout used `/content/dev015`. Inspect the account allowance and hourly rate first. Run the preflight at commit `d90c385e8e52e7f3d687fb72da2b96b92a80c2a3` with `timeout 1200 python -m research.dev015_preflight`. Use the public pinned model revision and install study dependencies. The comparison uses a separate model/optimizer for every seed and arm. Keep one worker series running per output directory. The local watcher downloads immutable ZIPs at 0, 30k, 60k and 90k. Each contains the full raw-response prefix, live ledger, checkpoint tensors, optimizer/RNG state and prior checkpoint-manifest hashes. Verify the ZIPs privately before releasing the named runtime.
+
+```bash
+python scripts/watch_dev015.py SESSION artifacts/dev015-downloads --cli colab
+python scripts/reconcile_dev015.py artifacts/dev015-downloads artifacts/dev015-data/data.json artifacts/dev013-inputs/tokenizer.json artifacts/dev015-verified --source d3e76288235e077d8644f01fcadacf027faaa00a
+python -m research.dev015_analysis artifacts/dev015-verified artifacts/dev015-results.json
+python -m research.plot_dev015 artifacts/dev015-results.json artifacts/dev015-figures
+python -m research.dev015_audit artifacts/dev015-downloads artifacts/dev015-verified artifacts/dev015-data/data.json artifacts/dev015-audit
+colab stop -s SESSION
+colab usage
+```
+
+Use the pinned tokenizer from the DEV-013 reproduction section. When a process stops, compare its latest committed checkpoint, raw-prefix hash and actual ledger before resuming. In a clean directory boundary, `python -m research.run_dev015 DATA SEED ARM ORIGINAL_DIRECTORY --resume` verifies the source, runtime, checkpoint, ledger and raw prefix. A failed update with additional spend cannot rewind to the prior checkpoint. Running a fresh job from an old prefix would be a new experiment.
+
+Send only the study's `blind-review.zip` to an independent reviewer. The DEV-015 gold and lock steps use `research.dev013_audit reveal` and `research.finish_dev013_audit` with the DEV-015 directory. Retain all source-view mappings to weight duplicate views when reporting source-population error. The 36-case DEV-013 packet remains a separate review.

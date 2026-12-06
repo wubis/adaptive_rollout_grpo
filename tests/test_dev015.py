@@ -79,3 +79,52 @@ class ProbeReuseTests(unittest.TestCase):
                   gold_sha256=hashlib.sha256(b'1').hexdigest(),level='3')
         with self.assertRaisesRegex(ValueError,'Overlapping'):
             verify_rows({k:[row] for k in ('train','evaluation')},{k:[seal] for k in ('train','evaluation')})
+
+class VariableDepthRecoveryTests(unittest.TestCase):
+    def test_checkpoint_restores_next_unequal_depth_adam_update(self):
+        from pathlib import Path
+        import tempfile
+        from training_checkpoint import save_checkpoint, load_checkpoint
+        from smoke_fixed8 import make_optimizer
+        torch.manual_seed(151)
+        model=TinyPolicy();optimizer=make_optimizer(model)
+        def step(model,optimizer,sizes):
+            metrics=init_metrics();metrics['mixed_groups']=2
+            update_policy(model,groups_for(model,sizes),metrics,optimizer=optimizer,group_size=None)
+        step(model,optimizer,[4,12])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);log=root/'raw';log.write_text('probe-prefix\n')
+            ids={'source':'fixture','arm':'adaptive'}
+            state=dict(step=1,ledger={'generated_tokens':42,'pending':None})
+            save_checkpoint(root/'cp',model,optimizer,state,ids,log)
+            restored=TinyPolicy();other=make_optimizer(restored)
+            actual,_=load_checkpoint(root/'cp',restored,other,ids)
+            self.assertEqual(actual,state)
+            step(model,optimizer,[12,4]);step(restored,other,[12,4])
+            for p,q in zip(model.parameters(),restored.parameters()):
+                self.assertTrue(torch.equal(p,q))
+                self.assertTrue(torch.equal(optimizer.state[p]['exp_avg'],other.state[q]['exp_avg']))
+
+    def test_analysis_uses_seeds_and_shared_questions_as_separate_units(self):
+        from research.dev015_analysis import compare
+        from research.run_dev015 import read,SPEC
+        spec=read(SPEC);runs=[]
+        for seed in spec['seeds']:
+            for arm in spec['arms']:
+                evaluation={}
+                for t in [0,*spec['targets']]:
+                    rewards=[1,0,0,0] if arm=='adaptive' and t else [0,0,0,0]
+                    evaluation[str(t)]=dict(train_tokens=t,rewards=rewards,generated=4,step=t//30000,seconds=1)
+                updates=[dict(sizes=[8,8],probe_rewards=[[0]*4,[0]*4],successes=[0,0],extensions=[4,4],
+                    mixed=0,prompts=['a','b'],generated=30000,optimized=30000,gen_seconds=1,
+                    update_seconds=1,max_logprob_error=0,cap=384) for _ in spec['targets']]
+                runs.append(dict(seed=seed,arm=arm,updates=updates,evaluations=evaluation,seconds=1,
+                    initial_adapter=str(seed),terminal_adapter='test',generated_by_role={'evaluation':16},
+                    input_by_role={},statuses={},peak_bytes=1,archive_sha256='example'))
+        results=compare(runs,spec)
+        self.assertTrue(results['favorable_recorded_endpoint'])
+        for v in results['comparisons'].values():
+            self.assertEqual(v['paired_seed_differences_pp'],[25]*3)
+            self.assertEqual(v['sign_flip_p'],.25)
+            self.assertEqual(v['seed_t_interval_pp'],[25,25])
+            self.assertLess(v['conditional_question_interval_pp'][0],25)
