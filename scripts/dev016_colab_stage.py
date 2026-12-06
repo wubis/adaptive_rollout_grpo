@@ -33,11 +33,14 @@ if DEV016_STAGE == 'algebra':
     urlretrieve('https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/'
                 '33229490b016455e76e3bdf1a14249ce207bf8b6/algebra/train-00000-of-00001.parquet', source)
     args = ['research.dev016_algebra', str(source), str(output/'algebra')]
+elif DEV016_STAGE == 'reference':
+    args = ['research.dev016_reference', 'measure', str(output/'adapters.zip'),
+            str(output/'algebra.parquet'), str(output/'reference')]
 elif DEV016_STAGE == 'control':
     args = ['research.dev016_control', str(output/'control')]
 else:
     raise ValueError('Unknown stage')
-env = dict(os.environ, HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', USE_TF='0')
+env = dict(os.environ, DEV016_DEADLINE=str(DEV016_DEADLINE), HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', USE_TF='0')
 with (output/(DEV016_STAGE+'.log')).open('x') as log:
     job = subprocess.Popen(['timeout', '3200', sys.executable, '-B', '-u', '-m', *args],
                            cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT,
