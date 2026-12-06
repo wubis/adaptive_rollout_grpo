@@ -90,6 +90,7 @@ def plot(report, algebra_report, out):
         xticks=[384, 768],
         xlim=(335, 819),
         ylim=(0, 0.22),
+        yticks=[0,.05,.10,.15,.20],
     )
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     ax.legend(frameon=False, fontsize=9)

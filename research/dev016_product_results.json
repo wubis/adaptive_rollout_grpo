@@ -1,0 +1,714 @@
+{
+  "study": "DEV-016-product-v1",
+  "archives": {
+    "preflight": "1105de2167ac71fca0b09a010347db263ce00ae9ff5f1ee0e2b1ac10d09a7d29",
+    "qualification-product-tens-v1": "ede50c4b508b27748478a7d8cf80655ddb1c8b659c897badf190dfa25aa327d1",
+    "qualification-product-units-v1": "1d677ad1ee60fa39e53c0f3c543b772fff88cc51927ed6cf5969698c4b78d9d6",
+    "rep-223": "6e17119063029802b7cba28fea6b654bcce0abf00f87fbc32f86f21f74e3689e",
+    "rep-239": "5e7a87c547460dd3d3927957969a8ee8b9b3cc80aaeee649ac420b8b73ce5293",
+    "screen-0.0001": "1c9817f74dd2108d8d513237f78d754fab6a99bb13b59bc842d77268f5f65f56",
+    "screen-1e-05": "2bf84cb177821e66e389ca651a19536493d85e5bba5c767f53ade3140e5cbecc",
+    "screen-1e-06": "e51df2a93fa509f32a2e84028525bf736e218a76fc9ab5c0a5ae0bbcb320a1af"
+  },
+  "trajectories": [
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.1806713570592473,
+          "sampled": 0.125,
+          "digit_mass": 0.999658063966815,
+          "conditional_digit_accuracy": 0.18074115648339398,
+          "greedy": 0.3125,
+          "pass4": 0.3348214285714286,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -2.081716227344103
+        },
+        {
+          "step": 1,
+          "train_tokens": 64,
+          "expected": 0.1848835504585465,
+          "sampled": 0.1328125,
+          "digit_mass": 0.9996632976932377,
+          "conditional_digit_accuracy": 0.18495317172076717,
+          "greedy": 0.375,
+          "pass4": 0.35267857142857145,
+          "valid": 1.0,
+          "kl": 0.0005823236662971819,
+          "reference_logp": -2.071318658098474
+        }
+      ],
+      "paired_gain_interval": [
+        0.0008610152656772106,
+        0.008224069316099838
+      ],
+      "mixed_groups": 5,
+      "max_error": 0,
+      "max_gradient": 0.5039992928504944,
+      "clipped": 0,
+      "steps": 1,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+      "source": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+      "role": "preflight",
+      "seed": 199,
+      "rate": 0.0001,
+      "task_name": "product-tens-v1",
+      "product_spec": "75c66519c4b4ba8faedb8ab2dcb2d269ac7359eef31ea508adc4db8b4123ef3a",
+      "initial_adapter": "24b5b23ea28df7eca877563bc26afb3db89c90ccd00ab761092f028118a8513b",
+      "final_adapter": "2492554ae3a24fac99e413ede97f5801647d068d3397be80007d0ef2070889eb",
+      "seconds": 9.780896068999937,
+      "peak_bytes": 6341981184,
+      "ledger": {
+        "limit": 352,
+        "generated": 352,
+        "logical_input": 13024,
+        "shared_input": 1480,
+        "training": 64,
+        "evaluation": 288,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    },
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.12724696057198054,
+          "sampled": 0.13671875,
+          "digit_mass": 0.999654173477358,
+          "conditional_digit_accuracy": 0.12729578269182615,
+          "greedy": 0.10416666666666667,
+          "pass4": 0.3816964285714286,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -2.292570469108109
+        },
+        {
+          "step": 12,
+          "train_tokens": 768,
+          "expected": 0.1300531163320541,
+          "sampled": 0.13932291666666666,
+          "digit_mass": 0.9996968287254533,
+          "conditional_digit_accuracy": 0.13009437939615606,
+          "greedy": 0.125,
+          "pass4": 0.3977678571428571,
+          "valid": 1.0,
+          "kl": 0.01454377449694202,
+          "reference_logp": -2.2118108704518047
+        },
+        {
+          "step": 24,
+          "train_tokens": 1536,
+          "expected": 0.14605344377732452,
+          "sampled": 0.15885416666666666,
+          "digit_mass": 0.9996893122449052,
+          "conditional_digit_accuracy": 0.14609813980376404,
+          "greedy": 0.13541666666666666,
+          "pass4": 0.4382440476190476,
+          "valid": 1.0,
+          "kl": 0.05143257793950346,
+          "reference_logp": -2.1105998565907558
+        },
+        {
+          "step": 48,
+          "train_tokens": 3072,
+          "expected": 0.3858496623158986,
+          "sampled": 0.40234375,
+          "digit_mass": 0.9995485001788925,
+          "conditional_digit_accuracy": 0.3859092344709694,
+          "greedy": 0.40625,
+          "pass4": 0.5666666666666667,
+          "valid": 0.9986979166666666,
+          "kl": 1.20357176497406,
+          "reference_logp": -2.190306552006854
+        }
+      ],
+      "paired_gain_interval": [
+        0.18366636642341783,
+        0.3366114414556419
+      ],
+      "mixed_groups": 231,
+      "max_error": 0,
+      "max_gradient": 6.2408952713012695,
+      "clipped": 0,
+      "steps": 48,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+      "source": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+      "role": "replication",
+      "seed": 223,
+      "rate": 0.0001,
+      "task_name": "product-tens-v1",
+      "product_spec": "75c66519c4b4ba8faedb8ab2dcb2d269ac7359eef31ea508adc4db8b4123ef3a",
+      "initial_adapter": "0bf6be92fefe50c54bc9be87a4b7c1be2454f5f41e348276901c7bf939c3754a",
+      "final_adapter": "7ed37ed23936d1eefecc9eab18de0b28b132f1b540fb31240a29f2909174bd9b",
+      "seconds": 75.285033677,
+      "peak_bytes": 6346920960,
+      "ledger": {
+        "limit": 6528,
+        "generated": 6528,
+        "logical_input": 241536,
+        "shared_input": 28416,
+        "training": 3072,
+        "evaluation": 3456,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    },
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.12724696057198054,
+          "sampled": 0.14322916666666666,
+          "digit_mass": 0.999654173477358,
+          "conditional_digit_accuracy": 0.12729578269182615,
+          "greedy": 0.10416666666666667,
+          "pass4": 0.4194940476190476,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -2.292570469108109
+        },
+        {
+          "step": 12,
+          "train_tokens": 768,
+          "expected": 0.12798929190971356,
+          "sampled": 0.16276041666666666,
+          "digit_mass": 0.9996581645998655,
+          "conditional_digit_accuracy": 0.128036741976744,
+          "greedy": 0.125,
+          "pass4": 0.4696428571428572,
+          "valid": 1.0,
+          "kl": 0.004460335232155584,
+          "reference_logp": -2.2520539949430063
+        },
+        {
+          "step": 24,
+          "train_tokens": 1536,
+          "expected": 0.13821413537590038,
+          "sampled": 0.14973958333333334,
+          "digit_mass": 0.9996738623151673,
+          "conditional_digit_accuracy": 0.1382596194012793,
+          "greedy": 0.125,
+          "pass4": 0.4285714285714286,
+          "valid": 1.0,
+          "kl": 0.025660443102004993,
+          "reference_logp": -2.1587646807408944
+        },
+        {
+          "step": 48,
+          "train_tokens": 3072,
+          "expected": 0.3572020076607572,
+          "sampled": 0.3684895833333333,
+          "digit_mass": 0.9994397705864483,
+          "conditional_digit_accuracy": 0.3572978417630222,
+          "greedy": 0.3958333333333333,
+          "pass4": 0.5336309523809524,
+          "valid": 1.0,
+          "kl": 0.9391403561924782,
+          "reference_logp": -1.9824394153481562
+        }
+      ],
+      "paired_gain_interval": [
+        0.1610915188350248,
+        0.30089838292127136
+      ],
+      "mixed_groups": 224,
+      "max_error": 0,
+      "max_gradient": 5.294144630432129,
+      "clipped": 0,
+      "steps": 48,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+      "source": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+      "role": "replication",
+      "seed": 239,
+      "rate": 0.0001,
+      "task_name": "product-tens-v1",
+      "product_spec": "75c66519c4b4ba8faedb8ab2dcb2d269ac7359eef31ea508adc4db8b4123ef3a",
+      "initial_adapter": "094d6b0617c7dcff8fa5ce168c6341355faffb9166c14d60b273858f0d451d8e",
+      "final_adapter": "ee63035b457f95b607e1f80e0152ff423cdeb68e615d544e24495e66f24fcca9",
+      "seconds": 76.36564842200005,
+      "peak_bytes": 6346920960,
+      "ledger": {
+        "limit": 6528,
+        "generated": 6528,
+        "logical_input": 241536,
+        "shared_input": 28416,
+        "training": 3072,
+        "evaluation": 3456,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    },
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.14051770419865037,
+          "sampled": 0.140625,
+          "digit_mass": 0.9995910449570808,
+          "conditional_digit_accuracy": 0.1405743440130646,
+          "greedy": 0.125,
+          "pass4": 0.41636904761904764,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -2.19774212358429
+        },
+        {
+          "step": 12,
+          "train_tokens": 768,
+          "expected": 0.1498876500427395,
+          "sampled": 0.13541666666666666,
+          "digit_mass": 0.9996004635271499,
+          "conditional_digit_accuracy": 0.14994388572254233,
+          "greedy": 0.125,
+          "pass4": 0.4056547619047619,
+          "valid": 1.0,
+          "kl": 0.010215679470282686,
+          "reference_logp": -2.122766694895456
+        },
+        {
+          "step": 24,
+          "train_tokens": 1536,
+          "expected": 0.17046276193743734,
+          "sampled": 0.14322916666666666,
+          "digit_mass": 0.9995779215471156,
+          "conditional_digit_accuracy": 0.17053045910313613,
+          "greedy": 0.16666666666666666,
+          "pass4": 0.4086309523809524,
+          "valid": 1.0,
+          "kl": 0.05554695873244111,
+          "reference_logp": -1.9872636743561662
+        },
+        {
+          "step": 48,
+          "train_tokens": 3072,
+          "expected": 0.4573507833630747,
+          "sampled": 0.4817708333333333,
+          "digit_mass": 0.9959538725175752,
+          "conditional_digit_accuracy": 0.45949104459148016,
+          "greedy": 0.4583333333333333,
+          "pass4": 0.662797619047619,
+          "valid": 0.9973958333333334,
+          "kl": 1.22940446397395,
+          "reference_logp": -1.808302771909549
+        }
+      ],
+      "paired_gain_interval": [
+        0.21021745090783875,
+        0.4271547982687436
+      ],
+      "mixed_groups": 237,
+      "max_error": 0,
+      "max_gradient": 9.82266616821289,
+      "clipped": 0,
+      "steps": 48,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+      "source": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+      "role": "screen",
+      "seed": 211,
+      "rate": 0.0001,
+      "task_name": "product-tens-v1",
+      "product_spec": "75c66519c4b4ba8faedb8ab2dcb2d269ac7359eef31ea508adc4db8b4123ef3a",
+      "initial_adapter": "70e1c0fd22bcda6664d0e928274a21eb76e17e353d093cc598e4f287ac722da5",
+      "final_adapter": "ac9481cef1657ceb971a16fe782a56535a137a04f1f93377b10362247fed1461",
+      "seconds": 67.92475858599994,
+      "peak_bytes": 6346920960,
+      "ledger": {
+        "limit": 4800,
+        "generated": 4800,
+        "logical_input": 177600,
+        "shared_input": 21312,
+        "training": 3072,
+        "evaluation": 1728,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    },
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.14051770419865037,
+          "sampled": 0.140625,
+          "digit_mass": 0.9995910449570808,
+          "conditional_digit_accuracy": 0.1405743440130646,
+          "greedy": 0.125,
+          "pass4": 0.41636904761904764,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -2.19774212358429
+        },
+        {
+          "step": 12,
+          "train_tokens": 768,
+          "expected": 0.1413992411234754,
+          "sampled": 0.1328125,
+          "digit_mass": 0.9995926047038242,
+          "conditional_digit_accuracy": 0.14145570466409346,
+          "greedy": 0.125,
+          "pass4": 0.3952380952380952,
+          "valid": 1.0,
+          "kl": 0.00011464931835541529,
+          "reference_logp": -2.1907563298615043
+        },
+        {
+          "step": 24,
+          "train_tokens": 1536,
+          "expected": 0.14242330721643257,
+          "sampled": 0.13541666666666666,
+          "digit_mass": 0.9995930410029121,
+          "conditional_digit_accuracy": 0.14247984744500689,
+          "greedy": 0.125,
+          "pass4": 0.3955357142857143,
+          "valid": 1.0,
+          "kl": 0.0004911578504257172,
+          "reference_logp": -2.1857818562847746
+        },
+        {
+          "step": 48,
+          "train_tokens": 3072,
+          "expected": 0.1442207954116354,
+          "sampled": 0.1328125,
+          "digit_mass": 0.9995968239327543,
+          "conditional_digit_accuracy": 0.14427697418117155,
+          "greedy": 0.125,
+          "pass4": 0.3907738095238095,
+          "valid": 1.0,
+          "kl": 0.0017060259072553038,
+          "reference_logp": -2.1753149234944504
+        }
+      ],
+      "paired_gain_interval": [
+        0.0015716017940717376,
+        0.005940528640529192
+      ],
+      "mixed_groups": 208,
+      "max_error": 0,
+      "max_gradient": 0.8027851581573486,
+      "clipped": 0,
+      "steps": 48,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+      "source": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+      "role": "screen",
+      "seed": 211,
+      "rate": 1e-05,
+      "task_name": "product-tens-v1",
+      "product_spec": "75c66519c4b4ba8faedb8ab2dcb2d269ac7359eef31ea508adc4db8b4123ef3a",
+      "initial_adapter": "70e1c0fd22bcda6664d0e928274a21eb76e17e353d093cc598e4f287ac722da5",
+      "final_adapter": "d2f2e622cf8d79c7f3ad10767dd00fae4ea14fcfb51842f27141ea3f4e7af060",
+      "seconds": 65.66400795699997,
+      "peak_bytes": 6348239872,
+      "ledger": {
+        "limit": 4800,
+        "generated": 4800,
+        "logical_input": 177600,
+        "shared_input": 21312,
+        "training": 3072,
+        "evaluation": 1728,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    },
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.14051770419865037,
+          "sampled": 0.140625,
+          "digit_mass": 0.9995910449570808,
+          "conditional_digit_accuracy": 0.1405743440130646,
+          "greedy": 0.125,
+          "pass4": 0.41636904761904764,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -2.19774212358429
+        },
+        {
+          "step": 12,
+          "train_tokens": 768,
+          "expected": 0.140600849540902,
+          "sampled": 0.140625,
+          "digit_mass": 0.9995912015090843,
+          "conditional_digit_accuracy": 0.14065747066642287,
+          "greedy": 0.125,
+          "pass4": 0.41636904761904764,
+          "valid": 1.0,
+          "kl": 1.0525950790376126e-06,
+          "reference_logp": -2.1970595166772675
+        },
+        {
+          "step": 24,
+          "train_tokens": 1536,
+          "expected": 0.1406860811050085,
+          "sampled": 0.140625,
+          "digit_mass": 0.9995912685671455,
+          "conditional_digit_accuracy": 0.1407427033198392,
+          "greedy": 0.125,
+          "pass4": 0.41636904761904764,
+          "valid": 1.0,
+          "kl": 3.9721261331555655e-06,
+          "reference_logp": -2.196583788476374
+        },
+        {
+          "step": 48,
+          "train_tokens": 3072,
+          "expected": 0.14080759657049458,
+          "sampled": 0.140625,
+          "digit_mass": 0.999591597455455,
+          "conditional_digit_accuracy": 0.1408641822840325,
+          "greedy": 0.125,
+          "pass4": 0.41636904761904764,
+          "valid": 1.0,
+          "kl": 1.1475205198370712e-05,
+          "reference_logp": -2.19588026783688
+        }
+      ],
+      "paired_gain_interval": [
+        0.00011699706126551641,
+        0.00047145445682801504
+      ],
+      "mixed_groups": 207,
+      "max_error": 0,
+      "max_gradient": 0.7994372248649597,
+      "clipped": 0,
+      "steps": 48,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+      "source": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+      "role": "screen",
+      "seed": 211,
+      "rate": 1e-06,
+      "task_name": "product-tens-v1",
+      "product_spec": "75c66519c4b4ba8faedb8ab2dcb2d269ac7359eef31ea508adc4db8b4123ef3a",
+      "initial_adapter": "70e1c0fd22bcda6664d0e928274a21eb76e17e353d093cc598e4f287ac722da5",
+      "final_adapter": "872c5d35b7d445bea1d71c89adf4ad51829c71ef8fee0fe7b85c7663d659eba4",
+      "seconds": 58.508556917999954,
+      "peak_bytes": 6348518400,
+      "ledger": {
+        "limit": 4800,
+        "generated": 4800,
+        "logical_input": 177600,
+        "shared_input": 21312,
+        "training": 3072,
+        "evaluation": 1728,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    }
+  ],
+  "selection": {
+    "rate": 0.0001,
+    "steps": 48
+  },
+  "decision": {
+    "status": "complete",
+    "learning_gate": true,
+    "rate": 0.0001
+  },
+  "qualifications": {
+    "qualification-product-tens-v1": {
+      "task": "product-tens-v1",
+      "point": {
+        "step": 0,
+        "train_tokens": 0,
+        "expected": 0.1806713570592473,
+        "sampled": 0.125,
+        "digit_mass": 0.999658063966815,
+        "conditional_digit_accuracy": 0.18074115648339398,
+        "greedy": 0.3125,
+        "pass4": 0.3348214285714286,
+        "valid": 1.0,
+        "kl": 0.0,
+        "reference_logp": -2.081716227344103
+      },
+      "eligible": true,
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "ledger": {
+        "limit": 144,
+        "generated": 144,
+        "logical_input": 5328,
+        "shared_input": 592,
+        "training": 0,
+        "evaluation": 144,
+        "pending": null
+      },
+      "seconds": 0.5278041480000866
+    },
+    "qualification-product-units-v1": {
+      "task": "product-units-v1",
+      "point": {
+        "step": 0,
+        "train_tokens": 0,
+        "expected": 0.9360803042767107,
+        "sampled": 0.9140625,
+        "digit_mass": 0.9997345104421256,
+        "conditional_digit_accuracy": 0.9363294437969107,
+        "greedy": 1.0,
+        "pass4": 1.0,
+        "valid": 1.0,
+        "kl": 0.0,
+        "reference_logp": -0.06895757953005172
+      },
+      "eligible": false,
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "ledger": {
+        "limit": 144,
+        "generated": 144,
+        "logical_input": 5328,
+        "shared_input": 592,
+        "training": 0,
+        "evaluation": 144,
+        "pending": null
+      },
+      "seconds": 5.583209659999966
+    }
+  },
+  "resources": {
+    "units": 0.07,
+    "assignment_seconds": 504.846341666067,
+    "remaining_assignments": 0,
+    "generated": 28096
+  }
+}
