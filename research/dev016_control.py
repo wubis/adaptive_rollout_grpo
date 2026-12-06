@@ -13,7 +13,8 @@ import torch
 from fixed8 import group_advantages
 from learning_controls import identity, save, sha
 from memory_checkpointing import enable
-from research.dev016_task import TEMPLATE, digit_tokens, reference, splits
+from research.dev016_task import digit_tokens, splits
+from research.dev016_products import PRODUCT_SPEC, SUM, gold_token, product_populations, prompt
 from training_checkpoint import save_checkpoint, load_checkpoint
 from warmup_fixed8 import Backend
 
@@ -48,8 +49,8 @@ class Ledger:
         save(self.path,self.state)
 
 
-def batch_logits(model, tokenizer, rows):
-    encoded = tokenizer([TEMPLATE.format(a=a,b=b) for a,b in rows], padding=True,
+def batch_logits(model, tokenizer, rows, task=SUM):
+    encoded = tokenizer([prompt(row,task) for row in rows], padding=True,
                         return_tensors='pt').to(model.device)
     # Physical last column always corresponds to the last nonpadding prompt token.
     mask = encoded.attention_mask
@@ -86,22 +87,22 @@ def objective(logps, tokens, old, rewards):
     return torch.stack(losses).mean(), max_error, clipped
 
 
-def train(model, tok, opt, rows, digits, seed, step, ledger, log):
+def train(model, tok, opt, rows, digits, seed, step, ledger, log, task=SUM):
     start = monotonic()
     counts = [CFG['group_size']]*len(rows)
     with torch.no_grad():
         model.eval()
-        behavior,lengths = batch_logits(model,tok,rows)
+        behavior,lengths = batch_logits(model,tok,rows,task)
         ledger.reserve('training',counts,lengths)
         ids = draw(behavior,counts,torch.Generator(device=model.device).manual_seed(seed*10000+step))
         old = [p[t] for p,t in zip(behavior,ids,strict=True)]
-        rewards = [(t==reference(row,digits)).long().tolist() for row,t in zip(rows,ids,strict=True)]
+        rewards = [(t==gold_token(row,digits,task)).long().tolist() for row,t in zip(rows,ids,strict=True)]
         print(json.dumps(dict(step=step, rows=rows, tokens=[t.tolist() for t in ids], rewards=rewards)),
               file=log,flush=True)
         ledger.finish()
     model.train()
     opt.zero_grad(set_to_none=True)
-    logps,_ = batch_logits(model,tok,rows)
+    logps,_ = batch_logits(model,tok,rows,task)
     loss,error,clipped = objective(logps,ids,old,rewards)
     loss.backward()
     gradients = [p.grad.norm() for p in model.parameters() if p.grad is not None]
@@ -122,13 +123,13 @@ def pass_at_k(n, correct, k):
 
 
 @torch.no_grad()
-def evaluate(model,tok,rows,digits,seed,ledger,log,step,base):
+def evaluate(model,tok,rows,digits,seed,ledger,log,step,base,task=SUM):
     cells = []
     initial = []
     k = CFG['evaluation_draws']
     for offset in range(0,len(rows),8):
         batch = rows[offset:offset+8]
-        lp,lengths = batch_logits(model,tok,batch)
+        lp,lengths = batch_logits(model,tok,batch,task)
         ledger.reserve('evaluation',[k+1]*len(batch),lengths)
         gen = torch.Generator(device=model.device).manual_seed(9100000+seed*100+offset)
         draws = draw(lp,[k]*len(batch),gen)
@@ -137,7 +138,7 @@ def evaluate(model,tok,rows,digits,seed,ledger,log,step,base):
             if base is None:
                 initial.append(current.cpu())
             anchor = current if base is None else base[offset+j].to(current.device)
-            correct = reference(row,digits)
+            correct = gold_token(row,digits,task)
             count = int((answers==correct).sum())
             greedy = current.argmax().item()
             digit_mass = current[digits].logsumexp(dim=0)
@@ -156,7 +157,7 @@ def evaluate(model,tok,rows,digits,seed,ledger,log,step,base):
                 **{key:sum(c[key] for c in cells)/len(cells) for key in cells[0]}, cells=cells), initial
 
 
-def trajectory(root, role, seed, rate, sets, *, preflight=False):
+def trajectory(root, role, seed, rate, sets, *, preflight=False, task=SUM):
     root.mkdir()
     start = monotonic()
     model,tok = Backend().load(seed)
@@ -177,6 +178,9 @@ def trajectory(root, role, seed, rate, sets, *, preflight=False):
     identities = dict(spec=sha(PROTOCOL), task=sha('research/dev016_task.py'),
                       source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                       role=role,seed=seed,rate=rate)
+    if task != SUM:
+        identities.update(task_name=task, product_spec=sha('research/dev016_product_protocol.json'),
+                          task=sha('research/dev016_products.py'))
     updates, curve = [], []
     base = None
     torch.cuda.reset_peak_memory_stats()
@@ -184,9 +188,9 @@ def trajectory(root, role, seed, rate, sets, *, preflight=False):
     with path.open('x') as log:
         for step in range(milestones[-1]+1):
             if step:
-                updates.append(train(model,tok,opt,order[(step-1)*n:step*n],digits,seed,step,ledger,log))
+                updates.append(train(model,tok,opt,order[(step-1)*n:step*n],digits,seed,step,ledger,log,task))
             if step in milestones:
-                point,initial = evaluate(model,tok,rows,digits,seed,ledger,log,step,base)
+                point,initial = evaluate(model,tok,rows,digits,seed,ledger,log,step,base,task)
                 if base is None: base=initial
                 curve.append(point)
                 cp = root/f'step-{step:03d}'
@@ -213,12 +217,42 @@ def gain(run, key):
     return run['curve'][-1][key]-run['curve'][0][key]
 
 
-def run(out):
+def qualify_product(out):
+    model,tok = Backend().load(PRODUCT_SPEC['seeds']['preflight'])
+    tok.padding_side = 'left'
+    if tok.pad_token_id is None: tok.pad_token = tok.eos_token
+    digits=digit_tokens(tok)
+    populations=product_populations(CFG)
+    lo,hi=GATE['initial_expected_accuracy']
+    for task in PRODUCT_SPEC['candidates_in_order']:
+        root=out/('qualification-'+task)
+        root.mkdir()
+        start=monotonic()
+        rows=populations[task]['preflight']
+        ledger=Ledger(root,len(rows)*(1+CFG['evaluation_draws']))
+        with (root/'draws.jsonl').open('x') as log:
+            point,_=evaluate(model,tok,rows,digits,199,ledger,log,0,None,task)
+        eligible=lo <= point['expected'] <= hi
+        save(root/'qualification.json',dict(task=task,point=point,eligible=eligible,digit_ids=digits,
+                                          ledger=ledger.state,seconds=monotonic()-start))
+        if eligible: return task,populations[task]
+    return None,None
+
+
+def run(out, product=False):
     if not torch.cuda.is_available() or 'T4' not in torch.cuda.get_device_name():
         raise RuntimeError('Registered T4 required')
     out.mkdir(parents=True,exist_ok=False)
+    task = SUM
     sets = splits(CFG)
-    pre = trajectory(out/'preflight','preflight',199,1e-4,sets,preflight=True)
+    if product:
+        if sha(PROTOCOL) != PRODUCT_SPEC['parent_protocol_sha256']:
+            raise RuntimeError('Registered parent protocol differs')
+        task,sets = qualify_product(out)
+        if task is None:
+            save(out/'decision.json',dict(status='stopped',reason='Both product endpoints outside registered range'))
+            return
+    pre = trajectory(out/'preflight','preflight',199,1e-4,sets,preflight=True,task=task)
     lo,hi = GATE['initial_expected_accuracy']
     def stop(reason):
         save(out/'decision.json',dict(status='stopped',reason=reason))
@@ -231,13 +265,13 @@ def run(out):
     projected = 5*(pre['seconds']*2 + CFG['steps']*pre['updates'][0]['seconds']*1.5)
     if time()+projected >= float(os.environ['DEV016_DEADLINE']):
         return stop('Preflight projection exceeds remaining assignment time')
-    runs = [trajectory(out/f'screen-{rate:g}','screen',CFG['screen_seed'],rate,sets)
+    runs = [trajectory(out/f'screen-{rate:g}','screen',CFG['screen_seed'],rate,sets,task=task)
             for rate in CFG['rates']]
     best = max(runs,key=lambda r:(gain(r,'expected'),-r['rate']))
     if gain(best,'expected') < GATE['screen_min_gain']:
         return stop('No rate reached the screening gain')
     save(out/'selection.json',dict(rate=best['rate'],steps=CFG['steps']))
-    reps = [trajectory(out/f'rep-{seed}','replication',seed,best['rate'],sets)
+    reps = [trajectory(out/f'rep-{seed}','replication',seed,best['rate'],sets,task=task)
             for seed in CFG['replication_seeds']]
     passed = all(lo <= r['curve'][0]['expected'] <= hi and gain(r,'expected') >= GATE['replication_min_gain']
                  and gain(r,'sampled') > 0 and gain(r,'greedy') >= -GATE['max_greedy_loss']
@@ -249,4 +283,6 @@ def run(out):
 if __name__ == '__main__':
     p=argparse.ArgumentParser()
     p.add_argument('out',type=Path)
-    run(p.parse_args().out)
+    p.add_argument('--product',action='store_true')
+    args=p.parse_args()
+    run(args.out,args.product)

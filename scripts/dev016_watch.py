@@ -48,7 +48,7 @@ def watch(stage,out,session,cli,deadline=None):
                     print('Preserved',name,info['sha256'],flush=True)
             save(out/'latest.json',state)
             if stage in ('algebra','reference') and (out/(stage+'.zip')).exists(): return
-            if stage=='control' and state['decision'] is not None: return
+            if stage in ('control','product') and state['decision'] is not None: return
             if 'Traceback (most recent call last)' in state['logs'].get(stage,''):
                 raise RuntimeError(state['logs'][stage])
         except (subprocess.TimeoutExpired,subprocess.CalledProcessError,StopIteration) as exc:
@@ -59,7 +59,7 @@ def watch(stage,out,session,cli,deadline=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('stage',choices=('algebra','reference','control')); p.add_argument('out',type=Path)
+    p.add_argument('stage',choices=('algebra','reference','control','product')); p.add_argument('out',type=Path)
     p.add_argument('--session',default='dev016-t4');p.add_argument('--cli',default='.venv/bin/colab')
     a=p.parse_args()
     watch(a.stage,a.out,a.session,a.cli)

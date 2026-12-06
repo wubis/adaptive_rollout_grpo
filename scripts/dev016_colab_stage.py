@@ -22,13 +22,16 @@ if subprocess.check_output(['git','rev-parse','HEAD'], cwd=root, text=True).stri
     raise ValueError('Source mismatch')
 output = root/'artifacts/dev016'
 output.mkdir(parents=True, exist_ok=True)
-if DEV016_STAGE == 'algebra':
+if DEV016_STAGE in ('algebra','product'):
     subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-r', 'requirements-study.txt'],
                    cwd=root, check=True, timeout=300)
     from huggingface_hub import snapshot_download
     spec = json.loads((root/'research/dev016_protocol.json').read_text())
     snapshot_download(spec['model'], revision=spec['revision'],
                       allow_patterns=['*.json', 'model.safetensors', 'merges.txt', 'vocab.json'])
+if DEV016_STAGE == 'product':
+    args = ['research.dev016_control', str(output/'control'), '--product']
+elif DEV016_STAGE == 'algebra':
     source = output/'algebra.parquet'
     urlretrieve('https://huggingface.co/datasets/EleutherAI/hendrycks_math/resolve/'
                 '33229490b016455e76e3bdf1a14249ce207bf8b6/algebra/train-00000-of-00001.parquet', source)

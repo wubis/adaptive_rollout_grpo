@@ -8,7 +8,7 @@ root = Path('/content/dev016/artifacts/dev016')
 store = root/'archives'
 store.mkdir(exist_ok=True)
 candidates = [(root/stage,stage) for stage in ('algebra','reference') if (root/stage/'summary.json').exists()]
-for result in sorted((root/'control').glob('*/result.json')):
+for result in sorted([*(root/'control').glob('*/result.json'), *(root/'control').glob('*/qualification.json')]):
     candidates.append((result.parent,result.parent.name))
 receipts = []
 for directory,name in candidates:

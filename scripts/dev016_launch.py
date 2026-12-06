@@ -9,16 +9,16 @@ from time import time
 from scripts.dev016_watch import watch
 
 p=argparse.ArgumentParser()
-p.add_argument('stage',choices=('algebra','reference','control'))
+p.add_argument('stage',choices=('algebra','reference','control','product'))
 p.add_argument('directory',type=Path)
 p.add_argument('--cli',default='.venv/bin/colab')
 args=p.parse_args()
 lease=args.directory/'lease'
 active=json.loads((lease/'active.json').read_text())
-deadline=active['start_unix']+json.loads(Path('research/dev016_protocol.json').read_text())['resource']['max_hours']*3600-120
+deadline=active['start_unix']+active.get('max_hours',1.5)*3600-120
 if time()>=deadline or (lease/'released.json').exists():
     raise RuntimeError('Assignment reservation ended')
-if args.stage!='algebra' and not (args.directory/'downloads/algebra.zip').is_file():
+if args.stage not in ('algebra','product') and not (args.directory/'downloads/algebra.zip').is_file():
     raise RuntimeError('Preserve the Algebra screen before starting another stage')
 source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 bootstrap=args.directory/('start-'+args.stage+'.py')

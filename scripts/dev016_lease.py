@@ -10,8 +10,9 @@ from time import monotonic, sleep, time
 from research.dev014_compute import usage_field
 
 
-def run(cli, session, out):
-    spec = json.loads(Path('research/dev016_protocol.json').read_text())['resource']
+def run(cli, session, out, product=False):
+    protocol = 'dev016_product_protocol.json' if product else 'dev016_protocol.json'
+    spec = json.loads((Path('research')/protocol).read_text())['resource']
     out.mkdir(parents=True, exist_ok=False)
     def usage(name):
         raw = subprocess.check_output([cli, 'usage'], text=True, timeout=35)
@@ -33,7 +34,7 @@ def run(cli, session, out):
                 raise RuntimeError('Assignment count or rate differs from reservation')
             if not (out/'active.json').exists():
                 (out/'active.json').write_text(json.dumps(dict(start_unix=time()-(monotonic()-start),
-                    start_balance=initial, rate=rate, session=session)))
+                    start_balance=initial, rate=rate, session=session, max_hours=spec['max_hours'])))
             if ((out/'release').exists() or monotonic()-start >= spec['max_hours']*3600-90
                     or initial-balance >= spec['max_units']-.10):
                 break
@@ -51,5 +52,6 @@ def run(cli, session, out):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('cli'); p.add_argument('session'); p.add_argument('out', type=Path)
+    p.add_argument('--product',action='store_true')
     a = p.parse_args()
-    run(a.cli, a.session, a.out)
+    run(a.cli, a.session, a.out, a.product)
