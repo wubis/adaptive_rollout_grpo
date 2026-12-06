@@ -1,0 +1,13 @@
+{
+  "study": "DEV-016-v1",
+  "base": "3fd8e0a06c8448a97cab07eaaa479e2a8cb68d9e",
+  "model": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "lora": {"rank": 8, "alpha": 16, "dropout": 0, "targets": ["q_proj", "v_proj"], "bias": "none"},
+  "optimizer": {"name": "AdamW", "betas": [0.9, 0.999], "eps": 1e-8, "weight_decay": 0},
+  "sampling": {"temperature": 1, "top_p": 1, "top_k": 0},
+  "algebra": {"questions": 4, "split_seed": 16001, "draws": 8, "caps": [384, 768], "formats": ["historical", "concise"]},
+  "control": {"task": "units-digit-v1", "cap": 1, "split_seed": 16002, "train_questions": 384, "screen_questions": 48, "replication_questions": 96, "preflight_questions": 16, "prompts_per_step": 8, "group_size": 8, "steps": 48, "evaluate_at": [0, 12, 24, 48], "evaluation_draws": 8, "rates": [1e-6, 1e-5, 1e-4], "screen_seed": 211, "replication_seeds": [223, 239]},
+  "resource": {"gpu": "T4", "max_active": 1, "max_hours": 1.5, "max_units": 2.5, "max_rate_per_hour": 1.5, "max_generated": 85000, "max_peak_gib": 13.5},
+  "gate": {"initial_expected_accuracy": [0.03, 0.90], "screen_min_gain": 0.02, "replication_min_gain": 0.05, "max_greedy_loss": 0.03, "min_kl_nats": 0.01, "max_logprob_error": 0.01}
+}
