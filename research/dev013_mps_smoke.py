@@ -24,7 +24,7 @@ def file_hash(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def run(model_dir, output):
+def run(model_dir, output, precision):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import LoraConfig, get_peft_model
@@ -32,7 +32,7 @@ def run(model_dir, output):
     from learning_controls import collected, identity, init_metrics, save
     from memory_checkpointing import enable, update
     from smoke_fixed8 import load_fixture, make_optimizer
-    from training_checkpoint import save_checkpoint
+    from training_checkpoint import load_checkpoint, save_checkpoint
     from verifier import parse_answer
     from verifier_v2 import grade_answer
 
@@ -40,7 +40,8 @@ def run(model_dir, output):
     output.mkdir(parents=True, exist_ok=False)
     logs = output/'rollouts.jsonl'
     ledger = dict(path=str(output/'ledger.json'),limit=PROFILE['token_limit'],generated_tokens=0,input_tokens=0,pending=None)
-    report = dict(status='failed', profile=PROFILE, torch=str(torch.__version__), evaluation_tokens=0,
+    profile = dict(PROFILE, weight_dtype=precision)
+    report = dict(status='failed', profile=profile, torch=str(torch.__version__), evaluation_tokens=0,
                   group_successes=[], metrics=init_metrics(), estimator_seconds=0, finished_updates=0)
     samples = []
     stop = threading.Event()
@@ -61,7 +62,7 @@ def run(model_dir, output):
         save(output/'summary.json', report)
         random.seed(PROFILE['seed']); torch.manual_seed(PROFILE['seed']); torch.mps.manual_seed(PROFILE['seed'])
         tokenizer = AutoTokenizer.from_pretrained(model_dir,local_files_only=True)
-        base = AutoModelForCausalLM.from_pretrained(model_dir,dtype=torch.float16,device_map={'':'mps'},
+        base = AutoModelForCausalLM.from_pretrained(model_dir,dtype=getattr(torch,precision),device_map={'':'mps'},
                                                     attn_implementation='eager',local_files_only=True)
         model = get_peft_model(base,LoraConfig(task_type='CAUSAL_LM',r=8,lora_alpha=16,lora_dropout=0,
                                               target_modules=['q_proj','v_proj'],bias='none')).eval()
@@ -92,14 +93,20 @@ def run(model_dir, output):
                 save(output/'summary.json',report)
         torch.mps.synchronize()
         report['collection_wall_seconds'] = time.monotonic()-gpu_start
+        report['metrics'].update(generated_tokens=ledger['generated_tokens'], input_tokens=ledger['input_tokens'])
         update(model,groups,report['metrics'],optimizer)
         torch.mps.synchronize()
         report['finished_updates'] = 1
         report['adapter_changed'] = before != identity(model)
         state = dict(step=1,ledger={k:v for k,v in ledger.items() if k!='path'})
         torch.save(torch.mps.get_rng_state(),output/'mps-rng.pt')
-        report['checkpoint_sha256'] = save_checkpoint(output/'checkpoint',model,optimizer,state,
-            dict(source=report['source_sha256'],profile=PROFILE,mps_rng=file_hash(output/'mps-rng.pt')),logs)
+        identities = dict(source=report['source_sha256'],profile=profile,mps_rng=file_hash(output/'mps-rng.pt'))
+        report['checkpoint_sha256'] = save_checkpoint(output/'checkpoint',model,optimizer,state,identities,logs)
+        after = identity(model)
+        restored, _ = load_checkpoint(output/'checkpoint',model,optimizer,identities,restore_rng=False)
+        if state != restored or identity(model) != after:
+            raise ValueError('Terminal checkpoint failed round-trip verification')
+        report['checkpoint_verified'] = True
         report['status'] = 'passed'
     except Exception as exc:
         report['error'] = f'{type(exc).__name__}: {exc}'
@@ -117,10 +124,11 @@ def run(model_dir, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model_dir',type=Path); parser.add_argument('output',type=Path)
+    parser.add_argument('--precision', choices=['float16','float32'],default='float16')
     parser.add_argument('--worker',action='store_true',help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
-        run(args.model_dir,args.output)
+        run(args.model_dir,args.output,args.precision)
     else:
-        subprocess.run([sys.executable,'-m','research.dev013_mps_smoke',str(args.model_dir),str(args.output),'--worker'],
+        subprocess.run([sys.executable,'-m','research.dev013_mps_smoke',str(args.model_dir),str(args.output),'--precision',args.precision,'--worker'],
                        check=True,timeout=PROFILE['worker_seconds'])
