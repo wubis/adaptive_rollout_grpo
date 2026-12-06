@@ -4,6 +4,7 @@ import json
 import math
 import os
 from pathlib import Path
+from importlib.metadata import version
 import random
 import subprocess
 from time import monotonic, time
@@ -139,7 +140,10 @@ def evaluate(model,tok,rows,digits,seed,ledger,log,step,base):
             correct = reference(row,digits)
             count = int((answers==correct).sum())
             greedy = current.argmax().item()
+            digit_mass = current[digits].logsumexp(dim=0)
             cells.append(dict(expected=current[correct].exp().item(),sampled=count/k,
+                              digit_mass=digit_mass.exp().item(),
+                              conditional_digit_accuracy=(current[correct]-digit_mass).exp().item(),
                               greedy=int(greedy==correct), pass4=pass_at_k(k,count,4),
                               valid=sum(t in digits for t in answers.tolist())/k,
                               kl=(current.exp()*(current-anchor)).sum().item(),
@@ -199,7 +203,8 @@ def trajectory(root, role, seed, rate, sets, *, preflight=False):
     if ledger.state['generated'] != limit: raise ValueError('Incomplete ledger')
     result = dict(**identities, initial_adapter=init, final_adapter=identity(model), updates=updates,
                   curve=curve, seconds=monotonic()-start, peak_bytes=torch.cuda.max_memory_allocated(),
-                  ledger=ledger.state)
+                  ledger=ledger.state, digit_ids=digits, gpu=torch.cuda.get_device_name(),
+                  packages={k:version(k) for k in ('torch','transformers','peft','math-verify')})
     save(root/'result.json',result)
     return result
 
