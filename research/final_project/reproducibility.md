@@ -72,3 +72,32 @@ The per-trajectory ablation and the engineering plot rebuild from downloaded evi
 python -m research.final_project.plot_qualification artifacts/final-vigor/q815/evidence/run/responses.jsonl research/final_project/qualification.png
 python -m research.final_project.pilot_replay artifacts/final-vigor/field-low/boundary-4/run/responses.jsonl
 ```
+
+For the paired one-update systems checks, use the same active lease, setup, seed, lower rate and field protocol after the previous remote process finishes. Each systems_check invocation uploads a fresh bundle, runs one optimizer update, downloads the resulting archive and recomputes its evidence.
+
+```bash
+.venv/bin/python -m research.final_project.colab_stage artifacts/final-vigor/train.jsonl artifacts/screen-repro/field-vigor vigor 821 0.00001 1 16 65536
+.venv/bin/python -m research.final_project.colab_stage artifacts/final-vigor/train.jsonl artifacts/screen-repro/field-ca ca_vigor 821 0.00001 1 16 65536
+.venv/bin/python -m research.final_project.systems_check reproduce-vigor artifacts/screen-repro/field-vigor artifacts/final-vigor/repro-lease
+.venv/bin/python -m research.final_project.systems_check reproduce-vigor artifacts/screen-repro/field-ca artifacts/final-vigor/repro-lease
+```
+
+Supply the path of the actual active lease in both commands. A fresh lease uses the existing supervisor, which checks the account and active assignments. Always retrieve and verify the archive before release. To reproduce the final low/high summaries, run:
+
+```bash
+.venv/bin/python -m research.final_project.summarize_screen artifacts/screen-repro artifacts/screen-repro/pilot_results.json
+python -m research.final_project.plot_pilot artifacts/screen-repro/pilot_results.json artifacts/screen-repro/pilot.png
+```
+
+After both registered systems checks and lease releases, regenerate the per-arm evidence and incremental compute ledger. The ledger charges each completed step once and includes baseline evaluation in the first step of each fresh trajectory. Assignment time includes setup, checkpoint transfer and idle time. The observed billing balance is recorded at the precision exposed by Colab.
+
+```bash
+.venv/bin/python -m research.final_project.summarize_systems artifacts/final-vigor research/final_project/systems_results.json
+.venv/bin/python -m research.final_project.compute_ledger artifacts/final-vigor research/final_project/compute_ledger.csv
+```
+
+The ledger command also needs the two preserved interrupted engineering archives, the seed-815 archive, all eight fixed-eight boundaries and the lease receipts described above. A checkout supplies the resulting ledger, manifests and summary data for reuse without a GPU. To rebuild the pilot plot from those tracked summaries, run:
+
+```bash
+python -m research.final_project.plot_pilot research/final_project/pilot_results.json research/final_project/pilot.png
+```

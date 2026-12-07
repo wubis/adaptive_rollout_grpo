@@ -23,17 +23,20 @@ def analyze(root):
     prefix = hashlib.sha256()
     lines = raw.read_bytes().splitlines(keepends=True)
     cursor = 0
+    baseline = {}
     for rec in records:
         step = rec["step"]
         batch = [r for r in rows if r["step"] == step]
         train = [r for r in batch if r["training"]]
         ev = [r for r in batch if not r["training"]]
+        by_prompt = {r["prompt"]: r for r in ev}
+        if len(by_prompt) != len(ev):
+            raise ValueError("Repeated validation question")
+        if step == 0:
+            baseline = by_prompt
+        if baseline.keys() != by_prompt.keys():
+            raise ValueError("Validation roster changed")
         for r in batch:
-            label = (
-                reward(r["text"], r["gold"], r["truncated"], r["question"])
-                if "question" in r
-                else qualification_reward(r["text"], r["gold"], r["truncated"])
-            )
             if "field" in r:
                 # Separate adjudicator for the signed integer readout; also
                 # reconcile the token split stored by the generator.
@@ -43,6 +46,10 @@ def analyze(root):
                 label = int(int(field[:-1]) == int(r["gold"].replace(",", "")))
                 if len(r["ids"]) != r["reasoning_tokens"] + len(field):
                     raise ValueError("Answer actions missing from token ledger")
+            elif "question" in r:
+                label = reward(r["text"], r["gold"], r["truncated"], r["question"])
+            else:
+                label = qualification_reward(r["text"], r["gold"], r["truncated"])
             if label != r["reward"]:
                 raise ValueError("Reward mismatch")
         for _ in batch:
@@ -107,6 +114,15 @@ def analyze(root):
                 mean_length=mean(lengths) if lengths else None,
                 rollouts=len(train),
                 train_correct=sum(r["reward"] for r in train),
+                validation_gains=sum(
+                    r["reward"] > baseline[k]["reward"] for k, r in by_prompt.items()
+                ),
+                validation_losses=sum(
+                    r["reward"] < baseline[k]["reward"] for k, r in by_prompt.items()
+                ),
+                validation_action_sequences_changed=sum(
+                    r["ids"] != baseline[k]["ids"] for k, r in by_prompt.items()
+                ),
                 truncated=sum(r["truncated"] for r in train),
             )
         )

@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from math import isfinite
 
 from research.final_project.results_analysis import analyze
 from research.final_project.pilot_replay import replay
@@ -26,7 +27,12 @@ def summarize(root):
             and any(r["mixed_groups"] for r in updates)
             and len(updates) == 4
             and all(
-                r["optimizer_steps"] == 1 and r["max_logprob_error"] <= 0.01
+                r["optimizer_steps"] == 1
+                and r["max_logprob_error"] <= 0.01
+                and all(
+                    isfinite(r[k])
+                    for k in ("loss", "gradient_norm", "post_update_sampled_kl")
+                )
                 for r in updates
             )
         )
