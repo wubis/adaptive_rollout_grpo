@@ -143,3 +143,73 @@ class QualificationTest(unittest.TestCase):
         steps[48][65] = steps[48].pop(1)
         with self.assertRaisesRegex(ValueError, "pairing"):
             qualify(steps)
+
+
+class ValidationSplitTest(unittest.TestCase):
+    def test_held_out_questions_exclude_prior_engineering_exposures(self):
+        import json
+        from pathlib import Path
+
+        manifest = json.loads(
+            Path("research/requalification/validation_split.json").read_text()
+        )
+        keys = set(manifest["validation"])
+        self.assertEqual(len(keys), 64)
+        self.assertFalse(keys.intersection(manifest["excluded"]))
+        self.assertTrue(any(k.startswith("5b78c5") for k in manifest["excluded"]))
+
+
+class EvaluationTest(unittest.TestCase):
+    def test_full_response_cost_and_four_draw_pass1(self):
+        import io
+        from research.requalification.evaluate import evaluate
+
+        class Encoding(dict):
+            def __getattr__(self, k):
+                return self[k]
+
+            def to(self, device):
+                return self
+
+        class Tokenizer:
+            pad_token_id = 0
+
+            def apply_chat_template(self, conversation, **kwargs):
+                return conversation[-1]["content"]
+
+            def __call__(self, prompts, **kwargs):
+                x = torch.ones(len(prompts), 2, dtype=torch.long)
+                return Encoding(input_ids=x, attention_mask=x)
+
+            def decode(self, ids, **kwargs):
+                return r"\boxed{2}" if ids[0] == 3 else r"\boxed{1}"
+
+        class Policy:
+            device = "cpu"
+            generation_config = SimpleNamespace(eos_token_id=[9])
+            draws = 0
+
+            def generate(self, input_ids, attention_mask, generation_config):
+                self.draws += 1
+                seq = [3 if self.draws == 2 else 4, 9, 0]
+                return torch.cat(
+                    [input_ids, torch.tensor([seq] * len(input_ids))], dim=1
+                )
+
+        result = evaluate(
+            Policy(),
+            Tokenizer(),
+            [("k", "q", "2")],
+            10,
+            12,
+            0,
+            io.StringIO(),
+            lambda s: s,
+            lambda a, b: a == b,
+        )
+        self.assertEqual((result["pass1"], result["greedy_accuracy"]), (0.25, 0))
+        self.assertEqual(result["scores"]["k"], [1, 0, 0, 0])
+        self.assertEqual(
+            (result["generated"], result["input_tokens"], result["truncated"]),
+            (10, 10, 0),
+        )

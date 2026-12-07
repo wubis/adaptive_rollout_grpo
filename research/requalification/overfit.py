@@ -15,6 +15,7 @@ from fixed8 import group_advantages
 from research.final_project.train import save, split
 from research.requalification.caps import first_box
 from research.requalification.optimize import optimize_collection
+from research.requalification.evaluate import chat, evaluate
 from smoke_fixed8 import Completion
 from training_checkpoint import digest, load_checkpoint, save_checkpoint
 
@@ -41,9 +42,22 @@ class ActionLogps:
         return scores
 
 
-def run(data, output, cap, seed=951, hard=False):
+def run(data, output, cap, seed=951, hard=False, qualification=False, stop_after=None):
     rows, _ = split(data)
     # Training-subset sanity check has no held-out endpoint.
+    batch_size = 16 if qualification else 8
+    collections = 16 if qualification else 8
+    if qualification:
+        cohort = json.loads(
+            Path(__file__).with_name("validation_split.json").read_text()
+        )
+        reserved = set(cohort["validation"])
+        validation = [row for row in rows if row[0] in reserved]
+        if len(validation) != 64 or reserved.intersection(cohort["excluded"]):
+            raise ValueError("Invalid held-out cohort")
+        excluded = reserved.union(cohort["excluded"])
+        rows = [row for row in rows if row[0] not in excluded]
+        hard = True
     if hard:
         steps = {}
         for line in data.read_text().splitlines():
@@ -51,12 +65,15 @@ def run(data, output, cap, seed=951, hard=False):
             steps[" ".join(row["question"].split())] = row["answer"].count("<<")
         rows = [r for r in rows if steps[r[1]] >= 6]
     random.Random(seed).shuffle(rows)
-    rows = rows[:8]
+    count = collections * batch_size if qualification else batch_size
+    rows = rows[:count]
+    if len(rows) != count:
+        raise ValueError("Insufficient disjoint training questions")
     output.mkdir(parents=True, exist_ok=True)
     raw = output / "responses.jsonl"
     torch.set_float32_matmul_precision("highest")
     torch.manual_seed(seed)
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=REV, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(
         MODEL, revision=REV, dtype=torch.float32, attn_implementation="sdpa"
     ).cuda()
@@ -81,6 +98,9 @@ def run(data, output, cap, seed=951, hard=False):
         seed=seed,
         cap=cap,
         hard=hard,
+        qualification=qualification,
+        evaluator_source=digest(Path(__file__).with_name("evaluate.py")),
+        validation_ids=[r[0] for r in validation] if qualification else [],
         questions=[r[0] for r in rows],
     )
     cfg = GenerationConfig(
@@ -116,7 +136,11 @@ def run(data, output, cap, seed=951, hard=False):
         )
 
     state = dict(
-        step=0, ledger=dict(pending=None, generated=0), optimized=0, records=[]
+        step=0,
+        ledger=dict(pending=None, generated=0),
+        optimized=0,
+        records=[],
+        evaluations=[],
     )
     checkpoints = sorted(output.glob("collection-[0-9]*"))
     if checkpoints:
@@ -129,24 +153,58 @@ def run(data, output, cap, seed=951, hard=False):
         state, _ = load_checkpoint(cp, model, optimizer, identity)
     elif raw.exists():
         raise ValueError("Uncommitted rollout prefix")
+    evalraw = output / "evaluation.jsonl"
+    if qualification and (digest(evalraw) if evalraw.exists() else None) != state.get(
+        "eval_digest"
+    ):
+        raise ValueError("Evaluation prefix differs from checkpoint")
     with raw.open("a") as log:
         # Collection 8 is a post-training evaluation on the same questions.
-        for collection in range(state["step"], 9):
+        end = (
+            collections + 1 if stop_after is None else min(stop_after, collections + 1)
+        )
+        for collection in range(state["step"], end):
+            if qualification and collection % 4 == 0:
+                with evalraw.open("a") as evaluation_log:
+                    state["evaluations"].append(
+                        evaluate(
+                            model,
+                            tok,
+                            validation,
+                            cap,
+                            seed,
+                            collection * 4,
+                            evaluation_log,
+                            expression,
+                            verify,
+                        )
+                    )
+                state["eval_digest"] = digest(evalraw)
+            if qualification and collection == collections:
+                state["step"] = collection + 1
+                save_checkpoint(
+                    output / f"collection-{collection + 1:02}",
+                    model,
+                    optimizer,
+                    state,
+                    identity,
+                    raw,
+                )
+                save(output / "trajectory.json", state)
+                break
+            batch = (
+                rows[collection * batch_size : (collection + 1) * batch_size]
+                if qualification
+                else rows
+            )
             start = time.monotonic()
             groups, rewards = [], []
             tokens = inputs = unparseable = truncated = 0
             reference_kl = 0.0
             with torch.no_grad():
-                for slot, (key, q, gold) in enumerate(rows):
-                    chat = [
-                        dict(
-                            role="system",
-                            content=r"Please reason step by step, and put your final answer within \boxed{}.",
-                        ),
-                        dict(role="user", content=q),
-                    ]
+                for slot, (key, q, gold) in enumerate(batch):
                     prompt = tok.apply_chat_template(
-                        chat, add_generation_prompt=True, return_tensors="pt"
+                        chat(q), add_generation_prompt=True, return_tensors="pt"
                     ).to(model.device)
                     # Every collection uses fresh draws on the same training questions.
                     torch.manual_seed(seed + 1000 * collection + slot)
@@ -202,7 +260,7 @@ def run(data, output, cap, seed=951, hard=False):
             record = dict(
                 collection=collection,
                 preceding_updates=collection * 4,
-                pass1=sum(map(sum, rewards)) / 64,
+                pass1=sum(map(sum, rewards)) / (8 * batch_size),
                 question_rewards=rewards,
                 logical_prompt_tokens=inputs,
                 generated=tokens,
@@ -211,8 +269,10 @@ def run(data, output, cap, seed=951, hard=False):
                 truncated=truncated,
                 unparseable=unparseable,
             )
-            if collection == 0 and (
-                record["mixed"] < 2 or unparseable > 6 or truncated > 6
+            if (
+                not qualification
+                and collection == 0
+                and (record["mixed"] < 2 or unparseable > 6 or truncated > 6)
             ):
                 record.update(
                     seconds=time.monotonic() - start,
@@ -221,12 +281,12 @@ def run(data, output, cap, seed=951, hard=False):
                 save(output / "screen_stop.json", record)
                 print("SCREEN_STOP", record, flush=True)
                 break
-            if collection < 8:
+            if collection < collections:
                 result = optimize_collection(
                     model,
                     optimizer,
                     groups,
-                    prompts_per_minibatch=4,
+                    prompts_per_minibatch=batch_size // 2,
                     epochs=2,
                     seed=seed + collection,
                     response_logps=logps,
@@ -258,4 +318,7 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--cap", required=True, type=int, choices=[256, 512, 1024])
     p.add_argument("--hard", action="store_true")
-    run(**vars(p.parse_args()))
+    p.add_argument("--qualification", action="store_true")
+    p.add_argument("--stop-after", type=int)
+    args = p.parse_args()
+    run(**vars(args), seed=959 if args.qualification else 951)

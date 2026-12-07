@@ -15,6 +15,8 @@ def build(path):
         "research/requalification/overfit.py",
         "research/requalification/caps.py",
         "research/requalification/optimize.py",
+        "research/requalification/evaluate.py",
+        "research/requalification/validation_split.json",
     ]
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     payload = io.BytesIO()
