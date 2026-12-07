@@ -18,6 +18,7 @@ def build(path, stop_after=None, resume_sha=None, hard_panel=False, commit=None)
         "research/requalification/evaluate.py",
         "research/requalification/validation_split.json",
         "research/requalification/hard_panel.json",
+        "research/requalification/panel_preflight.py",
     ]
     commit = (
         commit
