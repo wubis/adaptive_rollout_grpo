@@ -13,7 +13,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
 from methods.allocation_bridge import ObservedBlock
 from methods.vigor import collect_update
-from research.comparison.task import DATA, MODEL, MODEL_REV, REV, grade, population
+from research.comparison.task import DATA, GSM, MODEL, MODEL_REV, REV, grade, population
 from research.final_project.train import Ledger
 from research.requalification.evaluate import chat, evaluate
 from research.requalification.optimize import optimize_collection
@@ -34,7 +34,7 @@ def response_logps(model, prompt, draw):
 
 
 def run(args):
-    rows = population(args.dataset_revision)
+    rows = population(args.dataset_revision, args.dataset)
     panel = [r[:3] for r in rows[16:80]]
     train = rows[80:]
     random.Random(args.seed).shuffle(train)
@@ -237,7 +237,7 @@ if __name__ == "__main__":
     )
     p.add_argument("--model", default=MODEL)
     p.add_argument("--model-revision", default=MODEL_REV)
-    p.add_argument("--dataset", choices=[DATA], default=DATA)
+    p.add_argument("--dataset", choices=[DATA, GSM], default=DATA)
     p.add_argument("--dataset-revision", default=REV)
     for name, default in (
         ("seed", 961),

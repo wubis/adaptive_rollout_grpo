@@ -5,3 +5,9 @@ Freeze the following before screening. Use the train split of Hendrycks MATH alg
 Keep the historical shrunken median cost, empirical variance, randomized tie breaks and Algorithm 1 schedule. Use logical batches of 16, seed 961 then 962 and 963 if feasible, rank 16, AdamW at 5e-5, two passes of eight prompts per minibatch. Draw in pairs with an absolute block offset. Use fp32. Run the first fixed collection as readiness and continue all arms on a successful mechanical check.
 
 Freeze the numerical horizon after screen timing and before training. Use common initial, intermediate and terminal evaluations, with one greedy and two sampled draws per question. Compare the last evaluated complete policy at or below each registered budget, report slack, and separately report equal-collection endpoints. No extrapolation. Bootstrap paired question means within seed. Report training seeds individually. Log token and time costs including failed attempts.
+
+## Fallback freeze before GSM8K screening
+
+The MATH algebra screen returned 50/64 automated positives, zero mixed two-probe groups, and two mixed four-probe groups. All first four audited negatives were correct answers to a multipart problem whose solution boxed each point separately. The first four positives agreed. Retain this as a failed screening configuration. The implemented MATH grader has not been validated for multipart references.
+
+Use general Qwen2.5-1.5B-Instruct revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 on GSM8K training questions with at least four reference calculator annotations. Exclude the historical qualification training and evaluation panels and the validation_split exclusions. Apply the same hash ordering, screen/evaluation sizes and settings as above. Use the numeric reference after ####, removing numeric thousands separators from this reference only. Retain the common symbolic boxed prediction grader.

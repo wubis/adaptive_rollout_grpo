@@ -48,7 +48,46 @@ def grade(gold, text):
     return int(bool(prediction and verify(target, prediction))), not prediction
 
 
-def population(revision=REV):
+GSM = "openai/grade-school-math"
+GSM_REV = "3101c7d5072418e28b9008a6636bde82a006892c"
+GENERAL = "Qwen/Qwen2.5-1.5B-Instruct"
+GENERAL_REV = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+
+
+def population(revision=REV, dataset=DATA):
+    if dataset == GSM:
+        import json
+        from pathlib import Path
+        from urllib.request import urlopen
+
+        root = Path(__file__).resolve().parents[1] / "requalification"
+        excluded = set()
+        for filename in ("hard_panel.json", "validation_split.json"):
+            manifest = json.loads((root / filename).read_text())
+            for field in ("training", "excluded", "validation"):
+                excluded.update(manifest.get(field, []))
+        url = f"https://raw.githubusercontent.com/openai/grade-school-math/{revision}/grade_school_math/data/train.jsonl"
+        with urlopen(url, timeout=60) as response:
+            data = response.read()
+        if (
+            hashlib.sha256(data).hexdigest()
+            != "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+        ):
+            raise ValueError("GSM8K data identity mismatch")
+        unique = {}
+        for line in data.splitlines():
+            row = json.loads(line)
+            q = " ".join(row["question"].split())
+            key = hashlib.sha256(q.encode()).hexdigest()
+            if key in excluded or row["answer"].count("<<") < 4:
+                continue
+            gold = row["answer"].rsplit("####", 1)[1].strip().replace(",", "")
+            if key in unique and unique[key][2] != gold:
+                raise ValueError("Conflicting GSM8K reference")
+            unique[key] = (key, q, gold, row["answer"])
+        return [unique[k] for k in sorted(unique)]
+    if dataset != DATA:
+        raise ValueError("Unknown population")
     import pandas as pd
 
     url = f"https://huggingface.co/datasets/{DATA}/resolve/{revision}/algebra/train-00000-of-00001.parquet"

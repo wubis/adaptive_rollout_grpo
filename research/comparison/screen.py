@@ -4,16 +4,29 @@ import json
 import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
-from research.comparison.task import MODEL, MODEL_REV, population, grade
+from research.comparison.task import (
+    MODEL,
+    MODEL_REV,
+    GENERAL,
+    GENERAL_REV,
+    GSM,
+    GSM_REV,
+    population,
+    grade,
+)
 from research.requalification.evaluate import chat
 
 
-def main():
-    rows = population()[:16]
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REV)
+def main(gsm=False):
+    rows = (population(GSM_REV, GSM) if gsm else population())[:16]
+    model_name, revision = (GENERAL, GENERAL_REV) if gsm else (MODEL, MODEL_REV)
+    tok = AutoTokenizer.from_pretrained(model_name, revision=revision)
     model = (
         AutoModelForCausalLM.from_pretrained(
-            MODEL, revision=MODEL_REV, dtype=torch.float32, attn_implementation="sdpa"
+            model_name,
+            revision=revision,
+            dtype=torch.float32,
+            attn_implementation="sdpa",
         )
         .cuda()
         .eval()
@@ -67,4 +80,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--gsm" in sys.argv)
