@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\title{Cost-aware progressive rollout allocation for GRPO}
+\author{Reinforcement learning course project}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We tested whether ranking prompts by reward variance per predicted token improves VIGOR's progressive allocation. On one paired 64-response update, cost awareness redirected the deepest expansion and increased training cost by 910 tokens (8.3\%) and 57.5 seconds. All three policies scored 11/16 on validation. Neither fixed-eight learning rate cleared a preregistered learning threshold across four updates, so we kept the official test split sealed. The measurements establish an allocation and cost difference on one batch. Held-out learning efficiency remains unresolved.
+\end{abstract}
+\section{Research question}
+Two prompts can yield similarly variable rewards while requiring very different numbers of generated tokens. We study whether accounting for that difference improves mathematical reasoning accuracy at a common training-token budget. The experiment centers on the progressive allocation rule of Jiang, Liu and Mirzasoleiman, published at COLM 2026~\cite{vigor}. Our intervention changes one ranking statistic inside that rule. Heterogeneous cost already appears in DUET and Knapsack RL~\cite{duet,knapsack}; the claim examined here is specific to VIGOR's nested allocation schedule.
+
+\section{Theory and intervention}
+Let $u_x$ be the empirical variance of all zero/one correctness rewards collected for prompt $x$ in the current update. For rewards coded as $\pm1$, the paper proves $\|\nabla J_x\|\leq M\sigma_x$ for a KL-free GRPO gradient with ratio gradients bounded in norm by $M$ and group reward standard deviation $\sigma_x$. The proof bounds the group gradient by the mean absolute standardized advantage. The latter equals $2\sqrt{p(1-p)}$ for success fraction $p$. This bound leaves the actual gradient direction and alignment with held-out improvement unknown. The paper additionally models optimization timescale as inversely proportional to the cube root of rollout-weighted effective variance. Its Pareto-tail calculation assumes ideal ranking and cannot guarantee wall-clock speed on finite noisy probes.
+
+VIGOR draws 2, 4, 8 and 16 new responses in successive rounds for the surviving half of the preceding active set. At every decision it ranks by $u_x$. With eight original prompts this spends exactly 64 draws. Final group sizes are 2, 6, 14 or 30. Every original prompt contributes to the update, including prompts dropped after two draws.
+
+CA-VIGOR ranks by $u_x/\hat c_x$. This approximates the ratio of a block's contribution to a variance sum to its expected token cost. We estimate $\hat c_x=(n_x h_x+2b)/(n_x+2)$, where $h_x$ is the median observed completion length, $n_x$ its observed count, and $b$ the median of prompt medians. We use no future response or evaluation label. The statistic is a heuristic. Shrinkage reduces volatility, while medians can understate mean cost on right-skewed prompts. Ranking and reusing the same probe introduces selection bias. No optimality or novelty claim follows from dividing by length.
+
+\paragraph{A structural limit on cost awareness.} With two binary probes the variance is either zero or $1/4$. Let $K$ be the number of mixed prefixes in the eight-prompt batch. If $K\le4$, both rules retain every mixed prefix and apply the identical tie rule to the zero scores. Membership must coincide. Only when $K>4$ can cost select a different first-round survivor. Independently sampled Bernoulli rewards at success probability $p_i$ yield a mixed prefix with probability $2p_i(1-p_i)\le1/2$. Conditional independence across prompts therefore bounds the chance that a first-round difference is even possible by $P(\operatorname{Bin}(8,1/2)>4)=93/256$. This bound is specific to the first round and the eight-prompt protocol.
+
+\section{Experimental design}
+Our control assigns eight responses per prompt. The three arms share pinned Qwen2.5-Math-1.5B weights, zero-dropout LoRA of rank 8 and scale 16 on query and value projections, AdamW with zero weight decay, clip width 0.2, and a KL-free group-relative objective. We average token losses within each response and response losses within each original prompt. This keeps each prompt's nominal objective weight fixed under variable group sizes. The schedule follows the paper's Algorithm 1, while the model variant, LoRA, loss reduction, single-update schedule, cap and GSM8K workload differ from its distributed experiments. We could verify the conference paper and both author publication entries. An identifiable author-linked VIGOR release was unavailable for code parity.
+
+We use the upstream MIT-licensed GSM8K release, pinned in the configuration~\cite{gsm}. Hashing normalized training questions yields 7,409 training and 64 disjoint validation questions. The initial four validation questions also serve as engineering checks. All 7,473 training-file gold answers are signed-integer representable. We reserve the official test population for a qualified comparison. Training and evaluation tokens have separate counters. Before each update we require room for the complete rollout batch at the cap. A dispatch reserves worst-case tokens and settles on observed length, including sampled EOS. Interrupted reservations remain visible.
+
+\section{Engineering experiment and ablation}
+Our first two fresh-GPU probes revealed false-negative rewards. One response explicitly derived eight crayons, and another calculated a building total of 2,175. Both received zero for lacking the expected answer format. A second batch showed how a model can solve a problem and append a new problem about different coins. Unit tests on constructed strings had missed these model behaviors. We preserved the original raw traces and scorer versions, then checked another seed. Deeper groups exposed further errors involving a boxed number with its unit, or an unrelated instruction after a correct conclusion.
+
+The complete free-text engineering trajectory at seed 815 generated 64 responses under the paper schedule. It consumed 12,869 training tokens and optimized all 12,869 in one update. Four groups contained mixed rewards. The 256-token cap truncated 32 responses. Gradient norm was 0.0121 and peak allocated tensor memory was 6.46 GiB. The update including generation took 337.1 seconds on a Tesla T4. The four-question greedy development score was 2/4 both before and after. These observations verify operation and illustrate measurement error. One update with four evaluation questions cannot identify a learning effect.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.95\linewidth]{research/final_project/qualification.png}
+\caption{Observed VIGOR group depths and token spend in the seed-815 engineering update. Source: saved raw responses, rescanned by prompt slot.}
+\end{figure}
+
+On these observed prefixes we recomputed both ranking rules before each expansion. They retained the same four, two and one prompts. Thus this batch supplies no evidence that cost changed the training data. The ablation uses observed lengths only. We make no claim about how often identical decisions occur in new batches or trained policies. A cost predictor can vary across prompts without changing their ordering at the selection threshold.
+
+\section{An explicit final answer}
+For the pilot, the model first generates up to 240 unconstrained reasoning tokens. It then receives a fixed answer cue and generates a signed integer and a terminator under a decimal grammar, capped at 16 sampled actions. The verifier checks its submitted integer against gold. A correct integer can accompany imperfect reasoning. This operationalizes final-answer accuracy and changes the response interface from the paper's open-text setting. The supplied cue contains no gold information. Both phases' sampled tokens count toward cost and receive the final group advantage. The differentiable replay uses the same masked distribution for the answer field. The deterministic cue has no policy loss. Unit tests compare sampled behavior log probabilities with teacher-forced differentiable replay on a real small Qwen architecture.
+
+\section{Fixed-eight learning-rate screen}
+
+Both trajectories begin from the same pinned policy and see the same eight prompts at each update. The registered gate requires at least two additional correct answers on 16 validation questions after four updates, a nonzero mixed-group count and stable probability replay.
+
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+
+Rate & Initial & Update 1 & Update 2 & Update 3 & Update 4\\\midrule
+$10^{-5}$ & 11/16 & 11/16 & 11/16 & 11/16 & 11/16\\
+$10^{-4}$ & 11/16 & 11/16 & 11/16 & 11/16 & 11/16\\
+\bottomrule\end{tabular}\end{center}
+
+At learning rate $10^{-5}$, the learner spent 46,270 generated training tokens over four optimizer steps. The five validation checkpoints used 13,450 additional tokens. Peak allocated memory was 6.42 GiB. The cumulative training time was 1678.0 seconds. Relative to baseline there were 0 question-level gains and 0 losses at the final checkpoint. The complete greedy token sequence changed on 0 of 16 questions. The final sampled post-update KL diagnostic was 1.164e-08 nats per action.
+
+At learning rate $10^{-4}$, the learner spent 46,440 generated training tokens over four optimizer steps. The five validation checkpoints used 13,465 additional tokens. Peak allocated memory was 6.42 GiB. The cumulative training time was 1669.9 seconds. Relative to baseline there were 0 question-level gains and 0 losses at the final checkpoint. The complete greedy token sequence changed on 2 of 16 questions. The final sampled post-update KL diagnostic was 1.65e-06 nats per action.
+
+For a descriptive common-budget comparison on validation, carry the most recent checkpoint score forward between updates. At 32,768 generated tokens the low- and high-rate accuracies were 68.75 percent and 68.75 percent, with normalized areas of 0.6875 and 0.6875. The 50-percent validation target was already attained at baseline. The registered hitting-time endpoint concerns the separate official test population.
+
+Neither rate reached the prospectively registered learning threshold. We therefore stopped the comparative learning study before opening the official test split. With one pilot seed and 16 validation questions, the observed changes cannot discriminate small learning gains from evaluation variation. The registered paired seed differences, test accuracy curves and test-accuracy hitting times are unavailable.
+
+\subsection*{Conditional two-round ablation}
+
+At both learning rates, VIGOR and CA-VIGOR selected the same four prompts at every first-round decision. The four batches had 4, 4, 1 and 3 mixed prefixes respectively at each rate. Every mixed prefix could survive, exactly the condition under which the two-probe argument predicts identical membership. Charging the same two probes per original prompt and four observed additional draws per survivor gave a difference of zero tokens.
+
+The first batch is shared by both rates. These are conditional counterfactual costs on a fixed policy. Differences in the number of useful gradients or downstream learning cannot be inferred from shorter completions.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.98\linewidth]{research/final_project/pilot.png}
+\caption{Greedy validation scores at observed token counts and the cost of replaying different selection rules on the same rollout bank. Points from both learning rates coincide when their outcomes agree.}
+\end{figure}
+
+
+\section{Three paired GPU updates}
+Each arm began at the same model and seed, with identical baseline validation actions and the same eight training questions in the same slots. Each generated and optimized all 64 training responses in one update. Time includes collection, probability replay and optimization. Evaluation, setup and checkpoint transfer are excluded.
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Arm & Training tokens & Seconds & Peak GiB & Mixed groups & Validation\\\midrule
+Fixed-eight & 11,142 & 411.1 & 6.42 & 6/8 & 11/16\\
+VIGOR & 10,942 & 465.3 & 6.42 & 4/8 & 11/16\\
+CA-VIGOR & 11,852 & 522.7 & 6.42 & 4/8 & 11/16\\
+\bottomrule\end{tabular}\end{center}
+CA-VIGOR minus VIGOR was +910 training tokens (+8.3 percent) and +57.5 seconds for this one matched rollout count. The corresponding validation difference was +0.00 percentage points. VIGOR minus fixed-eight was -200 tokens and +0.00 validation points. The three observations are paired on a single training seed and cannot support an interval over seeds. Different T4 assignments and run-to-run timing noise also limit clock comparisons.
+
+Numbering the original prompts 1 through 8, VIGOR retained 3,6,7,8 / 3,6 / 3 in the three successive selections. CA-VIGOR retained 3,6,7,8 / 6,7 / 7. The membership differed at 2 of three depths. Group rewards and response lengths for each slot are reported in the systems results file. The cost predictor's mean absolute error was 37.7 tokens per completion across 7 retained prompt-blocks in the CA-VIGOR update. This compares a shrunk median forecast to the next block's realized mean conditional on survival. Shorter predictions can affect selection only when the revised ordering crosses the cutoff. We cannot assign a downstream benefit to an individual selected prompt or establish calibration through longer training.
+
+The first change of membership came after round 2. VIGOR retained prompt 3, whereas CA-VIGOR took prompt 7. Their prefix reward variances were 0.222 and 0.222. Their predicted lengths were 232.4 and 216.3 tokens per completion. Relative to VIGOR, CA-VIGOR spent 4,481 more tokens on prompt 7 and 3,571 fewer on prompt 3. Every other prompt had identical spend. The initially shorter forecast therefore led to a higher total cost in this batch.
+
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.98\linewidth]{research/final_project/systems.png}
+\caption{Final training group sizes and conditional length forecasts from the paired systems check. The dotted diagonal corresponds to exact prediction of the next block mean. A prompt retained through multiple rounds contributes multiple observations.}
+\end{figure}
+\section{Compute accounting}
+Across 3 sequential T4 assignments, Colab reported a balance change from 125.12 to 122.62 units (2.50 units over 1.99 assigned hours). The final release receipt recorded 0 active assignments. Saved records account for 132,611 generated training tokens, 128,373 optimized tokens and 41,019 evaluation tokens. Two interrupted dispatches add between zero and 1,024 training tokens beyond the saved count. The first low-rate checkpoint also serves as the fixed-eight systems control and is counted once.
+
+\section{Inference and limitations}
+The registered primary endpoint is held-out mathematical accuracy at 98,304 cumulative generated training tokens. Secondary coordinates are 32,768 and 65,536 tokens. A common budget uses the last completed checkpoint at or before that budget and requires observations supporting that coordinate. We integrate the left-step learning curve on its supported interval. If the validation gate fails, these outcomes remain unobserved. Treating missing test observations as zero, or quoting published VIGOR performance as a project result, would imply an experiment never conducted.
+
+Sampled actions within a prompt are dependent through selection and the group baseline. Questions evaluated on the same policy also share training noise. The unit of replication for policy comparisons is a paired training seed. Three seeds allow at most eight sign assignments. A two-sided exact sign test based on flips cannot yield a value below 0.25. Prompt intervals conditional on one trained policy cannot substitute for seed uncertainty. We separately characterize time on a single T4, including sequential round costs, and exclude evaluation tokens from the training budget.
+
+Response censoring changes the observable cost distribution. Outcome-dependent sampling can favor prompts whose variance was overestimated by chance. Shrinkage toward a batch center reduces early cost dispersion. A short-reasoning bias can improve the throughput of the training pipeline while harming performance on long tasks. A fixed allocation remains attractive when response lengths and utilities are similar, ranking is unstable, or hardware batches penalize small sequential dispatches. The upper-bound theory and current smoke observations cannot rank these possibilities universally.
+
+\section{Conclusion}
+The registered fixed-eight screen did not establish learning on this workload. All three allocators produced real, auditable GRPO updates. The data leave both the VIGOR versus fixed-eight and CA-VIGOR versus VIGOR held-out learning contrasts unresolved. A future study needs a separately qualified long-form learning setup before it can measure accuracy per token and generalization across seeds.
+
+\section*{Reproduction and disclosure}
+The repository contains the registration, scorer identities, primary source links, hardware ledger, unit tests, checkpoint validation and plotting commands. Raw data and checkpoints remain in the ignored artifact store with SHA-256 identities. Codex assisted with literature analysis, implementation, protocol design, GPU execution, mathematical response review, analysis and writing. No independent human scorer review is documented. The COLM record establishes publication; course-specific acceptance of the venue remains with the instructor.
+
+\begin{thebibliography}{9}\small
+\bibitem{vigor} H. Jiang, H. Liu and B. Mirzasoleiman. Learning as Reasoning Unfolds: Progressive Rollout Allocation for Efficient Reinforcement Learning. COLM 2026. \href{https://arxiv.org/abs/2607.22002}{Primary paper}.
+\bibitem{duet} DUET: Optimize Token-Budget Allocation for Reinforcement Learning with Verifiable Rewards. \href{https://arxiv.org/abs/2605.08441}{Primary paper}, 2026.
+\bibitem{knapsack} Z. Li et al. Knapsack RL: Compute-Efficient Reinforcement Learning via Heterogeneous Rollout Allocation. ICML 2026. \href{https://proceedings.mlr.press/v306/li26v.html}{Conference proceedings}.
+\bibitem{gsm} K. Cobbe et al. Training Verifiers to Solve Math Word Problems. 2021. \href{https://github.com/openai/grade-school-math}{Upstream dataset}.
+\end{thebibliography}
+\end{document}

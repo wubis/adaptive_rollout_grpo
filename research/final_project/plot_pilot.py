@@ -49,6 +49,12 @@ def plot(source, output):
         ylabel="CA-VIGOR minus VIGOR tokens",
         xticks=[1, 2, 3, 4],
     )
+    if all(
+        point["token_difference"] == 0
+        for run in data["runs"]
+        for point in run["replay"]
+    ):
+        b.set(ylim=(-1, 1), yticks=[-1, 0, 1])
     a.set_title("Greedy submitted answers", loc="left")
     b.set_title("Two-round prefix replay", loc="left")
     for ax in (a, b):

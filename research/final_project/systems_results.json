@@ -1,0 +1,871 @@
+[
+  {
+    "arm": "fixed8",
+    "identities": {
+      "arm": "fixed8",
+      "lr": 1e-05,
+      "seed": 821,
+      "cap": 256,
+      "scorer": "99b4823e5b61e7493f379a63ed4d0bdfeee81aa6023ef925ea900045de02f3c7",
+      "data": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "validation": 16
+    },
+    "archive_sha256": "dd44bf53a024400f0c9577ac035d021f924281f5b0907efaca3a7dbc91eda44b",
+    "manifest_sha256": "2182d54802a44a350436b9c32d6abf60df54666a3bd91628143db347cd001f31",
+    "raw_sha256": "553d6768b9f183ef534632b7560b2675a4feb3661083e6d9dc8385625c4ff089",
+    "final": {
+      "step": 1,
+      "training_tokens": 11142,
+      "evaluation_tokens": 2690,
+      "correct": 11,
+      "total": 16,
+      "optimized_tokens": 11142,
+      "mean_length": 174.09375,
+      "rollouts": 64,
+      "train_correct": 28,
+      "validation_gains": 0,
+      "validation_losses": 0,
+      "validation_action_sequences_changed": 0,
+      "truncated": 27
+    },
+    "initial": {
+      "step": 0,
+      "training_tokens": 0,
+      "evaluation_tokens": 2690,
+      "correct": 11,
+      "total": 16,
+      "optimized_tokens": 0,
+      "mean_length": null,
+      "rollouts": 0,
+      "train_correct": 0,
+      "validation_gains": 0,
+      "validation_losses": 0,
+      "validation_action_sequences_changed": 0,
+      "truncated": 0
+    },
+    "metrics": {
+      "sizes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "mixed_groups": 6,
+      "gradient_norm": 0.017615145072340965,
+      "peak_bytes": 6890462720,
+      "seconds": 411.08017779099987,
+      "post_update_sampled_kl": 3.962051730852432e-08,
+      "max_logprob_error": 4.9591064453125e-05
+    },
+    "decisions": [],
+    "observed_groups": [
+      {
+        "slot": 0,
+        "prompt": "ce28e0ba2de32eb4984e6c0d56fc8f870bc78ca6241608dd0c2b7fd2abe7bffa",
+        "draws": 8,
+        "success_fraction": 0.625,
+        "reward_variance": 0.234375,
+        "tokens": 1299,
+        "min_length": 51,
+        "median_length": 168.5,
+        "max_length": 245
+      },
+      {
+        "slot": 1,
+        "prompt": "c1c6f8dda780763eb2e3cf908d6450b43ee0f5715d972419aa2d33651bce94d3",
+        "draws": 8,
+        "success_fraction": 0.5,
+        "reward_variance": 0.25,
+        "tokens": 1421,
+        "min_length": 26,
+        "median_length": 229.5,
+        "max_length": 243
+      },
+      {
+        "slot": 2,
+        "prompt": "a3ab6342ecda5b445a59f42a0a208e75e6ba9cab29eae17de587858155e3ea8b",
+        "draws": 8,
+        "success_fraction": 0.5,
+        "reward_variance": 0.25,
+        "tokens": 999,
+        "min_length": 49,
+        "median_length": 80.0,
+        "max_length": 244
+      },
+      {
+        "slot": 3,
+        "prompt": "281bfdefe45094a3e314ea72c68ee895fdfb934e18cbe9c4b0ad4c636c6726d3",
+        "draws": 8,
+        "success_fraction": 0,
+        "reward_variance": 0,
+        "tokens": 1811,
+        "min_length": 109,
+        "median_length": 243.0,
+        "max_length": 245
+      },
+      {
+        "slot": 4,
+        "prompt": "5a1ce460f3155afe1a4a282a4846f8e0923485232662fd5b2e26186d45957261",
+        "draws": 8,
+        "success_fraction": 0.625,
+        "reward_variance": 0.234375,
+        "tokens": 1429,
+        "min_length": 127,
+        "median_length": 148.5,
+        "max_length": 244
+      },
+      {
+        "slot": 5,
+        "prompt": "f004ede96427897cdd0f228fa68ae6a02ca2f8e39dae80540c9b4ccf3c31c7bf",
+        "draws": 8,
+        "success_fraction": 0.875,
+        "reward_variance": 0.109375,
+        "tokens": 881,
+        "min_length": 53,
+        "median_length": 87.5,
+        "max_length": 242
+      },
+      {
+        "slot": 6,
+        "prompt": "d33226bdd0bf038919e030421a4e8e4b1aecc8be9f30572335c9ded60adb6669",
+        "draws": 8,
+        "success_fraction": 0.375,
+        "reward_variance": 0.234375,
+        "tokens": 1688,
+        "min_length": 87,
+        "median_length": 242.5,
+        "max_length": 244
+      },
+      {
+        "slot": 7,
+        "prompt": "c869092ddeac57246cdf0e96592a6a6ef5a860bf37a9b1d0b59fc978704434a6",
+        "draws": 8,
+        "success_fraction": 0,
+        "reward_variance": 0,
+        "tokens": 1614,
+        "min_length": 61,
+        "median_length": 242.0,
+        "max_length": 244
+      }
+    ],
+    "calibration": []
+  },
+  {
+    "arm": "vigor",
+    "identities": {
+      "arm": "vigor",
+      "lr": 1e-05,
+      "seed": 821,
+      "cap": 256,
+      "scorer": "99b4823e5b61e7493f379a63ed4d0bdfeee81aa6023ef925ea900045de02f3c7",
+      "data": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "validation": 16
+    },
+    "archive_sha256": "f435c61c5a4fd83bdfff10d1fd3dda2a855b7a8924894fa4196962a3f01a11cd",
+    "manifest_sha256": "a5618ea18a833625c604c3663f1918589c463ce5f6414ce55d81f9a0d1e09d52",
+    "raw_sha256": "61b2e808fb29ef42c57a9b9082c86020da0362c07aa0f2e2b008d64bb5246982",
+    "final": {
+      "step": 1,
+      "training_tokens": 10942,
+      "evaluation_tokens": 2690,
+      "correct": 11,
+      "total": 16,
+      "optimized_tokens": 10942,
+      "mean_length": 170.96875,
+      "rollouts": 64,
+      "train_correct": 40,
+      "validation_gains": 0,
+      "validation_losses": 0,
+      "validation_action_sequences_changed": 0,
+      "truncated": 25
+    },
+    "initial": {
+      "step": 0,
+      "training_tokens": 0,
+      "evaluation_tokens": 2690,
+      "correct": 11,
+      "total": 16,
+      "optimized_tokens": 0,
+      "mean_length": null,
+      "rollouts": 0,
+      "train_correct": 0,
+      "validation_gains": 0,
+      "validation_losses": 0,
+      "validation_action_sequences_changed": 0,
+      "truncated": 0
+    },
+    "metrics": {
+      "sizes": [
+        2,
+        2,
+        30,
+        2,
+        2,
+        14,
+        6,
+        6
+      ],
+      "mixed_groups": 4,
+      "gradient_norm": 0.011764170601963997,
+      "peak_bytes": 6890276352,
+      "seconds": 465.25635773700003,
+      "post_update_sampled_kl": 9.171346187016757e-08,
+      "max_logprob_error": 5.125999450683594e-05
+    },
+    "decisions": [
+      {
+        "round": 0,
+        "active": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "retained": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "variance": {
+          "0": 0,
+          "1": 0,
+          "2": 0.25,
+          "3": 0,
+          "4": 0,
+          "5": 0.25,
+          "6": 0.25,
+          "7": 0.25
+        },
+        "costs": [
+          126.875,
+          163.875,
+          173.875,
+          214.125,
+          183.125,
+          197.125,
+          184.375,
+          186.375
+        ],
+        "score": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.25,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.25,
+          "6": 0.25,
+          "7": 0.25
+        }
+      },
+      {
+        "round": 1,
+        "active": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "retained": [
+          2,
+          5
+        ],
+        "variance": {
+          "2": 0.2222222222222222,
+          "5": 0.2222222222222222,
+          "6": 0.2222222222222222,
+          "7": 0.1388888888888889
+        },
+        "costs": [
+          136.125,
+          173.125,
+          232.4375,
+          223.375,
+          192.375,
+          226.4375,
+          216.3125,
+          188.1875
+        ],
+        "score": {
+          "2": 0.2222222222222222,
+          "5": 0.2222222222222222,
+          "6": 0.2222222222222222,
+          "7": 0.1388888888888889
+        }
+      },
+      {
+        "round": 2,
+        "active": [
+          2,
+          5
+        ],
+        "retained": [
+          2
+        ],
+        "variance": {
+          "2": 0.25,
+          "5": 0.1683673469387755
+        },
+        "costs": [
+          131.375,
+          168.375,
+          230.59375,
+          218.625,
+          187.625,
+          200.84375,
+          213.9375,
+          185.8125
+        ],
+        "score": {
+          "2": 0.25,
+          "5": 0.1683673469387755
+        }
+      }
+    ],
+    "observed_groups": [
+      {
+        "slot": 0,
+        "prompt": "ce28e0ba2de32eb4984e6c0d56fc8f870bc78ca6241608dd0c2b7fd2abe7bffa",
+        "draws": 2,
+        "success_fraction": 1,
+        "reward_variance": 0,
+        "tokens": 140,
+        "min_length": 60,
+        "median_length": 70.0,
+        "max_length": 80
+      },
+      {
+        "slot": 1,
+        "prompt": "c1c6f8dda780763eb2e3cf908d6450b43ee0f5715d972419aa2d33651bce94d3",
+        "draws": 2,
+        "success_fraction": 0,
+        "reward_variance": 0,
+        "tokens": 288,
+        "min_length": 32,
+        "median_length": 144.0,
+        "max_length": 256
+      },
+      {
+        "slot": 2,
+        "prompt": "a3ab6342ecda5b445a59f42a0a208e75e6ba9cab29eae17de587858155e3ea8b",
+        "draws": 30,
+        "success_fraction": 0.5333333333333333,
+        "reward_variance": 0.24888888888888888,
+        "tokens": 4871,
+        "min_length": 43,
+        "median_length": 194.5,
+        "max_length": 244
+      },
+      {
+        "slot": 3,
+        "prompt": "281bfdefe45094a3e314ea72c68ee895fdfb934e18cbe9c4b0ad4c636c6726d3",
+        "draws": 2,
+        "success_fraction": 0,
+        "reward_variance": 0,
+        "tokens": 489,
+        "min_length": 244,
+        "median_length": 244.5,
+        "max_length": 245
+      },
+      {
+        "slot": 4,
+        "prompt": "5a1ce460f3155afe1a4a282a4846f8e0923485232662fd5b2e26186d45957261",
+        "draws": 2,
+        "success_fraction": 1,
+        "reward_variance": 0,
+        "tokens": 365,
+        "min_length": 122,
+        "median_length": 182.5,
+        "max_length": 243
+      },
+      {
+        "slot": 5,
+        "prompt": "f004ede96427897cdd0f228fa68ae6a02ca2f8e39dae80540c9b4ccf3c31c7bf",
+        "draws": 14,
+        "success_fraction": 0.7857142857142857,
+        "reward_variance": 0.1683673469387755,
+        "tokens": 2398,
+        "min_length": 40,
+        "median_length": 202.0,
+        "max_length": 243
+      },
+      {
+        "slot": 6,
+        "prompt": "d33226bdd0bf038919e030421a4e8e4b1aecc8be9f30572335c9ded60adb6669",
+        "draws": 6,
+        "success_fraction": 0.6666666666666666,
+        "reward_variance": 0.2222222222222222,
+        "tokens": 1251,
+        "min_length": 127,
+        "median_length": 221.0,
+        "max_length": 256
+      },
+      {
+        "slot": 7,
+        "prompt": "c869092ddeac57246cdf0e96592a6a6ef5a860bf37a9b1d0b59fc978704434a6",
+        "draws": 6,
+        "success_fraction": 0.8333333333333334,
+        "reward_variance": 0.1388888888888889,
+        "tokens": 1140,
+        "min_length": 134,
+        "median_length": 183.5,
+        "max_length": 244
+      }
+    ],
+    "calibration": [
+      {
+        "step": 1,
+        "round": 0,
+        "vigor": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "ca_vigor": [
+          2,
+          6,
+          7,
+          5
+        ],
+        "changed_slots": 0,
+        "predictions": [
+          {
+            "slot": 2,
+            "predicted": 173.875,
+            "actual": 243
+          },
+          {
+            "slot": 5,
+            "predicted": 197.125,
+            "actual": 197
+          },
+          {
+            "slot": 6,
+            "predicted": 184.375,
+            "actual": 220.25
+          },
+          {
+            "slot": 7,
+            "predicted": 186.375,
+            "actual": 190.5
+          }
+        ],
+        "mean_cost_vigor": 185.4375,
+        "mean_cost_ca": 185.4375
+      },
+      {
+        "step": 1,
+        "round": 1,
+        "vigor": [
+          2,
+          5
+        ],
+        "ca_vigor": [
+          6,
+          5
+        ],
+        "changed_slots": 1,
+        "predictions": [
+          {
+            "slot": 2,
+            "predicted": 232.4375,
+            "actual": 157
+          },
+          {
+            "slot": 5,
+            "predicted": 226.4375,
+            "actual": 148.625
+          }
+        ],
+        "mean_cost_vigor": 229.4375,
+        "mean_cost_ca": 221.375
+      },
+      {
+        "step": 1,
+        "round": 2,
+        "vigor": [
+          2
+        ],
+        "ca_vigor": [
+          2
+        ],
+        "changed_slots": 0,
+        "predictions": [
+          {
+            "slot": 2,
+            "predicted": 230.59375,
+            "actual": 144.6875
+          }
+        ],
+        "mean_cost_vigor": 230.59375,
+        "mean_cost_ca": 230.59375
+      }
+    ]
+  },
+  {
+    "arm": "ca_vigor",
+    "identities": {
+      "arm": "ca_vigor",
+      "lr": 1e-05,
+      "seed": 821,
+      "cap": 256,
+      "scorer": "99b4823e5b61e7493f379a63ed4d0bdfeee81aa6023ef925ea900045de02f3c7",
+      "data": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "validation": 16
+    },
+    "archive_sha256": "648ae677e82fa8a818b3af1a2b6354f249228fd63eb3803b1697eaa00d399ad9",
+    "manifest_sha256": "81db5a58293c6e7161495b376d49e3823438295c2b10a38fac137b247f40868b",
+    "raw_sha256": "b1a0d575fde5bdb2d29b4dc6b26211f2ad7b80273b0ca38153a729eb77cc9793",
+    "final": {
+      "step": 1,
+      "training_tokens": 11852,
+      "evaluation_tokens": 2690,
+      "correct": 11,
+      "total": 16,
+      "optimized_tokens": 11852,
+      "mean_length": 185.1875,
+      "rollouts": 64,
+      "train_correct": 35,
+      "validation_gains": 0,
+      "validation_losses": 0,
+      "validation_action_sequences_changed": 0,
+      "truncated": 30
+    },
+    "initial": {
+      "step": 0,
+      "training_tokens": 0,
+      "evaluation_tokens": 2690,
+      "correct": 11,
+      "total": 16,
+      "optimized_tokens": 0,
+      "mean_length": null,
+      "rollouts": 0,
+      "train_correct": 0,
+      "validation_gains": 0,
+      "validation_losses": 0,
+      "validation_action_sequences_changed": 0,
+      "truncated": 0
+    },
+    "metrics": {
+      "sizes": [
+        2,
+        2,
+        6,
+        2,
+        2,
+        14,
+        30,
+        6
+      ],
+      "mixed_groups": 4,
+      "gradient_norm": 0.01365145668387413,
+      "peak_bytes": 6890552832,
+      "seconds": 522.7218481229997,
+      "post_update_sampled_kl": 1.208199541694472e-07,
+      "max_logprob_error": 5.125999450683594e-05
+    },
+    "decisions": [
+      {
+        "round": 0,
+        "active": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "retained": [
+          2,
+          6,
+          7,
+          5
+        ],
+        "variance": {
+          "0": 0,
+          "1": 0,
+          "2": 0.25,
+          "3": 0,
+          "4": 0,
+          "5": 0.25,
+          "6": 0.25,
+          "7": 0.25
+        },
+        "costs": [
+          126.875,
+          163.875,
+          173.875,
+          214.125,
+          183.125,
+          197.125,
+          184.375,
+          186.375
+        ],
+        "score": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0014378145219266715,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0012682308180088776,
+          "6": 0.0013559322033898306,
+          "7": 0.0013413816230717639
+        }
+      },
+      {
+        "round": 1,
+        "active": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "retained": [
+          6,
+          5
+        ],
+        "variance": {
+          "2": 0.2222222222222222,
+          "5": 0.2222222222222222,
+          "6": 0.2222222222222222,
+          "7": 0.1388888888888889
+        },
+        "costs": [
+          136.125,
+          173.125,
+          232.4375,
+          223.375,
+          192.375,
+          226.4375,
+          216.3125,
+          188.1875
+        ],
+        "score": {
+          "2": 0.0009560515072749544,
+          "5": 0.0009813843653203298,
+          "6": 0.0010273202992070372,
+          "7": 0.0007380346138233883
+        }
+      },
+      {
+        "round": 2,
+        "active": [
+          5,
+          6
+        ],
+        "retained": [
+          6
+        ],
+        "variance": {
+          "5": 0.1683673469387755,
+          "6": 0.25
+        },
+        "costs": [
+          131.375,
+          168.375,
+          230.0625,
+          218.625,
+          187.625,
+          200.84375,
+          236.71875,
+          185.8125
+        ],
+        "score": {
+          "5": 0.0008383001559111275,
+          "6": 0.001056105610561056
+        }
+      }
+    ],
+    "observed_groups": [
+      {
+        "slot": 0,
+        "prompt": "ce28e0ba2de32eb4984e6c0d56fc8f870bc78ca6241608dd0c2b7fd2abe7bffa",
+        "draws": 2,
+        "success_fraction": 1,
+        "reward_variance": 0,
+        "tokens": 140,
+        "min_length": 60,
+        "median_length": 70.0,
+        "max_length": 80
+      },
+      {
+        "slot": 1,
+        "prompt": "c1c6f8dda780763eb2e3cf908d6450b43ee0f5715d972419aa2d33651bce94d3",
+        "draws": 2,
+        "success_fraction": 0,
+        "reward_variance": 0,
+        "tokens": 288,
+        "min_length": 32,
+        "median_length": 144.0,
+        "max_length": 256
+      },
+      {
+        "slot": 2,
+        "prompt": "a3ab6342ecda5b445a59f42a0a208e75e6ba9cab29eae17de587858155e3ea8b",
+        "draws": 6,
+        "success_fraction": 0.3333333333333333,
+        "reward_variance": 0.2222222222222222,
+        "tokens": 1300,
+        "min_length": 86,
+        "median_length": 242.5,
+        "max_length": 244
+      },
+      {
+        "slot": 3,
+        "prompt": "281bfdefe45094a3e314ea72c68ee895fdfb934e18cbe9c4b0ad4c636c6726d3",
+        "draws": 2,
+        "success_fraction": 0,
+        "reward_variance": 0,
+        "tokens": 489,
+        "min_length": 244,
+        "median_length": 244.5,
+        "max_length": 245
+      },
+      {
+        "slot": 4,
+        "prompt": "5a1ce460f3155afe1a4a282a4846f8e0923485232662fd5b2e26186d45957261",
+        "draws": 2,
+        "success_fraction": 1,
+        "reward_variance": 0,
+        "tokens": 365,
+        "min_length": 122,
+        "median_length": 182.5,
+        "max_length": 243
+      },
+      {
+        "slot": 5,
+        "prompt": "f004ede96427897cdd0f228fa68ae6a02ca2f8e39dae80540c9b4ccf3c31c7bf",
+        "draws": 14,
+        "success_fraction": 0.7857142857142857,
+        "reward_variance": 0.1683673469387755,
+        "tokens": 2398,
+        "min_length": 40,
+        "median_length": 202.0,
+        "max_length": 243
+      },
+      {
+        "slot": 6,
+        "prompt": "d33226bdd0bf038919e030421a4e8e4b1aecc8be9f30572335c9ded60adb6669",
+        "draws": 30,
+        "success_fraction": 0.43333333333333335,
+        "reward_variance": 0.24555555555555555,
+        "tokens": 5732,
+        "min_length": 44,
+        "median_length": 198.5,
+        "max_length": 256
+      },
+      {
+        "slot": 7,
+        "prompt": "c869092ddeac57246cdf0e96592a6a6ef5a860bf37a9b1d0b59fc978704434a6",
+        "draws": 6,
+        "success_fraction": 0.8333333333333334,
+        "reward_variance": 0.1388888888888889,
+        "tokens": 1140,
+        "min_length": 134,
+        "median_length": 183.5,
+        "max_length": 244
+      }
+    ],
+    "calibration": [
+      {
+        "step": 1,
+        "round": 0,
+        "vigor": [
+          2,
+          5,
+          6,
+          7
+        ],
+        "ca_vigor": [
+          2,
+          6,
+          7,
+          5
+        ],
+        "changed_slots": 0,
+        "predictions": [
+          {
+            "slot": 2,
+            "predicted": 173.875,
+            "actual": 243
+          },
+          {
+            "slot": 5,
+            "predicted": 197.125,
+            "actual": 197
+          },
+          {
+            "slot": 6,
+            "predicted": 184.375,
+            "actual": 220.25
+          },
+          {
+            "slot": 7,
+            "predicted": 186.375,
+            "actual": 190.5
+          }
+        ],
+        "mean_cost_vigor": 185.4375,
+        "mean_cost_ca": 185.4375
+      },
+      {
+        "step": 1,
+        "round": 1,
+        "vigor": [
+          2,
+          5
+        ],
+        "ca_vigor": [
+          6,
+          5
+        ],
+        "changed_slots": 1,
+        "predictions": [
+          {
+            "slot": 5,
+            "predicted": 226.4375,
+            "actual": 148.625
+          },
+          {
+            "slot": 6,
+            "predicted": 216.3125,
+            "actual": 224.375
+          }
+        ],
+        "mean_cost_vigor": 229.4375,
+        "mean_cost_ca": 221.375
+      },
+      {
+        "step": 1,
+        "round": 2,
+        "vigor": [
+          6
+        ],
+        "ca_vigor": [
+          6
+        ],
+        "changed_slots": 0,
+        "predictions": [
+          {
+            "slot": 6,
+            "predicted": 236.71875,
+            "actual": 167.875
+          }
+        ],
+        "mean_cost_vigor": 236.71875,
+        "mean_cost_ca": 236.71875
+      }
+    ]
+  }
+]

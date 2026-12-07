@@ -49,6 +49,7 @@ def replay(rows):
         out.append(
             dict(
                 step=step,
+                mixed_probes=sum(u > 0 for u in variance),
                 plans=plans,
                 changed=len(
                     set(plans["vigor"]["kept"]) - set(plans["ca_vigor"]["kept"])

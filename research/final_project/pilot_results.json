@@ -96,6 +96,7 @@
       "replay": [
         {
           "step": 1,
+          "mixed_probes": 4,
           "plans": {
             "vigor": {
               "kept": [
@@ -133,6 +134,7 @@
         },
         {
           "step": 2,
+          "mixed_probes": 4,
           "plans": {
             "vigor": {
               "kept": [
@@ -170,6 +172,7 @@
         },
         {
           "step": 3,
+          "mixed_probes": 1,
           "plans": {
             "vigor": {
               "kept": [
@@ -207,6 +210,7 @@
         },
         {
           "step": 4,
+          "mixed_probes": 3,
           "plans": {
             "vigor": {
               "kept": [
@@ -399,6 +403,7 @@
       "replay": [
         {
           "step": 1,
+          "mixed_probes": 4,
           "plans": {
             "vigor": {
               "kept": [
@@ -436,6 +441,7 @@
         },
         {
           "step": 2,
+          "mixed_probes": 4,
           "plans": {
             "vigor": {
               "kept": [
@@ -473,6 +479,7 @@
         },
         {
           "step": 3,
+          "mixed_probes": 1,
           "plans": {
             "vigor": {
               "kept": [
@@ -510,6 +517,7 @@
         },
         {
           "step": 4,
+          "mixed_probes": 3,
           "plans": {
             "vigor": {
               "kept": [
