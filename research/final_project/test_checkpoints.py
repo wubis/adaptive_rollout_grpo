@@ -41,6 +41,8 @@ def run(root, train_file, test_file, out):
     if not cps:
         raise ValueError("No trained trajectory")
     identities = json.loads((cps[0] / "manifest.json").read_text())["identities"]
+    if identities["scorer"] != digest(Path(__file__).with_name("answer_field.py")):
+        raise ValueError("Checkpoint uses a different response protocol")
     torch.manual_seed(identities["seed"])
     model, tok = load_policy(lora=True)
     optimizer = torch.optim.AdamW(
