@@ -11,8 +11,14 @@ import torch
 from memory_checkpointing import enable, update
 from methods.allocation_bridge import ObservedBlock
 from methods.vigor import collect_update
-from research.final_project.scorer import numeric, reward
-from smoke_fixed8 import completion_logps, generate, generate_greedy_batch, load_policy
+from research.final_project.scorer import numeric
+from research.final_project.answer_field import (
+    ANSWER_CAP,
+    field_reward,
+    finish,
+    response_logps,
+)
+from smoke_fixed8 import generate, generate_greedy_batch, load_policy
 from training_checkpoint import digest, load_checkpoint, save_checkpoint
 
 
@@ -93,7 +99,7 @@ def run(args):
         lr=args.lr,
         seed=args.seed,
         cap=args.cap,
-        scorer=digest(Path(__file__).with_name("scorer.py")),
+        scorer=digest(Path(__file__).with_name("answer_field.py")),
         data=TRAIN_SHA,
         validation=args.validation,
     )
@@ -117,18 +123,29 @@ def run(args):
     def sample(row, count, train_mode, log, **metadata):
         key, question, gold = row
         prompt, answers = generate(
-            model, tok, question, args.cap, sample=train_mode, group_size=count
+            model,
+            tok,
+            question,
+            args.cap - ANSWER_CAP,
+            sample=train_mode,
+            group_size=count,
         )
+        answers = [
+            a for _, a in finish(model, tok, [(prompt, a) for a in answers], train_mode)
+        ]
         labels = []
         for a in answers:
-            r = reward(a.text, gold, a.truncated)
+            r = field_reward(a.field, gold)
             labels.append(r)
             log.write(
                 json.dumps(
                     dict(
                         prompt=key,
                         gold=gold,
+                        question=question,
                         text=a.text,
+                        field=a.field,
+                        reasoning_tokens=len(a.reasoning_ids),
                         ids=a.ids.tolist(),
                         reward=r,
                         truncated=a.truncated,
@@ -148,10 +165,11 @@ def run(args):
             for offset in range(0, args.validation, 4):
                 batch = valid[offset : min(offset + 4, args.validation)]
                 answers = generate_greedy_batch(
-                    model, tok, [r[1] for r in batch], args.cap
+                    model, tok, [r[1] for r in batch], args.cap - ANSWER_CAP
                 )
-                for (key, _, gold), (_, a) in zip(batch, answers, strict=True):
-                    label = reward(a.text, gold, a.truncated)
+                answers = finish(model, tok, answers, False)
+                for (key, question, gold), (_, a) in zip(batch, answers, strict=True):
+                    label = field_reward(a.field, gold)
                     labels.append(label)
                     costs.append(a.ids.numel())
                     log.write(
@@ -159,7 +177,10 @@ def run(args):
                             dict(
                                 prompt=key,
                                 gold=gold,
+                                question=question,
                                 text=a.text,
+                                field=a.field,
+                                reasoning_tokens=len(a.reasoning_ids),
                                 ids=a.ids.tolist(),
                                 reward=label,
                                 truncated=a.truncated,
@@ -212,7 +233,14 @@ def run(args):
                 loss_tokens=0,
                 clipped_tokens=0,
             )
-            update(model, groups, metrics, optimizer, group_size=None)
+            update(
+                model,
+                groups,
+                metrics,
+                optimizer,
+                group_size=None,
+                response_logps=response_logps,
+            )
             if (
                 metrics["optimized_tokens"]
                 != ledger.state["generated"] - records[-1]["generated"]
@@ -222,9 +250,7 @@ def run(args):
                 divergence = 0.0
                 for prompt, draws, _ in groups:
                     for draw in draws:
-                        delta = (
-                            completion_logps(model, prompt, draw.ids) - draw.old_logps
-                        )
+                        delta = response_logps(model, prompt, draw) - draw.old_logps
                         divergence += (torch.expm1(delta) - delta).sum().item()
                 metrics["post_update_sampled_kl"] = (
                     divergence / metrics["optimized_tokens"]

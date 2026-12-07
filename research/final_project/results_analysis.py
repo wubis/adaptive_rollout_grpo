@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import mean, median, pvariance
 
 from research.final_project.scorer import reward
+from research.final_project.scorer_v3 import reward as qualification_reward
 from training_checkpoint import digest
 
 
@@ -28,7 +29,21 @@ def analyze(root):
         train = [r for r in batch if r["training"]]
         ev = [r for r in batch if not r["training"]]
         for r in batch:
-            if reward(r["text"], r["gold"], r["truncated"]) != r["reward"]:
+            label = (
+                reward(r["text"], r["gold"], r["truncated"], r["question"])
+                if "question" in r
+                else qualification_reward(r["text"], r["gold"], r["truncated"])
+            )
+            if "field" in r:
+                # Separate adjudicator for the signed integer readout; also
+                # reconcile the token split stored by the generator.
+                field = r["field"]
+                if not field.endswith("}") or not field[:-1].lstrip("-").isdigit():
+                    raise ValueError("Malformed action field")
+                label = int(int(field[:-1]) == int(r["gold"].replace(",", "")))
+                if len(r["ids"]) != r["reasoning_tokens"] + len(field):
+                    raise ValueError("Answer actions missing from token ledger")
+            if label != r["reward"]:
                 raise ValueError("Reward mismatch")
         for _ in batch:
             prefix.update(lines[cursor])

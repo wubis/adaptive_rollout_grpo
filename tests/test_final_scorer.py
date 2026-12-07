@@ -61,3 +61,22 @@ class ScorerTests(unittest.TestCase):
             1,
         )
         self.assertEqual(reward("Therefore, there are 3 or 5 animals.", "5"), 0)
+
+    def test_explicit_dimension_and_followup_instruction(self):
+        for box in (r"\boxed{42 feet}", r"\boxed{42ft}", r"\boxed{42\text{ feet}}"):
+            self.assertEqual(
+                reward(box, "42", problem="Matt climbs 6 feet per minute."), 1
+            )
+        self.assertEqual(
+            reward(
+                r"\boxed{42 meters}", "42", problem="Matt climbs 6 feet per minute."
+            ),
+            0,
+        )
+        self.assertEqual(
+            reward(
+                "Total = 256 units.\n\nTranslate the given phrase into an equation.\n52",
+                "256",
+            ),
+            1,
+        )

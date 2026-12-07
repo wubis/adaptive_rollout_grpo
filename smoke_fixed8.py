@@ -154,7 +154,7 @@ def make_optimizer(model):
 
 
 def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
-                  group_size=GROUP_SIZE):
+                  group_size=GROUP_SIZE, response_logps=None):
     if not groups:
         raise ValueError("An update needs at least one group")
     if group_size is not None and (type(group_size) is not int or group_size < 2):
@@ -170,7 +170,8 @@ def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
     for prompt_ids, completions, advantages in groups:
         denominator = len(groups) * len(completions)
         for completion, advantage in zip(completions, advantages, strict=True):
-            logps = completion_logps(model, prompt_ids, completion.ids)
+            logps = (completion_logps(model, prompt_ids, completion.ids) if response_logps is None
+                     else response_logps(model, prompt_ids, completion))
             log_ratio = logps - completion.old_logps
             error = log_ratio.detach().abs().max().item()
             if not math.isfinite(error):

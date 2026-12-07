@@ -18,6 +18,7 @@ FILES = [
     "methods/allocation_bridge.py",
     "methods/rollout_allocation.py",
     "research/final_project/train.py",
+    "research/final_project/answer_field.py",
     "research/final_project/scorer.py",
 ]
 

@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import torch
 
-from research.final_project.scorer import reward, numeric
+from research.final_project.scorer import numeric
+from research.final_project.answer_field import ANSWER_CAP, field_reward, finish
 from research.final_project.train import split
 from smoke_fixed8 import generate_greedy_batch, load_policy
 from training_checkpoint import digest, load_checkpoint
@@ -61,10 +62,13 @@ def run(root, train_file, test_file, out):
             for offset in range(0, len(roster), 4):
                 rows = roster[offset : offset + 4]
                 generated = generate_greedy_batch(
-                    model, tok, [row[1] for row in rows], identities["cap"]
+                    model, tok, [row[1] for row in rows], identities["cap"] - ANSWER_CAP
                 )
-                for (key, _, gold), (_, ans) in zip(rows, generated, strict=True):
-                    label = reward(ans.text, gold, ans.truncated)
+                generated = finish(model, tok, generated, False)
+                for (key, question, gold), (_, ans) in zip(
+                    rows, generated, strict=True
+                ):
+                    label = field_reward(ans.field, gold)
                     correct += label
                     tokens += ans.ids.numel()
                     log.write(
@@ -73,7 +77,10 @@ def run(root, train_file, test_file, out):
                                 step=step,
                                 key=key,
                                 gold=gold,
+                                question=question,
                                 text=ans.text,
+                                field=ans.field,
+                                reasoning_tokens=len(ans.reasoning_ids),
                                 ids=ans.ids.tolist(),
                                 reward=label,
                                 truncated=ans.truncated,
