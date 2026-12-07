@@ -1,4 +1,5 @@
 """Robust online plug-in estimate of the cost of an additional rollout."""
+
 from statistics import median
 
 
@@ -10,4 +11,7 @@ def estimated_lengths(lengths):
     """
     medians = [median(group) for group in lengths]
     center = median(medians)
-    return [(len(g) * m + 2 * center) / (len(g) + 2) for g, m in zip(lengths, medians, strict=True)]
+    return [
+        (len(g) * m + 2 * center) / (len(g) + 2)
+        for g, m in zip(lengths, medians, strict=True)
+    ]

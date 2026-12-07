@@ -45,3 +45,5 @@ touch artifacts/final-vigor/repro-lease/release
 ```
 
 Use a new output directory for each arm/rate. Full raw response text, sampled token IDs, billing logs and adapter archives are local in ignored artifacts. Only summaries, reproducible metadata and evidence hashes belong in the PR. Exact stochastic replay across different CUDA/PyTorch releases is unverified.
+
+The exact seed-815 qualification source is in commit e6f0bdc and its transferred source.zip. The pilot path subsequently batches four greedy validation prompts and measures the post-update empirical behavior-to-current KL diagnostic on saved response tokens using exp(log-ratio) − 1 − log-ratio. It incurs a teacher-forced forward pass with zero additional generated tokens. Use the archived source for exact smoke replay. All pilot arms use the same revised learner.
