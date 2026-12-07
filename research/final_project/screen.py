@@ -17,7 +17,7 @@ import zipfile
 from research.final_project.results_analysis import analyze
 
 
-def run(session, root, first_started, lease):
+def run(session, root, first_started, lease, pause_after=None):
     cli = str(Path(sys.executable).parent / "colab")
 
     def cmd(args, timeout=100):
@@ -129,6 +129,8 @@ def run(session, root, first_started, lease):
                 end["correct"],
                 flush=True,
             )
+            if pause_after == f"{arm_name}:{step}":
+                return
         results.append(json.loads((stage / "boundary-4/verified.json").read_text()))
     (root / "pilot-results.json").write_text(json.dumps(results, indent=2))
 
@@ -139,4 +141,8 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("lease", type=Path)
     p.add_argument("--first-started", action="store_true")
+    p.add_argument(
+        "--pause-after",
+        help="Verified boundary at which to rotate leases, e.g. field-high:3",
+    )
     run(**vars(p.parse_args()))

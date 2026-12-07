@@ -68,7 +68,16 @@ def run(session, stage, deadline):
             raise RuntimeError(log[-3000:])
     else:
         raise RuntimeError("Checkpoint missing at deadline")
-    receipt = cell(stage / "archive.py", final / f"archive-{time.time_ns()}.json")
+    for attempt in range(3):
+        try:
+            receipt = cell(
+                stage / "archive.py", final / f"archive-{time.time_ns()}.json"
+            )
+            break
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if attempt == 2:
+                raise
+            time.sleep(5)
     checksum = receipt.strip().splitlines()[-1]
     archive = final / "result.zip"
     command([cli, "download", "-s", session, remote + "-result.zip", str(archive)])

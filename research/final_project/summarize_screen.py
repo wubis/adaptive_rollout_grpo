@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from math import isfinite
 
-from research.final_project.results_analysis import analyze
+from research.final_project.results_analysis import analyze, matched_curve
 from research.final_project.pilot_replay import replay
 from training_checkpoint import digest
 
@@ -77,6 +77,24 @@ def summarize(root):
         if passing
         else None
     )
+    common_limit = min(r["steps"][-1]["training_tokens"] for r in runs)
+    for result in runs:
+        curve = [
+            (r["training_tokens"], r["correct"] / r["total"]) for r in result["steps"]
+        ]
+        result["matched_validation"] = []
+        for budget in sorted({32768, common_limit}):
+            if budget > common_limit:
+                continue
+            accuracy, auc = matched_curve(curve, budget)
+            result["matched_validation"].append(
+                dict(
+                    generated_token_budget=budget,
+                    checkpoint_tokens=max(x for x, _ in curve if x <= budget),
+                    accuracy=accuracy,
+                    normalized_area=auc,
+                )
+            )
     return dict(
         registered_seed=821, validation_size=16, selected_lr=selected, runs=runs
     )

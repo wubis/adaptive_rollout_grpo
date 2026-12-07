@@ -101,3 +101,11 @@ The ledger command also needs the two preserved interrupted engineering archives
 ```bash
 python -m research.final_project.plot_pilot research/final_project/pilot_results.json research/final_project/pilot.png
 ```
+
+The high-rate trajectory can cross an assignment boundary. Run the screen with `--pause-after field-high:3` to archive and validate the third update before releasing the old GPU. On the new GPU, repeat the pinned setup, upload the same field-high/source.zip to /content/field-high.zip, transfer boundary-3/result.zip and verify its SHA-256 against verified.json. Extract its run/ and training.log into /content/field-high/. Restart the screen with the original local stage root and the new lease path. It skips verified local boundaries and launches update four against the restored adapter, optimizer, raw response prefix and RNG state.
+
+The paired allocation and calibration figure rebuilds from the committed per-slot data.
+
+```bash
+python -m research.final_project.plot_systems research/final_project/systems_results.json research/final_project/systems.png
+```
