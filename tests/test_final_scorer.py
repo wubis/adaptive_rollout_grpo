@@ -14,3 +14,11 @@ class ScorerTests(unittest.TestCase):
             self.assertEqual(reward(text, "12"), 0)
         self.assertEqual(reward("#### 12", "12", True), 0)
         self.assertEqual(reward(r"\boxed{12}", "12", True), 1)
+
+    def test_terminal_equations_and_prompt_boundary(self):
+        self.assertEqual(reward("Solving gives x = 128 / 16 = 8 crayons.", "8"), 1)
+        self.assertEqual(reward(r"Total \(1000 + 1000 + 150 + 25 = 2175\) buildings in total for the project.", "2175"), 1)
+        self.assertEqual(reward("x = 8 or 9.", "8"), 0)
+        self.assertEqual(reward("x = 8 times two.", "8"), 0)
+        self.assertEqual(reward("No answer.\nProblem: another exercise\n" + r"\boxed{8}", "8"), 0)
+        self.assertEqual(reward("Final answer is 8.", "8"), 1)

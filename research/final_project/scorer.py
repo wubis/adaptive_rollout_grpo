@@ -2,12 +2,12 @@
 import re
 from fractions import Fraction
 
-MARKER = re.compile(r"\\boxed\s*\{|####\s*|(?:final answer|answer is)\s*[:=]?\s*", re.I)
+MARKER = re.compile(r"\\boxed\s*\{|####\s*|(?:final answer(?:\s+is)?|answer is)\s*[:=]?\s*", re.I)
 NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?"
 
 
 def numeric(text):
-    text = text.strip().strip("$").strip().replace("−", "-")
+    text = text.replace(r"\,", "").strip().strip("$").strip().replace("−", "-")
     latex = re.fullmatch(r"([+-]?)\\(?:d?frac|tfrac)\s*\{([+-]?\d+)\}\s*\{(\d+)\}", text)
     if latex:
         sign, top, bottom = latex.groups()
@@ -22,8 +22,21 @@ def numeric(text):
 
 
 def extract(response, truncated=False):
+    boundary = re.search(r"(?im)^\s*(?:problem|question|exercise)\s*:", response)
+    if boundary:
+        response = response[:boundary.start()]
+        truncated = False
+    response = re.split(r"(?i)solve the problem and put the final answer", response)[0]
     markers = list(MARKER.finditer(response))
     if not markers:
+        # Accept a completed terminal equality. Require an explicit right-hand
+        # side and exclude alternatives or unfinished arithmetic after the value.
+        tail = response.strip().replace(r"\)", "").replace(r"\]", "")
+        if truncated and not tail.endswith((".", "!")):
+            return None
+        match = re.search(rf"=\s*({NUMBER})\s*(?:[A-Za-z]+(?: [A-Za-z]+){{0,8}})?[.!]?$", tail)
+        if match and not re.search(r"\b(?:or|if|unless|minus|plus|times|divided)\b", match[0], re.I):
+            return numeric(match[1])
         return None
     last = markers[-1]
     tail = response[last.end():]
