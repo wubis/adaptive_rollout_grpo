@@ -20,6 +20,7 @@ The full learning suite also uses PyTorch, Transformers and PEFT. Install the pi
 
 ```bash
 python -m pip install -r requirements-study.txt -r requirements-control.txt
+mkdir -p artifacts
 python -B -m unittest discover -s tests -v
 ```
 

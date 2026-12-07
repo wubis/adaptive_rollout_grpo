@@ -353,3 +353,37 @@ python -m research.build_dev015_report artifacts/dev015-results.json artifacts/d
 The public [audit summary](dev015_audit_summary.json) records the extraction-packet and sealed-key hashes and all 36 sampling-cell counts. Compare these with the regenerated local audit summary before processing review forms.
 
 The post-hoc sensitivity analysis compares greedy completion token IDs for the same question and computes the Frobenius norm of the change in the effective query/value weights from the initial adapter. This calculation uses saved CPU checkpoints. [Learning curves and cost tables](dev015_learning_results.md) · [Public learning summary](dev015_results.json) · [Resource accounting](dev015_compute.json) · [Policy sensitivity](dev015_policy_sensitivity.json)
+
+## DEV-017 CPU allocator checks
+
+The subsequent approved GPU execution is separately frozen in
+[DEV-017 training registration](dev017_training_registration.md). Its explicit
+source packager and single-runtime supervisor preserve the original local work
+and do not publish Git changes. The earlier CPU commands below remain valid.
+
+The first approved series is complete. [Learning results](dev017_allocation_results.md)
+and [aggregate uncertainty](dev017_allocation_results.json) record all fifteen
+trajectories. To verify the retained private archives and rebuild the public
+report without starting a GPU:
+
+```bash
+.venv/bin/python -B -m research.dev017_analysis artifacts/dev017-training-20261206-v1 artifacts/dev017-training-20261206-v1/analysis-NEW.json --archives artifacts/dev017-training-20261206-v1/downloads --proof artifacts/dev017-training-20261206-v1/proof.json --manifest research/dev017_manifest.json
+.venv/bin/python -B -m research.build_dev017_report artifacts/dev017-training-20261206-v1/analysis.json artifacts/dev017-training-20261206-v1 research/dev017_allocation_results.md
+```
+
+The analysis requires a fresh output path. Plotting uses Matplotlib 3.10.0 and
+NumPy 2.5.5 in a separate ignored plotting environment; the original environment
+is preserved. The figure command is:
+
+```bash
+MPLCONFIGDIR=artifacts/dev017-plot-cache/matplotlib artifacts/dev017-plot-env/bin/python -B -m research.plot_dev017 artifacts/dev017-training-20261206-v1/downloads artifacts/dev017-training-20261206-v1/analysis.json research/figures/dev017_learning.png
+```
+
+Use [the allocation design](dev017_allocation_design.md#validation-and-execution)
+for unit, full-suite, official-code parity and optional named development-cache
+replay commands. Diagnostics and downloaded reference code stay in ignored
+`artifacts/dev017-cpu/` and `artifacts/dev017-sources/`. These commands do not load
+a model or request a GPU. [Readiness and the DEV-016 integration boundary](dev017_allocation_readiness.md)
+record the scoped evidence and prepared comparison protocol. The historical
+DEV-015 runner and frozen protocols remain unchanged; any new GPU series needs
+separate source integration, registration, resource agreement and approval.

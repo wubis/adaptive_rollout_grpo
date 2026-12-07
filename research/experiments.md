@@ -6,6 +6,15 @@ Updated December 6, 2026. This is the shared protocol, status and result record 
 
 ## Study status
 
+**DEV-017 continuation:** [reward-only allocators and CPU checks](dev017_allocation_design.md)
+are implemented; [literature](dev017_literature_methods.md), [mathematical scope](dev017_mathematical_analysis.md)
+and [DEV-016 handoff/comparison protocol](dev017_allocation_readiness.md) are available.
+The user subsequently approved [the registered five-arm learning comparison](dev017_training_registration.md),
+which completed all 15 trajectories on the qualified one-action arithmetic task.
+No non-fixed arm met the registered improvement criterion; [actual learning results](dev017_allocation_results.md)
+separate this outcome from CPU correctness and the earlier Algebra studies. The separate untracked local DEV-013
+live-allocation proposal is preserved and is not the public DEV-013 predictor study.
+
 | ID | Execution | Finding / next decision |
 | --- | --- | --- |
 | HIST-001 | Original pooled versus prompt-specific continuation-cost study completed. | Original report found no changed dispatches or yield gain; its baseline documents are preserved. |
