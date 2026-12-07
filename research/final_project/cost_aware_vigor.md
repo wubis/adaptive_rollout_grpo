@@ -1,0 +1,19 @@
+# Cost-aware progressive rollout allocation
+
+VIGOR's timescale model averages reward variance over acquired rollouts. Consider a local planning surrogate that holds a prompt's variance fixed over the next round. For a candidate receiving $m$ new draws, its predicted contribution to the variance sum is $m\hat u_i$. Its predicted generated tokens are $m\hat c_i$. The ratio simplifies to $\hat u_i/\hat c_i$. This is a density heuristic for an indivisible, fixed-cardinality selection problem. Greedy density ranking need not maximize total value under the constraint. A marginal change in test accuracy cannot be inferred from either input.
+
+$\hat u_i=\hat p_i(1-\hat p_i)$ uses every currently available zero/one reward. Let $h_i$ be the median length of that prompt's observed completions, $n_i$ its count, and $b$ the median of $h_i$ across all original prompts. Length includes the first EOS. Set $\hat c_i=(n_i h_i+2b)/(n_i+2)$. Shrinkage has its greatest influence at the two-response probe. The cap bounds all observations and a positive minimum length keeps the denominator nonzero. With two observations the median is their average, so an outlier can still influence the first decision. At later rounds medians resist isolated extremes. Medians can underpredict mean token cost for right-skewed distributions. Record the forecast before sampling and compare against the next block's realized mean length.
+
+```text
+Admit the complete 8B-response update only if 8B × cap tokens remain.
+Start every prompt with an empty group.
+For each new-block size in [2, 4, 8, 16]:
+    For each active prompt reserve, generate, debit and append its new block.
+    Before the next round, compute variance and shrunken cost from this prefix.
+    Retain the half with the highest variance / cost, breaking ties by slot.
+Normalize rewards within each finished group and update on all original prompts.
+```
+
+An update costs $8B$ draws. Sorting costs $O(B\log B)$ across the geometrically shrinking active sets for the fixed four-round schedule. Computing medians and retaining outputs adds length processing and memory proportional to the sampled data. The hard ledger uses the response cap as a worst-case reservation. It may leave a terminal balance unused. All arms use the same admission rule.
+
+A shorter trajectory may enable more updates per token. It may also favor brevity, penalize genuinely valuable hard problems, or lose the opportunity to discover mixed outcomes among uniform prefixes. The selection rule is outcome-dependent and its estimates reuse the responses that determined survival. A high observed variance in a surviving group can reflect sampling noise. The policy changes after each update. A gain in logical tokens can disappear in wall time when batching pads to the longest completion or rounds serialize generation. The project tests this one substitution in the published schedule. Priority for the broader idea of compute-aware selection is unestablished.
