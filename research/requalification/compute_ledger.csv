@@ -1,0 +1,3 @@
+stage,source_commit,seed,hardware,optimizer_updates,training_tokens,optimization_token_exposure,diagnostic_tokens,terminal_evaluation_tokens,assignment_seconds,peak_allocated_bytes,balance_before,balance_after_observed
+base_cap,2f9635e,941,T4,0,0,0,14519,0,420.05,3436938240,122.62,122.52
+instruct_cap,01062ee,947,T4,0,0,0,11139,0,170.32,3287652352,122.52,122.52

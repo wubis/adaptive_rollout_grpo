@@ -6,6 +6,8 @@ The final project branch asks whether accounting for generation length inside VI
 
 On GSM8K, fixed-eight went from 11/16 to 11/16 at 1e-05 (46,270 training tokens) and 11/16 to 11/16 at 0.0001 (46,440 training tokens). Neither rate gained the registered two correct answers. The three-seed comparison stopped at its qualification gate, leaving held-out accuracy per token unresolved. In paired one-update checks, fixed-eight, VIGOR and CA-VIGOR spent 11,142, 10,942 and 11,852 training tokens respectively for 64 responses each. CA-VIGOR redirected the deepest expansion to a prompt with a shorter initial length forecast and spent 910 more tokens than VIGOR (+8.3%) on this batch. [Project report](deliverables/final_project_report.pdf) · [Paper summary](deliverables/vigor_paper_summary.pdf) · [Presentation with notes](deliverables/final_presentation.pptx) · [Reproduction](research/final_project/reproducibility.md) · [Compute ledger](research/final_project/compute_ledger.csv)
 
+The [long-form requalification study](research/requalification/README.md) contains the frozen cap experiments, original response IDs, verifier reviews, random-control replay and optimizer diagnostics. [Prospective protocol](research/requalification/protocol.md)
+
 ## Earlier experiments
 
 This project studies how to spend a fixed generation budget when post-training a language model on math problems with Group Relative Policy Optimization (GRPO). A **rollout** is one sampled answer to a prompt. The fixed-8 baseline samples eight answers per prompt, checks each final answer, and uses their relative rewards to update the model.
