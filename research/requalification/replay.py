@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from itertools import combinations
 from pathlib import Path
 from statistics import mean, pvariance
 
@@ -47,11 +48,31 @@ def analyze(root):
             kept = {}
             for name, cost in dict(vigor=[1] * 8, **estimators).items():
                 kept[name] = sorted(range(8), key=lambda i: (-v[i] / cost[i], i))[:4]
+            choices = list(combinations(range(8), 4))
+            best = max(sum(v[i] for i in selected) for selected in choices)
+            tied = [
+                selected for selected in choices if sum(v[i] for i in selected) == best
+            ]
+
+            def future_value(selected):
+                return mean(
+                    pvariance(r["reward"] for r in groups[i][2:]) for i in selected
+                )
+
+            def next_block_cost(selected):
+                return sum(sum(lengths[i][2:6]) for i in selected)
+
             batches.append(
                 dict(
                     rate=rate,
                     step=step,
                     kept=kept,
+                    random_cost=mean(next_block_cost(s) for s in choices),
+                    random_future_variance=mean(future_value(s) for s in choices),
+                    vigor_future_variance=future_value(kept["vigor"]),
+                    uniform_tie_future_variance=mean(future_value(s) for s in tied),
+                    uniform_tie_cost=mean(next_block_cost(s) for s in tied),
+                    optimal_probe_subsets=len(tied),
                     next_four_tokens={
                         k: sum(sum(lengths[i][2:6]) for i in selected)
                         for k, selected in kept.items()

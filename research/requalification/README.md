@@ -60,3 +60,34 @@ PYTHONPATH=/tmp/vigor-mathverify .venv/bin/python -m research.requalification.re
 ```
 
 Reweighting the same observed systems-check batch gives the deepest VIGOR group 12.5% of the equal-prompt objective mass, 46.9% under equal-response weighting and 44.5% under equal-token weighting. The corresponding CA values are 12.5%, 46.9% and 48.4%. Each row in [the reduction analysis](reduction.json) also contains the sum of absolute loss derivatives with respect to sampled log probabilities at unit importance ratios. These are objective sensitivities. Parameter-gradient alignment and generalization require additional evidence. All historical arms used equal-prompt weighting. Rebuild with `python -m research.requalification.reduction artifacts/final-vigor research/requalification/reduction.json`.
+
+## Instruction-tuned diagnostic
+
+On eight fresh GSM8K training questions, a boxed-answer chat prompt with Qwen2.5-Math-1.5B-Instruct revision `aafeb0fc6f22cbf0eaeed126eff8be45b0360a35` yielded the following paired-prefix measurements. The two model samples use different questions. Between-model differences combine checkpoint, prompt and question effects.
+
+| Cap | Sampled correct | Sampled capped | Sampled unparseable | Greedy correct | Mixed groups |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 256 | 14/32 | 20/32 | 18/32 | 5/8 | 3/8 |
+| 512 | 31/32 | 0/32 | 0/32 | 8/8 | 1/8 |
+| 1,024 | 31/32 | 0/32 | 0/32 | 8/8 | 1/8 |
+
+At 1,024 both first-box and default Math-Verify matched the separate reading for all 16 prespecified responses. All 16 semantic labels in that audit were positive, so specificity remains unvalidated by that sample. At 512 and 1,024, seven groups were uniformly correct and one was mixed. At 256 the parser frequently had no submitted answer yet. Choosing the short cap to create more mixed rewards would conflate finishing time with problem difficulty.
+
+Reproduce generation by adding `--instruct` after `frozen.py` in the Colab command with a fresh session name and log path. [Fresh response IDs and decoded prefixes](instruct.jsonl.gz) · [All cap metrics](instruct_caps.json) · [Per-response review](instruct_agreement.json)
+
+Enumerating all 70 possible first-round four-prompt survivor sets gives an exact random-control expectation on each archived bank. The 16 subsequent responses cost 2,767 tokens on average for random selection, 2,705 for the original VIGOR tie rule and 2,740 when averaging over tied VIGOR sets. The corresponding mean variance on independent draws 3–8 was 0.161, 0.153 and 0.151. These seven observed batches show no enrichment of the later variance proxy under the two-probe rule. They cannot establish a learning effect or resolve later rounds beyond the eight-response bank.
+
+## Harder training-subset run
+
+The registered difficulty amendment uses the reference calculator-operation count to select eight multi-step training questions, with answers withheld from the model. Build the transfer script from a clean commit. The staging helper packs only the research sources and fetches the pinned public training file inside Colab.
+
+```bash
+.venv/bin/python -m research.requalification.stage /tmp/overfit_remote.py
+.venv/bin/colab run --gpu T4 --keep --session vigor-overfit-repro --timeout 4750 /tmp/overfit_remote.py
+.venv/bin/colab download -s vigor-overfit-repro /content/overfit-evidence.zip /tmp/overfit-evidence.zip
+shasum -a 256 /tmp/overfit-evidence.zip
+.venv/bin/colab stop -s vigor-overfit-repro
+.venv/bin/colab usage
+```
+
+Compare the printed archive hash before releasing the assignment. Preserve the archive even on a screen stop or runtime error. On an existing CUDA installation use `python -m research.requalification.overfit train.jsonl out --cap 1024 --hard`. The local runner preserves AdamW and RNG state at collection boundaries. To resume a verified boundary, restore its raw response prefix and checkpoint with the same source, package versions and device topology. Use fresh output directories for unsuccessful attempts with uncommitted generation. For the original run use commit 2119e55.

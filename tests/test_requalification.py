@@ -127,3 +127,19 @@ class FrozenBankTest(unittest.TestCase):
             keys = {r["key"] for r in bank}
             self.assertEqual(keys, {k for k, _, _ in train[:8]})
             self.assertFalse(keys.intersection(k for k, _, _ in valid))
+
+
+class QualificationTest(unittest.TestCase):
+    def test_question_level_pass1_and_pairing(self):
+        from research.requalification.qualification import qualify
+
+        steps = {
+            s: {i: [0, 0, 0, int(s > 0)] for i in range(64)}
+            for s in (0, 16, 32, 48, 64)
+        }
+        result = qualify(steps, resamples=100)
+        self.assertEqual(result["mean_gain"][64], 0.25)
+        self.assertTrue(result["qualifies"])
+        steps[48][65] = steps[48].pop(1)
+        with self.assertRaisesRegex(ValueError, "pairing"):
+            qualify(steps)

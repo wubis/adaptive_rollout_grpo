@@ -27,7 +27,7 @@ def plot(root):
         ylabel="Truncated responses (%)",
         xticks=[256, 512, 1024],
         ylim=(-3, 103),
-        title="GSM8K free-form generation",
+        title="Base-model free-form generation",
     )
     axes[0].legend(frameon=False)
     records = replay["prompts"]
