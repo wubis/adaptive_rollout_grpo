@@ -1,5 +1,8 @@
 # Adaptive Rollout Budgeting for GRPO
 
+The revised long-form fixed-eight learner improved on eight repeated multi-step questions from 45/64 to 57/64. After 64 updates on 256 fresh training questions, hard-panel sampled accuracy moved from 230/256 to 234/256. The paired 95% interval spanned zero, so the registered comparative trial stopped before adaptive-arm training. [Results, response banks and compute](research/requalification/README.md)
+
+
 ## Cost-aware progressive rollout allocation for GRPO
 
 The final project branch asks whether accounting for generation length inside VIGOR improves held-out mathematical accuracy per generated training token. The three arms share one learner on GSM8K. Fixed-eight samples uniformly, VIGOR refines the high-variance half of each active set, and CA-VIGOR ranks by variance per predicted token. The four-round schedule follows the COLM 2026 paper. The T4 LoRA setup and explicit numerical submission adapt its training recipe. [Theory](research/final_project/vigor_theory.md) · [Cost model](research/final_project/cost_aware_vigor.md) · [Registration](research/final_project/preregistration.md)

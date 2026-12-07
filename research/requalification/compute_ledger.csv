@@ -6,3 +6,11 @@ unfiltered_qualification_first_two_collections,27f472f,959,T4,8,107961,215922,0,
 interrupted_transfer_after_boundary_02,27f472f,959,T4,0,0,0,0,0,47.15,,119.74,119.63,262144,No result archive; training tokens from the failed attempt are unverified. Bound is the entire requested segment.
 lost_hard_panel_assignment,18e0163,959,T4,0,0,0,0,0,1293.0,,119.63,119.19,327680,Provider removed assignment during initialization evaluation. Approximate seconds to zero-assignment receipt.
 hard_panel_streamed_initialization,4770c9d,959,T4,0,0,0,0,127892,1685.57,6707842048,119.19,118.67,0,Input and response identities verified for all 320 completions. Balance observed before the next assignment.
+hard_qualification_boundary_04,50527a1,959,T4,8,102094,204188,0,0,2181.17,13772743680,118.67,117.92,0,"Includes startup, transfer and release. Parent usage excluded."
+hard_qualification_boundary_05,50527a1,959,T4,4,53866,107732,0,129011,2832.11,13687541248,117.92,116.99,0,"Includes startup, transfer and release. Parent usage excluded."
+hard_qualification_boundary_08,50527a1,959,T4,12,159853,319706,0,0,3011.79,13624550912,116.99,115.97,0,"Includes startup, transfer and release. Parent usage excluded."
+hard_qualification_boundary_09,50527a1,959,T4,4,54393,108786,0,131097,1278.42,12697921536,115.97,114.62,0,"Includes startup, transfer and release. Parent usage excluded. Remote stream lost; archive verified from manifest, CRCs and parent prefixes."
+hard_qualification_boundary_12,50527a1,959,T4,12,167115,334230,0,0,3562.59,13728318976,114.62,113.38,0,"Includes startup, transfer and release. Parent usage excluded."
+hard_qualification_boundary_13,50527a1,959,T4,4,52733,105466,0,129485,2832.35,13735796736,113.38,112.48,0,"Includes startup, transfer and release. Parent usage excluded."
+hard_qualification_boundary_16,50527a1,959,T4,12,157295,314590,0,0,3400.3,13895762944,112.48,111.22,0,"Includes startup, transfer and release. Parent usage excluded."
+hard_qualification_boundary_17,50527a1,959,T4,0,0,0,0,129549,1824.91,,111.22,110.59,0,"Includes startup, transfer and release. Parent usage excluded."
