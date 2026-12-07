@@ -1,0 +1,58 @@
+{
+  "invalid-smoke": {
+    "archive_sha256": "f4a9bfab510ba53afe61bef9460fa2d5da041d6ffea4ffa82c4a170a0b295c45",
+    "raw_sha256": "d1befac402f5038558f88aaad123f8a833c5c7b9610c17a72b0dfaad0f2c24b1",
+    "saved_training_tokens": 1302,
+    "evaluation_tokens": 836,
+    "saved_training_responses": 6,
+    "evaluation_responses": 4,
+    "pending_token_upper_bound": 512
+  },
+  "invalid-smoke2": {
+    "archive_sha256": "fe68a8382667845276bfe5275d0b5d85b89c0e712abbc1433af634a755abd4e2",
+    "raw_sha256": "592e00778802751b5ea0c3af9b24cfa7ecdbc190b451ad3f3f309f614d3728da",
+    "saved_training_tokens": 2936,
+    "evaluation_tokens": 836,
+    "saved_training_responses": 14,
+    "evaluation_responses": 4,
+    "pending_token_upper_bound": 512
+  },
+  "q815": {
+    "archive_sha256": "d9b9f58a61284d4d2a57a8b4e2468214c1a5fddef07659abb63afcfdfb5b85a0",
+    "raw_sha256": "22105cddba31ce023db2ec5725f9f80ad648931ffeb523d3b49375061f7d1141",
+    "checkpoint_sha256": "1ba8e4753c4eb082e29117cbe1c6182978e00f56c37d4e489ea827022c328114",
+    "source_zip_sha256": "8e081ab21cba20db346c739b8895d694c2f7fe4cb192110cecb51839fde2d8e0",
+    "scorer_commit": "e6f0bdc",
+    "metrics": {
+      "step": 1,
+      "generated": 12869,
+      "sizes": [
+        30,
+        14,
+        6,
+        2,
+        6,
+        2,
+        2,
+        2
+      ],
+      "seconds": 337.139343297,
+      "peak_bytes": 6939731968,
+      "max_logprob_error": 6.008148193359375e-05,
+      "mixed_groups": 4,
+      "loss": -8.614733815193176e-09,
+      "loss_tokens": 12869,
+      "clipped_tokens": 0,
+      "gradient_norm": 0.012144862674176693,
+      "optimizer_steps": 1,
+      "optimized_tokens": 12869,
+      "clipping_fraction": 0.0,
+      "parameter_probe": "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight",
+      "parameter_abs_change": 9.999854228226468e-06,
+      "update_seconds": 52.732263243000034,
+      "correct": 2,
+      "total": 4,
+      "evaluation_tokens": 836
+    }
+  }
+}
