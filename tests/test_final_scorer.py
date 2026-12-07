@@ -22,3 +22,8 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual(reward("x = 8 times two.", "8"), 0)
         self.assertEqual(reward("No answer.\nProblem: another exercise\n" + r"\boxed{8}", "8"), 0)
         self.assertEqual(reward("Final answer is 8.", "8"), 1)
+
+    def test_new_unmarked_problem_and_prose(self):
+        self.assertEqual(reward("She will have 160 - 140 = 20 quarters left.\n\nTim has coins. How many of each?\n18 nickels", "20", True), 1)
+        self.assertEqual(reward("So, the second person read on average 180 pages each day of break.\n\nProblem: A new question", "180", True), 1)
+        self.assertEqual(reward("Therefore, there are 3 or 5 animals.", "5"), 0)

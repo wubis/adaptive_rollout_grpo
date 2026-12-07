@@ -23,6 +23,11 @@ def numeric(text):
 
 def extract(response, truncated=False):
     boundary = re.search(r"(?im)^\s*(?:problem|question|exercise)\s*:", response)
+    # Base models sometimes start a new word problem without a heading.
+    # Only a new paragraph posing its own question can end the solution here.
+    prompt_switch = re.search(r"\n[ \t]*\n(?=[^\n]{8,600}\?)(?!\s*(?:so|therefore|how do we|what do we)\b)", response, re.I)
+    if prompt_switch and (boundary is None or prompt_switch.start() < boundary.start()):
+        boundary = prompt_switch
     if boundary:
         response = response[:boundary.start()]
         truncated = False
@@ -37,6 +42,14 @@ def extract(response, truncated=False):
         match = re.search(rf"=\s*({NUMBER})\s*(?:[A-Za-z]+(?: [A-Za-z]+){{0,8}})?[.!]?$", tail)
         if match and not re.search(r"\b(?:or|if|unless|minus|plus|times|divided)\b", match[0], re.I):
             return numeric(match[1])
+        # A conclusion may repeat the requested scalar in prose after an equation.
+        # Require exactly one numerical candidate and a conclusion cue.
+        conclusion = re.search(r"(?:^|[.!?]\s+|\n)\s*(?:so,|therefore,|thus,|hence,)\s*([^\n!?]+)[.!]\s*$", tail, re.I)
+        if conclusion:
+            sentence = conclusion[1]
+            values = re.findall(NUMBER, sentence)
+            if len(values) == 1 and not re.search(r"\b(?:if|or|about|at least|at most)\b", sentence, re.I):
+                return numeric(values[0])
         return None
     last = markers[-1]
     tail = response[last.end():]

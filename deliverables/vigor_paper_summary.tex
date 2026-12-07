@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\pagestyle{fancy}\fancyhf{}\lhead{Reinforcement learning seminar}\rhead{Jiang, Liu \& Mirzasoleiman}\cfoot{\thepage}
+\newcommand{\E}{\mathbb{E}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Learning as reasoning unfolds}\\[6pt]
+{\large A reading of variance-guided progressive rollout allocation}\\[8pt]
+Graduate reinforcement learning paper summary
+\end{center}
+\section*{1. Which samples enter a policy update?}
+A language model can produce several different solutions to the same problem. When correctness is verifiable, each solution supplies an outcome reward. Group Relative Policy Optimization (GRPO) uses differences among solutions to the same prompt as a baseline. The group is therefore also a unit of experimental design. Spending eight draws on one problem has an opportunity cost: another problem might have yielded a more informative eighth draw. Jiang, Liu and Mirzasoleiman ask whether early responses can guide that choice within a single rollout batch~\cite{vigor}.
+
+Consider two questions answered under the same fixed policy. For one, practically every response is correct. For the other, the model alternates between a correct decomposition and a plausible arithmetic mistake. Centering rewards removes the constant signal on the first question. The second supplies both positive and negative advantages. The difficulty is that the learner sees finite samples. Two successes on the second question look identical to two successes on the first.
+
+VIGOR first buys a small sample for every prompt. It then purchases increasingly large blocks of responses for a shrinking subset of the original prompts. It uses the policy's own behavior on the current batch as its evidence. Every response remains available to training. This matters because a filter that generates a large pool before choosing examples must pay for the discarded part of the pool too.
+
+\subsection*{Three distinct notions of efficiency}
+A rollout is one completed or capped sequence. A generated token is one decoding action, with a potentially large number of actions per rollout. Wall time also includes batching, waiting for long sequences, synchronization, scoring and optimization. The paper's allocation design directly controls the first quantity. Its empirical curves and timing measurements answer different questions. This distinction motivates the accompanying project's token-denominated endpoint.
+
+\subsection*{The reference experiment}
+The authors study math across four model configurations and coding with Qwen3-8B. The largest apparent savings arise from the number of rollouts needed to reach a particular performance level. Those savings are properties of a learning curve and its target. A best-checkpoint accuracy difference, in contrast, compares heights of curves. A method can improve one measure without improving the other.
+
+\newpage
+\section*{2. What can binary rewards tell us about a gradient?}
+For a prompt $x$, draw $G$ responses with rewards $r_j$. Define $\bar r=G^{-1}\sum_j r_j$ and $\sigma^2=G^{-1}\sum_j(r_j-\bar r)^2$. For a mixed group, let $A_j=(r_j-\bar r)/\sigma$. Uniform groups receive zero advantage. Implementations often add a small stabilizer to the denominator. Within a response, each token receives the same group-relative advantage.
+
+Write $\rho_{jt}$ for the likelihood ratio between the current and behavior policy on token $t$ of response $j$, conditional on its prefix. The clipped contribution to the objective is
+\[
+ \min\!\left(\rho_{jt} A_j,\; \operatorname{clip}(\rho_{jt},1-c,1+c) A_j\right),
+\]
+where $c$ is the clip width. At the behavior policy the ratio is one, but its derivative contains the score of the action. The sign of the advantage controls whether increasing that action's probability locally helps the objective. A separate KL penalty would add another source of gradient. The theorem treats a KL-free objective.
+
+\subsection*{Deriving the gradient envelope}
+Use $+1$ and $-1$ rewards and denote the observed success fraction by $p$. Then $\bar r=2p-1$, $\sigma=2\sqrt{p(1-p)}$, and for $0<p<1$ the two possible advantages satisfy
+\[
+ A_+=\sqrt{(1-p)/p},\qquad A_-=-\sqrt{p/(1-p)}.
+\]
+A single rare success has a large positive advantage, yet there are few such responses. Weighting by the observed proportions yields
+\[
+ p|A_+|+(1-p)|A_-|=2\sqrt{p(1-p)}=\sigma.
+\]
+If each likelihood-ratio gradient has norm at most $M$, the triangle inequality bounds the norm of the group gradient by $M\sigma$. Clipping can suppress contributions. Averaging over the tokens of a response preserves the bound when it holds at each token. Coding rewards as zero and one preserves standardized advantages at zero stabilizer and halves the numerical standard deviation; the bound in those units acquires a factor of two.
+
+\subsection*{What the inequality leaves open}
+A 50--50 group attains the largest envelope. Its realized gradient can still be small if positive and negative responses have similar score vectors. Gradients of different prompts can also conflict. A nonzero gradient can improve the sampled objective and reduce generalization. The theorem motivates a measurable proxy for allocation. Establishing that the proxy selects useful updates requires experiments.
+
+\newpage
+\section*{3. Progressive sampling with a conserved rollout count}
+At the beginning of an update, the policy and the original batch of $B$ prompts are fixed. The active subset initially contains all $B$ prompts. At round $i$, starting with $i=0$, the sampler generates $m_0\gamma^i$ additional responses per active prompt. It appends those responses to the same prompt's history. Between rounds the allocator computes the empirical reward variance of each active prompt's full history and retains the top fraction $\alpha$.
+
+A prompt that exits the active set can still contribute to the policy update through every response already collected. Final advantages use all rewards in each finished group. Computing the advantages of the probe separately would change the estimator: a uniform two-draw prefix may become informative after later draws reverse its apparent outcome.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Round & Active prompts & New draws each & New draws total & Survivor depth\\
+\midrule
+1 & 8 & 2 & 16 & 2\\
+2 & 4 & 4 & 16 & 6\\
+3 & 2 & 8 & 16 & 14\\
+4 & 1 & 16 & 16 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+This eight-prompt example uses the paper's default ratios. Terminal depths have multiplicities $4,2,1,1$ at depths $2,6,14,30$. Their weighted sum is 64 responses. Fixed-eight spends the same 64 responses. Its policy receives eight equally sized groups.
+
+In general, ignoring integer rounding, the total number of responses across $T$ rounds is
+\[
+ Bm_0\sum_{i=0}^{T-1}(\alpha\gamma)^i.
+\]
+Setting $\alpha\gamma=1$ gives each round an equal share. Changing $T$ without adjusting $m_0$ changes the total budget. The default uses $m_0=2$, $T=4$, $\alpha=1/2$ and $\gamma=2$. Implementation parity requires interpreting the multiplicative schedule as the number of \emph{new} draws. Doubling cumulative depth produces a different experiment.
+
+\subsection*{Statistical cost of early decisions}
+Under independent Bernoulli trials with true success probability $q$, two probes appear uniform with probability $q^2+(1-q)^2$. Even at $q=1/2$ this is one half. Numerous first-round ties are therefore expected. Later rounds improve estimates only on surviving prompts. A deterministic tie rule can favor early batch positions, making a shuffled and paired prompt order important. A loss averaged over all responses would also assign more weight to deeper groups than a loss averaged first within prompts. These details influence the interpretation of any small-scale implementation.
+
+\newpage
+\section*{4. A timescale model and its assumptions}
+Let $u$ denote the underlying reward variance of a prompt. Suppose variance has a Pareto upper tail above $u_{\min}>0$, with shape parameter $k>1$. The survival function is $(u_{\min}/z)^k$ for $z\ge u_{\min}$. If round $i$ retains the population's highest $\alpha^i$ fraction, its cutoff must satisfy
+\[
+ u_i=u_{\min}\alpha^{-i/k}.
+\]
+For this Pareto model, the conditional mean above a cutoff is proportional to that cutoff. Thus the top subset's mean exceeds the original population mean by a factor $\alpha^{-i/k}$. This argument effectively assumes that survival follows the true variance ranking, while Algorithm 1 ranks finite observations.
+
+The share of all rollouts spent in round $i$ is proportional to $(\alpha\gamma)^i$. Averaging the round-specific amplification by these shares gives
+\[
+ \eta=\frac{\sum_{i=0}^{T-1}(\alpha\gamma)^i\alpha^{-i/k}}
+                 {\sum_{i=0}^{T-1}(\alpha\gamma)^i}.
+\]
+For uniform allocation, every prompt is weighted equally by its number of draws. Progressive allocation changes this rollout-weighted variance even when the total rollout budget is conserved.
+
+\subsection*{From amplification to characteristic time}
+The paper draws on an optimization hitting-time lower bound with inverse cube-root dependence on expected reward variance. It models a characteristic time as $C(\E u)^{-1/3}$, holding the other optimization factors in $C$ fixed. Under $\alpha\gamma=1$ the resulting ratio is
+\[
+ \frac{\tau_{\rm GRPO}}{\tau_{\rm VIGOR}}
+ =\left(\frac{1}{T}\sum_{i=0}^{T-1}\alpha^{-i/k}\right)^{1/3}.
+\]
+This ratio equals one for one round and grows with refinement under the model. A heavier tail increases the ideal concentration benefit. Real binary reward variance is bounded, so an unbounded Pareto density can only approximate a portion of its distribution. Moreover, a comparison of lower-bound scales alone cannot determine the ratio of two observed hitting times. Changes in policy, response length, optimizer state and ranking error all matter.
+
+\subsection*{A missing denominator}
+The variance sum counts a long rollout and a short rollout equally. If a candidate block has $m$ draws and estimated mean length $c_i$, its expected token cost is $mc_i$. Comparing $m u_i$ to that cost produces the density $u_i/c_i$. This is the course project's heuristic. An optimal density policy or test-accuracy guarantee would require additional assumptions about marginal utility, integer block choices, prediction errors and the way gradients combine. Neither VIGOR theorem establishes those assumptions.
+
+\newpage
+\section*{5. Empirical evidence and scope}
+On the six-benchmark math average in Table 1 of the paper, VIGOR reaches 30.1 versus 29.5 for fixed GRPO on Qwen2.5-1.5B and 37.9 versus 36.6 on Qwen2.5-3B. These are best-checkpoint aggregates; results vary by benchmark. Figure 1 reports up to a 2.3-fold reduction in math rollouts to a target. On coding, the authors report reaching GRPO's final full-pass rate with 1.49-fold fewer rollouts and a 3.4-point increase in average test-pass rate. Full-pass and average test-pass rates answer different questions about a generated program~\cite{vigor}.
+
+The published math runs use a verl training pipeline and vLLM generation. The Qwen response cap is 2,560 tokens, with larger batches and substantially more hardware than the accompanying course experiment. Model identity also matters: the paper's math table labels the 1.5B model Qwen2.5-1.5B, whereas the course project uses the Math variant. A smaller-scale experiment can reproduce the allocation decision rule while testing it in a different learning regime.
+
+\subsection*{What changes relative to nearby methods?}
+DAPO's dynamic sampling generates groups and filters prompts whose rewards are uniform~\cite{dapo}. VIGOR commits some budget to all initial prompts and reallocates more draws within that batch. VIP predicts success rates using past observations, then allocates counts under a gradient-variance proxy~\cite{vip}. VIGOR observes fresh prefixes at the current policy. CoBA-RL defines a saturating value with a capability-dependent preference over difficulty~\cite{coba}. The construction of this value differs from using current empirical reward dispersion. These distinctions determine which data can influence the decision and which generated responses incur cost before a prompt can be selected.
+
+\subsection*{Interpretation}
+VIGOR makes the choice of group size part of each policy update. The gradient envelope gives a reason to collect more evidence where rewards differ. The Pareto model explains how a progressive schedule could amplify a rollout-weighted proxy. The strongest test of transfer to a new workload is therefore empirical: keep the objective and learner fixed, record every generated token, and measure held-out accuracy at shared budgets. A result on a one-token control cannot establish the behavior of this mechanism for variable-length reasoning.
+
+\begin{thebibliography}{9}\small
+\bibitem{vigor} H. Jiang, H. Liu and B. Mirzasoleiman. \emph{Learning as Reasoning Unfolds}. COLM, 2026. \href{https://arxiv.org/abs/2607.22002}{Paper and appendices}.
+\bibitem{vip} H. T. Nguyen et al. \emph{Adaptive Rollout Allocation for Online Reinforcement Learning with Verifiable Rewards}. ICLR, 2026. \href{https://arxiv.org/abs/2602.01601}{Primary source}.
+\bibitem{dapo} Q. Yu et al. \emph{DAPO: An Open-Source LLM Reinforcement Learning System at Scale}. 2025. \href{https://arxiv.org/abs/2503.14476}{Primary source}.
+\bibitem{coba} Z. Yao et al. \emph{CoBA-RL: Capability-Oriented Budget Allocation for Reinforcement Learning in LLMs}. 2026. \href{https://arxiv.org/abs/2602.03048}{Primary source}.
+\end{thebibliography}
+\end{document}

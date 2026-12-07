@@ -1,0 +1,47 @@
+# Reproducing the GSM8K qualification
+
+Use the integration branch and a Python 3.12 environment with the repository requirements. The Colab job uses the runtime's native CUDA PyTorch build and pins Transformers and PEFT in colab_setup.py. Local CPU tests use the repository virtual environment. A clean checkout requires the following public input. The source license is MIT. The model download pins the exact Qwen safetensors and tokenizer revision.
+
+```bash
+mkdir -p artifacts/final-vigor
+curl -fL https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl -o artifacts/final-vigor/train.jsonl
+.venv/bin/python -B -m unittest discover -s tests
+```
+
+The split constructor verifies SHA-256 before splitting. The original training file supplies 7,473 unique questions, of which 64 are reserved for validation. The first four validation questions are engineering examples seen during scorer qualification. The official test file stays outside the pilot. Model pretraining contamination is unknown. [Dataset and license](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c)
+
+## Single GPU
+
+The following reproduces the seed-815 engineering trajectory from this checkout on a CUDA machine. Each update saves adapter weights, optimizer state, CPU/CUDA RNG state, token ledger and a hash of the raw response prefix. Re-running the same command resumes from the last verified boundary. The trainer refuses a ledger or raw prefix that advanced after a checkpoint. Preserve such attempts separately and charge their cost. Rerunning in a fresh directory creates a distinct trajectory.
+
+```bash
+python -m research.final_project.train artifacts/final-vigor/train.jsonl artifacts/final-vigor/reproduction --arm vigor --seed 815 --lr 0.00001 --steps 1 --budget 16384 --validation 4
+python -m research.final_project.results_analysis artifacts/final-vigor/reproduction
+```
+
+To reproduce via the authenticated Colab CLI, start the bounded supervisor in one terminal and run the remaining commands in another after its active.json appears. The supervisor checks for existing assignments and balances before reserving a T4. Its conservative ceiling is 2.5 existing units per assignment and 1.5 hours. The token upper bound for the smoke is 16,384 training plus 2,048 evaluation. A four-step fixed-eight pilot has at most 65,536 training and 20,480 evaluation tokens. Full comparison has up to 1,179,648 training tokens across nine runs, plus evaluation. Estimate time from measured complete-update timings before allocating additional assignments.
+
+```bash
+.venv/bin/python -m scripts.dev016_lease .venv/bin/colab reproduce-vigor artifacts/final-vigor/repro-lease
+```
+
+```bash
+.venv/bin/python scripts/colab_control.py exec --session reproduce-vigor --file research/final_project/colab_setup.py --receipt artifacts/final-vigor/repro-setup.json --idle-timeout 420
+.venv/bin/python -m research.final_project.colab_stage artifacts/final-vigor/train.jsonl artifacts/final-vigor/repro815 vigor 815 0.00001 1 4 16384
+.venv/bin/colab upload -s reproduce-vigor artifacts/final-vigor/repro815/source.zip /content/repro815.zip
+.venv/bin/python scripts/colab_control.py exec --session reproduce-vigor --file artifacts/final-vigor/repro815/launch.py --receipt artifacts/final-vigor/repro815/launch.json
+.venv/bin/colab ls -s reproduce-vigor /content/repro815/run
+```
+
+After the final checkpoint and trajectory.json exist, preserve the archive, compare the digest printed by archive.py with the local digest, and reconcile the downloaded records. Use the release file to close the lease, then check released.json and account usage.
+
+```bash
+.venv/bin/python scripts/colab_control.py exec --session reproduce-vigor --file artifacts/final-vigor/repro815/archive.py --receipt artifacts/final-vigor/repro815/archive.json
+.venv/bin/colab download -s reproduce-vigor /content/repro815-result.zip artifacts/final-vigor/repro815/result.zip
+shasum -a 256 artifacts/final-vigor/repro815/result.zip
+unzip -q artifacts/final-vigor/repro815/result.zip -d artifacts/final-vigor/repro815/evidence
+.venv/bin/python -m research.final_project.results_analysis artifacts/final-vigor/repro815/evidence/run
+touch artifacts/final-vigor/repro-lease/release
+```
+
+Use a new output directory for each arm/rate. Full raw response text, sampled token IDs, billing logs and adapter archives are local in ignored artifacts. Only summaries, reproducible metadata and evidence hashes belong in the PR. Exact stochastic replay across different CUDA/PyTorch releases is unverified.

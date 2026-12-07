@@ -4,7 +4,7 @@ lora: {rank: 8, alpha: 16, dropout: 0, targets: [q_proj, v_proj]}
 optimizer: {name: AdamW, weight_decay: 0, clip_width: 0.2, kl_penalty: 0}
 sampling: {temperature: 1, top_p: 1, top_k: 0, response_cap: 256}
 dataset: {name: GSM8K, revision: 3101c7d5072418e28b9008a6636bde82a006892c, validation_size: 64}
-scorer_sha256: 08d8b909eb2e8814d7cea0b2ad1bf3ccf0c39a41f2de4e2b040840f52478661c
+scorer_sha256: c5e6aa4cb039421d76e9ed37beaaeb72da767b458fb8b8287424ae9bc1640853
 schedule: {batch_prompts: 8, initial_draws: 2, rounds: 4, selection_fraction: 0.5, expansion: 2}
 pilot: {seed: 821, rates: [0.00001, 0.0001], steps: 4, validation_size: 16}
 comparison: {seeds: [823, 827, 829], steps_max: 32, training_token_limit: 131072, budgets: [32768, 65536, 98304], test_questions: 128}
