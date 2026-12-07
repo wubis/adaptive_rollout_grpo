@@ -12,14 +12,20 @@ The split constructor verifies SHA-256 before splitting. The original training f
 
 ## Single GPU
 
-The following reproduces the seed-815 engineering trajectory from this checkout on a CUDA machine. Each update saves adapter weights, optimizer state, CPU/CUDA RNG state, token ledger and a hash of the raw response prefix. Re-running the same command resumes from the last verified boundary. The trainer refuses a ledger or raw prefix that advanced after a checkpoint. Preserve such attempts separately and charge their cost. Rerunning in a fresh directory creates a distinct trajectory.
+The following reproduces the seed-815 engineering trajectory using a checkout of e6f0bdc on a CUDA machine. Each update saves adapter weights, optimizer state, CPU/CUDA RNG state, token ledger and a hash of the raw response prefix. Re-running the same command resumes from the last verified boundary. The trainer refuses a ledger or raw prefix that advanced after a checkpoint. Preserve such attempts separately and charge their cost. Rerunning in a fresh directory creates a distinct trajectory.
 
 ```bash
-python -m research.final_project.train artifacts/final-vigor/train.jsonl artifacts/final-vigor/reproduction --arm vigor --seed 815 --lr 0.00001 --steps 1 --budget 16384 --validation 4
-python -m research.final_project.results_analysis artifacts/final-vigor/reproduction
+git archive --format=tar -o /tmp/vigor-smoke-source.tar e6f0bdc
+mkdir -p /tmp/vigor-smoke-source
+tar -xf /tmp/vigor-smoke-source.tar -C /tmp/vigor-smoke-source
+project_root=$PWD
+cd /tmp/vigor-smoke-source
+"$project_root/.venv/bin/python" -m research.final_project.train "$project_root/artifacts/final-vigor/train.jsonl" "$project_root/artifacts/final-vigor/reproduction" --arm vigor --seed 815 --lr 0.00001 --steps 1 --budget 16384 --validation 4
+cd "$project_root"
+.venv/bin/python -m research.final_project.results_analysis artifacts/final-vigor/reproduction
 ```
 
-To reproduce via the authenticated Colab CLI, start the bounded supervisor in one terminal and run the remaining commands in another after its active.json appears. The supervisor checks for existing assignments and balances before reserving a T4. Its conservative ceiling is 2.5 existing units per assignment and 1.5 hours. The token upper bound for the smoke is 16,384 training plus 2,048 evaluation. A four-step fixed-eight pilot has at most 65,536 training and 20,480 evaluation tokens. Full comparison has up to 1,179,648 training tokens across nine runs, plus evaluation. Estimate time from measured complete-update timings before allocating additional assignments.
+To run the current explicit-answer-field protocol via the authenticated Colab CLI, start the bounded supervisor in one terminal and run the remaining commands in another after its active.json appears. The supervisor checks for existing assignments and balances before reserving a T4. Its conservative ceiling is 2.5 existing units per assignment and 1.5 hours. The token upper bound for the smoke is 16,384 training plus 2,048 evaluation. A four-step fixed-eight pilot has at most 65,536 training and 20,480 evaluation tokens. Full comparison has up to 1,179,648 training tokens across nine runs, plus evaluation. Estimate time from measured complete-update timings before allocating additional assignments.
 
 ```bash
 .venv/bin/python -m scripts.dev016_lease .venv/bin/colab reproduce-vigor artifacts/final-vigor/repro-lease
@@ -47,3 +53,22 @@ touch artifacts/final-vigor/repro-lease/release
 Use a new output directory for each arm/rate. Full raw response text, sampled token IDs, billing logs and adapter archives are local in ignored artifacts. Only summaries, reproducible metadata and evidence hashes belong in the PR. Exact stochastic replay across different CUDA/PyTorch releases is unverified.
 
 The exact seed-815 qualification source is in commit e6f0bdc and its transferred source.zip. The pilot path subsequently batches four greedy validation prompts and measures the post-update empirical behavior-to-current KL diagnostic on saved response tokens using exp(log-ratio) − 1 − log-ratio. It incurs a teacher-forced forward pass with zero additional generated tokens. Use the archived source for exact smoke replay. All pilot arms use the same revised learner.
+
+## Registered fixed-eight learning-rate screen
+
+At the final project revision, fetch the pinned data as above. Start one supervised T4, run colab_setup.py, and build both stage bundles below. The screen supervisor starts with one update per remote process, verifies and downloads each checkpoint and restarts from that exact boundary. It compares the generated token count to the loss token count and recomputes scores and hashes independently of the trainer. Use a fresh lease and root for reproduction. The following assumes the first low-rate bundle has been uploaded, as shown in the earlier Colab example.
+
+```bash
+.venv/bin/python -m research.final_project.colab_stage artifacts/final-vigor/train.jsonl artifacts/screen-repro/field-low fixed8 821 0.00001 1 16 65536
+.venv/bin/python -m research.final_project.colab_stage artifacts/final-vigor/train.jsonl artifacts/screen-repro/field-high fixed8 821 0.0001 1 16 65536
+.venv/bin/colab upload -s reproduce-vigor artifacts/screen-repro/field-low/source.zip /content/field-low.zip
+.venv/bin/python -m research.final_project.screen reproduce-vigor artifacts/screen-repro artifacts/final-vigor/repro-lease
+touch artifacts/final-vigor/repro-lease/release
+```
+
+The per-trajectory ablation and the engineering plot rebuild from downloaded evidence. Plotting requires Matplotlib.
+
+```bash
+python -m research.final_project.plot_qualification artifacts/final-vigor/q815/evidence/run/responses.jsonl research/final_project/qualification.png
+python -m research.final_project.pilot_replay artifacts/final-vigor/field-low/boundary-4/run/responses.jsonl
+```
