@@ -33,3 +33,26 @@ class MultiPassTest(unittest.TestCase):
         self.assertGreater(model.weight[0].item(),model.weight[1].item())
         self.assertEqual(report["updates"][0]["clipping_fraction"],0.)
         self.assertGreater(report["updates"][1]["clipping_fraction"],0.)
+
+
+class AllocationTest(unittest.TestCase):
+    def test_random_progressive_conserves_depth_and_pairs_probe_blocks(self):
+        from methods.vigor import collect_update
+        from methods.allocation_bridge import ObservedBlock
+
+        def run(arm, seed, flip=False):
+            ledger = SimpleNamespace(admit_update=lambda *a: None,reserve=lambda *a: None,settle=lambda *a: None)
+            def collect(slot, t, offset, count):
+                self.assertEqual(count,2)
+                first = (0,2,6,14)[t]+offset
+                ids = [(slot,first+i) for i in range(count)]
+                return ObservedBlock(slot,ids,[int(flip),int(slot%2==0)],[1]*count)
+            return collect_update(arm,16,2,ledger,collect,lambda row: None,
+                                  selection_seed=seed,paired_blocks=True)
+        fixed = run("fixed8",5)
+        random = run("random_progressive",5)
+        self.assertEqual(sorted(len(g) for _,g,_ in random),[2]*8+[6]*4+[14]*2+[30]*2)
+        for (_,uniform,_),(_,adaptive,_) in zip(fixed,random):
+            self.assertEqual(uniform[:2],adaptive[:2])
+        self.assertEqual([g for _,g,_ in random],[g for _,g,_ in run("random_progressive",5,True)])
+        self.assertNotEqual([g for _,g,_ in random],[g for _,g,_ in run("random_progressive",7)])
