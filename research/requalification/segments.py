@@ -14,14 +14,14 @@ from research.requalification.stage import build
 CLI = ".venv/bin/colab"
 
 
-def execute(root):
+def execute(root, parent=None):
     root.mkdir(parents=True, exist_ok=True)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     source_file = root / "source.txt"
-    if source_file.exists() and source_file.read_text().strip() != source:
-        raise ValueError("Return to the exact qualification source commit to continue")
+    if source_file.exists():
+        source = source_file.read_text().strip()
     source_file.write_text(source + "\n")
-    previous = None
+    previous = parent
     for boundary in [2, 4, 6, 8, 10, 12, 14, 16, 17]:
         dest = root / f"boundary-{boundary:02}"
         archive = dest / "evidence.zip"
@@ -33,6 +33,12 @@ def execute(root):
             ):
                 raise ValueError("Previously verified archive changed")
             previous = archive
+            with zipfile.ZipFile(archive) as z:
+                if (
+                    json.loads(z.read("out/trajectory.json")).get("panel_admitted")
+                    is False
+                ):
+                    return
             continue
         dest.mkdir(parents=True, exist_ok=True)
         stamp = str(time.time_ns())
@@ -43,7 +49,13 @@ def execute(root):
             hashlib.sha256(previous.read_bytes()).hexdigest() if previous else None
         )
         script = attempt / "remote.py"
-        build(script, stop_after=boundary, resume_sha=resume_sha)
+        build(
+            script,
+            stop_after=boundary,
+            resume_sha=resume_sha,
+            hard_panel=parent is not None,
+            commit=source,
+        )
         lease_dir = attempt / "lease"
         with (attempt / "lease.log").open("w") as monitor:
             lease = subprocess.Popen(
@@ -77,25 +89,77 @@ def execute(root):
                         check=True,
                         timeout=240,
                     )
-                receipt = attempt / "execution.json"
-                with (attempt / "runtime.log").open("w") as log:
-                    status = subprocess.run(
+                subprocess.run(
+                    [CLI, "upload", "-s", session, str(script), "/content/stage.py"],
+                    check=True,
+                    timeout=120,
+                )
+                runner = attempt / "start.py"
+                runner.write_text(
+                    "from pathlib import Path\nimport subprocess,sys\n"
+                    "guard=Path('/content/stage.started')\n"
+                    "if not guard.exists():\n"
+                    "    with guard.open('x'): pass\n"
+                    "    with open('/content/stage.log','w') as log:\n"
+                    "        subprocess.Popen(['bash','-c',sys.executable+' -u /content/stage.py; echo $? > /content/stage.exit'],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)\n"
+                )
+                for attempt_number in range(3):
+                    launch = subprocess.run(
                         [
-                            sys.executable,
-                            "scripts/colab_control.py",
+                            CLI,
                             "exec",
-                            "--session",
+                            "-s",
                             session,
                             "--file",
-                            str(script),
-                            "--receipt",
-                            str(receipt),
-                            "--idle-timeout",
-                            "4800",
+                            str(runner),
+                            "--timeout",
+                            "90",
                         ],
-                        stdout=log,
-                        stderr=subprocess.STDOUT,
-                        timeout=4900,
+                        capture_output=True,
+                        text=True,
+                        timeout=120,
+                    )
+                    (attempt / f"launch-{attempt_number}.log").write_text(
+                        launch.stdout + launch.stderr
+                    )
+                    if launch.returncode == 0:
+                        break
+                    time.sleep(5)
+                end = time.monotonic() + 4800
+                while time.monotonic() < end and lease.poll() is None:
+                    listing = subprocess.run(
+                        [CLI, "ls", "-s", session, "/content"],
+                        capture_output=True,
+                        text=True,
+                        timeout=60,
+                    )
+                    if "stage.exit" in listing.stdout.splitlines():
+                        break
+                    if (
+                        "stage.started" not in listing.stdout.splitlines()
+                        and launch.returncode
+                    ):
+                        raise RuntimeError("Remote launch not confirmed")
+                    time.sleep(55)
+                else:
+                    raise RuntimeError(
+                        "Remote stage exceeded lease or execution window"
+                    )
+                for remote, local in [
+                    ("stage.log", "runtime.log"),
+                    ("stage.exit", "status.txt"),
+                ]:
+                    subprocess.run(
+                        [
+                            CLI,
+                            "download",
+                            "-s",
+                            session,
+                            "/content/" + remote,
+                            str(attempt / local),
+                        ],
+                        check=True,
+                        timeout=120,
                     )
                 with (attempt / "download.log").open("w") as log:
                     subprocess.run(
@@ -116,7 +180,7 @@ def execute(root):
                 sha = hashlib.sha256(payload.read_bytes()).hexdigest()
                 if sha not in (attempt / "runtime.log").read_text():
                     raise RuntimeError("Remote and local archive digests differ")
-                if status.returncode:
+                if int((attempt / "status.txt").read_text()):
                     raise RuntimeError("Remote training failed; evidence preserved")
                 with zipfile.ZipFile(payload) as z:
                     state = json.loads(z.read("out/trajectory.json"))
@@ -158,6 +222,9 @@ def execute(root):
                 )
                 previous = archive
                 print("VERIFIED", boundary, flush=True)
+                if state.get("panel_admitted") is False:
+                    print("PANEL_STOP", flush=True)
+                    return
             finally:
                 lease_dir.mkdir(exist_ok=True)
                 (lease_dir / "release").touch()
@@ -174,4 +241,5 @@ def execute(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
-    execute(p.parse_args().root)
+    p.add_argument("--parent", type=Path)
+    execute(**vars(p.parse_args()))

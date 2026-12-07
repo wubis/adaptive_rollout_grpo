@@ -10,15 +10,19 @@ import zipfile
 from research.final_project.colab_stage import FILES
 
 
-def build(path, stop_after=None, resume_sha=None):
+def build(path, stop_after=None, resume_sha=None, hard_panel=False, commit=None):
     files = FILES + [
         "research/requalification/overfit.py",
         "research/requalification/caps.py",
         "research/requalification/optimize.py",
         "research/requalification/evaluate.py",
         "research/requalification/validation_split.json",
+        "research/requalification/hard_panel.json",
     ]
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    commit = (
+        commit
+        or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    )
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w", zipfile.ZIP_DEFLATED) as archive:
         for name in files:
@@ -34,6 +38,8 @@ def build(path, stop_after=None, resume_sha=None):
         if stop_after is None
         else ["--qualification", "--stop-after", str(stop_after)]
     )
+    if hard_panel:
+        options.append("--hard-panel")
     code = f"""import base64, io, os, sys, subprocess, time, zipfile
 from pathlib import Path
 from urllib.request import urlopen

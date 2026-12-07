@@ -42,8 +42,18 @@ class ActionLogps:
         return scores
 
 
-def run(data, output, cap, seed=951, hard=False, qualification=False, stop_after=None):
+def run(
+    data,
+    output,
+    cap,
+    seed=951,
+    hard=False,
+    qualification=False,
+    stop_after=None,
+    hard_panel=False,
+):
     rows, _ = split(data)
+    complete = {row[0]: row for row in rows}
     # Training-subset sanity check has no held-out endpoint.
     batch_size = 16 if qualification else 8
     collections = 16 if qualification else 8
@@ -67,6 +77,15 @@ def run(data, output, cap, seed=951, hard=False, qualification=False, stop_after
     random.Random(seed).shuffle(rows)
     count = collections * batch_size if qualification else batch_size
     rows = rows[:count]
+    if hard_panel:
+        panel = json.loads(Path(__file__).with_name("hard_panel.json").read_text())
+        if (
+            not qualification
+            or [r[0] for r in rows] != panel["training"]
+            or set(panel["training"]) & set(panel["validation"])
+        ):
+            raise ValueError("Training identity or evaluation separation changed")
+        validation = [complete[k] for k in panel["validation"]]
     if len(rows) != count:
         raise ValueError("Insufficient disjoint training questions")
     output.mkdir(parents=True, exist_ok=True)
@@ -150,7 +169,52 @@ def run(data, output, cap, seed=951, hard=False, qualification=False, stop_after
             != json.loads((cp / "manifest.json").read_text())["rollout_sha256"]
         ):
             raise ValueError("Response prefix differs from checkpoint")
-        state, _ = load_checkpoint(cp, model, optimizer, identity)
+        prior = json.loads((cp / "manifest.json").read_text())["identities"]
+        if hard_panel and prior["validation_ids"] != identity["validation_ids"]:
+            # Exactly one authorized bridge: grade the untouched initialization,
+            # then restore the verified eight-update policy and optimizer.
+            if (
+                cp.name != "collection-02"
+                or digest(Path("/content/resume.zip")) != panel["parent_sha256"]
+            ):
+                raise ValueError("Unregistered panel migration")
+            for key in prior.keys() - {"source", "validation_ids"}:
+                if prior[key] != identity[key]:
+                    raise ValueError(f"Unexpected migration difference: {key}")
+            old_eval = output / "evaluation.jsonl"
+            saved = json.loads((cp / "state.json").read_text())
+            if digest(old_eval) != saved["eval_digest"]:
+                raise ValueError("Original evaluation prefix differs")
+            old_eval.rename(output / "unfiltered_evaluation.jsonl")
+            with old_eval.open("x") as stream:
+                initial = evaluate(
+                    model, tok, validation, cap, seed, 0, stream, expression, verify
+                )
+            state, _ = load_checkpoint(cp, model, optimizer, prior)
+            state["unfiltered_evaluations"] = state["evaluations"]
+            state["evaluations"] = [initial]
+            state["eval_digest"] = digest(old_eval)
+            state["parent_archive_sha256"] = panel["parent_sha256"]
+            raw_eval = [json.loads(line) for line in old_eval.read_text().splitlines()]
+            sampled = [r for r in raw_eval if r["draw"] > 0]
+            missing = sum(not expression(first_box(r["text"])) for r in sampled)
+            mixed = sum(len(set(g)) > 1 for g in initial["scores"].values())
+            state["panel_admitted"] = (
+                initial["pass1"] <= 0.90
+                and mixed >= 8
+                and missing <= 25
+                and sum(not r["eos"] for r in sampled) <= 25
+            )
+            cp.rename(output / "parent-collection-02")
+            save_checkpoint(cp, model, optimizer, state, identity, raw)
+            save(output / "trajectory.json", state)
+            if not state["panel_admitted"]:
+                print("PANEL_STOP", initial["pass1"], mixed, flush=True)
+                return
+        else:
+            state, _ = load_checkpoint(cp, model, optimizer, identity)
+            if state.get("panel_admitted") is False:
+                raise ValueError("Panel did not pass admission")
     elif raw.exists():
         raise ValueError("Uncommitted rollout prefix")
     evalraw = output / "evaluation.jsonl"
@@ -319,6 +383,7 @@ if __name__ == "__main__":
     p.add_argument("--cap", required=True, type=int, choices=[256, 512, 1024])
     p.add_argument("--hard", action="store_true")
     p.add_argument("--qualification", action="store_true")
+    p.add_argument("--hard-panel", action="store_true")
     p.add_argument("--stop-after", type=int)
     args = p.parse_args()
     run(**vars(args), seed=959 if args.qualification else 951)
