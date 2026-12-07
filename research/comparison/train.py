@@ -11,9 +11,19 @@ import torch
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
+from memory_checkpointing import enable
 from methods.allocation_bridge import ObservedBlock
 from methods.vigor import collect_update
-from research.comparison.task import DATA, GSM, MODEL, MODEL_REV, REV, grade, population
+from research.comparison.task import (
+    DATA,
+    GSM,
+    MODEL,
+    MODEL_REV,
+    REV,
+    grade,
+    grade_gsm,
+    population,
+)
 from research.final_project.train import Ledger
 from research.requalification.evaluate import chat, evaluate
 from research.requalification.optimize import optimize_collection
@@ -35,6 +45,7 @@ def response_logps(model, prompt, draw):
 
 def run(args):
     rows = population(args.dataset_revision, args.dataset)
+    grader = grade_gsm if args.dataset == GSM else grade
     panel = [r[:3] for r in rows[16:80]]
     train = rows[80:]
     random.Random(args.seed).shuffle(train)
@@ -69,6 +80,7 @@ def run(args):
             lora_dropout=0.0,
         ),
     ).eval()
+    enable(model)
     opt = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad], lr=args.lr, weight_decay=0
     )
@@ -106,7 +118,7 @@ def run(args):
                 args.seed,
                 step,
                 log,
-                grader=grade,
+                grader=grader,
                 samples=2,
             )
         state["evaluations"].append(result)
@@ -152,7 +164,7 @@ def run(args):
                     )
                     ids = seq[i, :end]
                     text = tok.decode(ids, skip_special_tokens=True)
-                    label, missing = grade(gold, text)
+                    label, missing = grader(gold, text)
                     draw = Completion(ids, old[i, :end], text, end is None)
                     with model.disable_adapter():
                         delta = response_logps(model, prompt[0], draw) - draw.old_logps
@@ -192,6 +204,7 @@ def run(args):
                 selection_seed=stream_seed(args.seed, step, -1, 0),
                 paired_blocks=True,
             )
+        model.train()
         ppo = optimize_collection(
             model,
             opt,
@@ -201,6 +214,9 @@ def run(args):
             seed=args.seed + step,
             response_logps=response_logps,
         )
+        model.eval()
+        if not any(m["parameter_abs_change"] > 0 for m in ppo["updates"]):
+            raise RuntimeError("No measured policy movement")
         state["step"] += 1
         state["records"].append(
             dict(

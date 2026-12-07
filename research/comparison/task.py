@@ -104,3 +104,21 @@ def population(revision=REV, dataset=DATA):
             raise ValueError("Conflicting references")
         unique[key] = (key, q, gold, row.solution)
     return [unique[k] for k in sorted(unique)]
+
+
+def grade_gsm(gold, text):
+    """Grade a boxed submission or a single scalar in the closing statement."""
+    from research.final_project.scorer import NUMBER, numeric
+
+    if r"\boxed" in text:
+        return grade(gold, text)
+    lines = text.strip().splitlines()
+    if not lines:
+        return 0, True
+    conclusion = re.split(r"(?i)\b(?:final answer|answer is)\s*:?\s*", lines[-1])[-1]
+    rhs = conclusion.rsplit("=", 1)[-1]
+    values = re.findall(rf"{NUMBER}(?:\s*/\s*{NUMBER})?", rhs)
+    if len(values) != 1:
+        return 0, True
+    value = numeric(values[0])
+    return int(value is not None and value == numeric(gold)), value is None
