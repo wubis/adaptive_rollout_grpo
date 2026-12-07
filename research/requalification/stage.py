@@ -10,7 +10,7 @@ import zipfile
 from research.final_project.colab_stage import FILES
 
 
-def build(path):
+def build(path, stop_after=None, resume_sha=None):
     files = FILES + [
         "research/requalification/overfit.py",
         "research/requalification/caps.py",
@@ -27,6 +27,13 @@ def build(path):
                 raise ValueError(f"Uncommitted source {name}")
             archive.writestr(name, content)
     encoded = base64.b64encode(payload.getvalue()).decode()
+    if stop_after is not None and stop_after not in range(1, 18):
+        raise ValueError("Invalid qualification collection boundary")
+    options = (
+        ["--hard"]
+        if stop_after is None
+        else ["--qualification", "--stop-after", str(stop_after)]
+    )
     code = f"""import base64, io, os, sys, subprocess, time, zipfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -40,8 +47,17 @@ try:
     subprocess.run([sys.executable,"-m","pip","install","-q","transformers==4.57.6","peft==0.17.1","math-verify[antlr4_13_2]==0.6.1"],check=True,timeout=240)
     source = "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl"
     Path("train.jsonl").write_bytes(urlopen(source,timeout=60).read())
+    resume_sha = {resume_sha!r}
+    if resume_sha:
+        import hashlib
+        restore = Path("/content/resume.zip")
+        if hashlib.sha256(restore.read_bytes()).hexdigest() != resume_sha:
+            raise ValueError("Checkpoint transfer digest mismatch")
+        with zipfile.ZipFile(restore) as z:
+            for name in z.namelist():
+                if name.startswith("out/"): z.extract(name)
     env = dict(os.environ,USE_TF="0",PYTHONUNBUFFERED="1")
-    subprocess.run([sys.executable,"-m","research.requalification.overfit","train.jsonl","out","--cap","1024","--hard"],env=env,check=True,timeout=4500)
+    subprocess.run([sys.executable,"-m","research.requalification.overfit","train.jsonl","out","--cap","1024",*{options!r}],env=env,check=True,timeout=4500)
 finally:
     with zipfile.ZipFile("/content/overfit-evidence.zip","w",zipfile.ZIP_DEFLATED,compresslevel=1) as z:
         z.write("commit.txt")
@@ -59,4 +75,6 @@ finally:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
-    build(parser.parse_args().path)
+    parser.add_argument("--stop-after", type=int)
+    parser.add_argument("--resume-sha")
+    build(**vars(parser.parse_args()))
