@@ -1,0 +1,1013 @@
+{
+  "source_sha256": {
+    "low": "f0cd74136d37368c28f87205947f019d17d7e289f82255e68bd1fdfab016d2e5",
+    "high": "c63b6b7da493b00a412260fff6de3e3f8d61daeb961fd22ad6833b2918f134f5"
+  },
+  "summary": {
+    "median": {
+      "mae": 33.17113095238095,
+      "rmse": 41.648878643510976,
+      "bias": 20.705357142857142,
+      "spearman": 0.39382021977622383,
+      "changed_sets": 0
+    },
+    "mean": {
+      "mae": 41.70238095238095,
+      "rmse": 51.76842897070798,
+      "bias": 17.928571428571427,
+      "spearman": 0.40131324621005865,
+      "changed_sets": 0
+    },
+    "shrunk_mean": {
+      "mae": 32.75111607142857,
+      "rmse": 40.554074992679894,
+      "bias": 17.928571428571427,
+      "spearman": 0.40684632550562433,
+      "changed_sets": 0
+    },
+    "common": {
+      "mae": 34.007440476190474,
+      "rmse": 41.67257844965748,
+      "bias": 17.928571428571427,
+      "spearman": 0.1394070346948263,
+      "changed_sets": 0
+    }
+  },
+  "prompts": [
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 0,
+      "observed": 0.25,
+      "future": 0.2222222222222222,
+      "target": 167.5,
+      "median": 172.125,
+      "mean": 147,
+      "shrunk_mean": 165.53125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 1,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 218.5,
+      "median": 126.125,
+      "mean": 55,
+      "shrunk_mean": 119.53125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 2,
+      "observed": 0.25,
+      "future": 0.25,
+      "target": 117.66666666666667,
+      "median": 171.875,
+      "mean": 146.5,
+      "shrunk_mean": 165.28125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 3,
+      "observed": 0,
+      "future": 0,
+      "target": 221.33333333333334,
+      "median": 219.375,
+      "mean": 241.5,
+      "shrunk_mean": 212.78125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 4,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 157,
+      "median": 220.375,
+      "mean": 243.5,
+      "shrunk_mean": 213.78125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 5,
+      "observed": 0.25,
+      "future": 0,
+      "target": 95.83333333333333,
+      "median": 175.125,
+      "mean": 153,
+      "shrunk_mean": 168.53125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 6,
+      "observed": 0.25,
+      "future": 0.2222222222222222,
+      "target": 200.16666666666666,
+      "median": 220.375,
+      "mean": 243.5,
+      "shrunk_mean": 213.78125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 1,
+      "slot": 7,
+      "observed": 0,
+      "future": 0,
+      "target": 188.16666666666666,
+      "median": 219.875,
+      "mean": 242.5,
+      "shrunk_mean": 213.28125,
+      "common": 184.0625
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 0,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 177.5,
+      "median": 213.0,
+      "mean": 243,
+      "shrunk_mean": 217.75,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 1,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 223.83333333333334,
+      "median": 209.25,
+      "mean": 235.5,
+      "shrunk_mean": 214.0,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 2,
+      "observed": 0,
+      "future": 0.25,
+      "target": 161,
+      "median": 173.75,
+      "mean": 164.5,
+      "shrunk_mean": 178.5,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 3,
+      "observed": 0.25,
+      "future": 0.2222222222222222,
+      "target": 103,
+      "median": 180.5,
+      "mean": 178,
+      "shrunk_mean": 185.25,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 4,
+      "observed": 0.25,
+      "future": 0,
+      "target": 159.16666666666666,
+      "median": 178.5,
+      "mean": 174,
+      "shrunk_mean": 183.25,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 5,
+      "observed": 0.25,
+      "future": 0.1388888888888889,
+      "target": 200.66666666666666,
+      "median": 213.0,
+      "mean": 243,
+      "shrunk_mean": 217.75,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 6,
+      "observed": 0,
+      "future": 0.25,
+      "target": 137.66666666666666,
+      "median": 148.5,
+      "mean": 114,
+      "shrunk_mean": 153.25,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "slot": 7,
+      "observed": 0.25,
+      "future": 0.25,
+      "target": 175.83333333333334,
+      "median": 185.5,
+      "mean": 188,
+      "shrunk_mean": 190.25,
+      "common": 192.5
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 0,
+      "observed": 0.25,
+      "future": 0.2222222222222222,
+      "target": 217.83333333333334,
+      "median": 196.5,
+      "mean": 194.5,
+      "shrunk_mean": 192.65625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 1,
+      "observed": 0,
+      "future": 0,
+      "target": 165.16666666666666,
+      "median": 221.0,
+      "mean": 243.5,
+      "shrunk_mean": 217.15625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 2,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 138.33333333333334,
+      "median": 158.25,
+      "mean": 118,
+      "shrunk_mean": 154.40625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 3,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 205.83333333333334,
+      "median": 220.75,
+      "mean": 243,
+      "shrunk_mean": 216.90625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 4,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 97.33333333333333,
+      "median": 183.75,
+      "mean": 169,
+      "shrunk_mean": 179.90625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 5,
+      "observed": 0,
+      "future": 0.25,
+      "target": 170.83333333333334,
+      "median": 155.0,
+      "mean": 111.5,
+      "shrunk_mean": 151.15625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 6,
+      "observed": 0,
+      "future": 0,
+      "target": 165.33333333333334,
+      "median": 200.5,
+      "mean": 202.5,
+      "shrunk_mean": 196.65625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "slot": 7,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 240,
+      "median": 221.5,
+      "mean": 244.5,
+      "shrunk_mean": 217.65625,
+      "common": 190.8125
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 0,
+      "observed": 0.25,
+      "future": 0.25,
+      "target": 215.5,
+      "median": 213.625,
+      "mean": 210.5,
+      "shrunk_mean": 207.75,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 1,
+      "observed": 0.25,
+      "future": 0.1388888888888889,
+      "target": 157.83333333333334,
+      "median": 221.375,
+      "mean": 226,
+      "shrunk_mean": 215.5,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 2,
+      "observed": 0,
+      "future": 0.25,
+      "target": 170.66666666666666,
+      "median": 229.875,
+      "mean": 243,
+      "shrunk_mean": 224.0,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 3,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 133.33333333333334,
+      "median": 194.625,
+      "mean": 172.5,
+      "shrunk_mean": 188.75,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 4,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 229.16666666666666,
+      "median": 203.875,
+      "mean": 191,
+      "shrunk_mean": 198.0,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 5,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 220.66666666666666,
+      "median": 173.625,
+      "mean": 130.5,
+      "shrunk_mean": 167.75,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 6,
+      "observed": 0.25,
+      "future": 0,
+      "target": 217.33333333333334,
+      "median": 219.875,
+      "mean": 223,
+      "shrunk_mean": 214.0,
+      "common": 205.0
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "slot": 7,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 202,
+      "median": 230.125,
+      "mean": 243.5,
+      "shrunk_mean": 224.25,
+      "common": 205.0
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 0,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 177.5,
+      "median": 216.25,
+      "mean": 243,
+      "shrunk_mean": 218.5625,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 1,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 223.83333333333334,
+      "median": 212.5,
+      "mean": 235.5,
+      "shrunk_mean": 214.8125,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 2,
+      "observed": 0,
+      "future": 0.25,
+      "target": 161,
+      "median": 177.0,
+      "mean": 164.5,
+      "shrunk_mean": 179.3125,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 3,
+      "observed": 0.25,
+      "future": 0.1388888888888889,
+      "target": 126,
+      "median": 183.75,
+      "mean": 178,
+      "shrunk_mean": 186.0625,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 4,
+      "observed": 0.25,
+      "future": 0,
+      "target": 159.16666666666666,
+      "median": 181.75,
+      "mean": 174,
+      "shrunk_mean": 184.0625,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 5,
+      "observed": 0.25,
+      "future": 0.1388888888888889,
+      "target": 200.66666666666666,
+      "median": 216.25,
+      "mean": 243,
+      "shrunk_mean": 218.5625,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 6,
+      "observed": 0,
+      "future": 0.25,
+      "target": 137.66666666666666,
+      "median": 151.75,
+      "mean": 114,
+      "shrunk_mean": 154.0625,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "slot": 7,
+      "observed": 0.25,
+      "future": 0.25,
+      "target": 175.83333333333334,
+      "median": 195.25,
+      "mean": 201,
+      "shrunk_mean": 197.5625,
+      "common": 194.125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 0,
+      "observed": 0.25,
+      "future": 0.2222222222222222,
+      "target": 217.83333333333334,
+      "median": 196.5,
+      "mean": 194.5,
+      "shrunk_mean": 192.65625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 1,
+      "observed": 0,
+      "future": 0,
+      "target": 165.16666666666666,
+      "median": 221.0,
+      "mean": 243.5,
+      "shrunk_mean": 217.15625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 2,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 138.33333333333334,
+      "median": 158.25,
+      "mean": 118,
+      "shrunk_mean": 154.40625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 3,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 205.83333333333334,
+      "median": 220.75,
+      "mean": 243,
+      "shrunk_mean": 216.90625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 4,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 97.33333333333333,
+      "median": 183.75,
+      "mean": 169,
+      "shrunk_mean": 179.90625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 5,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 170.66666666666666,
+      "median": 155.0,
+      "mean": 111.5,
+      "shrunk_mean": 151.15625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 6,
+      "observed": 0,
+      "future": 0,
+      "target": 159.16666666666666,
+      "median": 200.5,
+      "mean": 202.5,
+      "shrunk_mean": 196.65625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "slot": 7,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 240,
+      "median": 221.5,
+      "mean": 244.5,
+      "shrunk_mean": 217.65625,
+      "common": 190.8125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 0,
+      "observed": 0.25,
+      "future": 0.25,
+      "target": 215.5,
+      "median": 217.25,
+      "mean": 210.5,
+      "shrunk_mean": 210.90625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 1,
+      "observed": 0.25,
+      "future": 0.1388888888888889,
+      "target": 157.83333333333334,
+      "median": 225.0,
+      "mean": 226,
+      "shrunk_mean": 218.65625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 2,
+      "observed": 0,
+      "future": 0.25,
+      "target": 165.33333333333334,
+      "median": 233.5,
+      "mean": 243,
+      "shrunk_mean": 227.15625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 3,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 133.33333333333334,
+      "median": 198.25,
+      "mean": 172.5,
+      "shrunk_mean": 191.90625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 4,
+      "observed": 0,
+      "future": 0.1388888888888889,
+      "target": 229.16666666666666,
+      "median": 233.25,
+      "mean": 242.5,
+      "shrunk_mean": 226.90625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 5,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 220.66666666666666,
+      "median": 177.25,
+      "mean": 130.5,
+      "shrunk_mean": 170.90625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 6,
+      "observed": 0.25,
+      "future": 0,
+      "target": 217.33333333333334,
+      "median": 223.0,
+      "mean": 222,
+      "shrunk_mean": 216.65625,
+      "common": 211.3125
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "slot": 7,
+      "observed": 0,
+      "future": 0.2222222222222222,
+      "target": 197.83333333333334,
+      "median": 233.75,
+      "mean": 243.5,
+      "shrunk_mean": 227.40625,
+      "common": 211.3125
+    }
+  ],
+  "batches": [
+    {
+      "rate": "low",
+      "step": 1,
+      "kept": {
+        "vigor": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "median": [
+          2,
+          0,
+          5,
+          6
+        ],
+        "mean": [
+          2,
+          0,
+          5,
+          6
+        ],
+        "shrunk_mean": [
+          2,
+          0,
+          5,
+          6
+        ],
+        "common": [
+          0,
+          2,
+          5,
+          6
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2410,
+        "median": 2410,
+        "mean": 2410,
+        "shrunk_mean": 2410,
+        "common": 2410
+      }
+    },
+    {
+      "rate": "low",
+      "step": 2,
+      "kept": {
+        "vigor": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "median": [
+          4,
+          3,
+          7,
+          5
+        ],
+        "mean": [
+          4,
+          3,
+          7,
+          5
+        ],
+        "shrunk_mean": [
+          4,
+          3,
+          7,
+          5
+        ],
+        "common": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2423,
+        "median": 2423,
+        "mean": 2423,
+        "shrunk_mean": 2423,
+        "common": 2423
+      }
+    },
+    {
+      "rate": "low",
+      "step": 3,
+      "kept": {
+        "vigor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "median": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mean": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "shrunk_mean": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "common": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2933,
+        "median": 2933,
+        "mean": 2933,
+        "shrunk_mean": 2933,
+        "common": 2933
+      }
+    },
+    {
+      "rate": "low",
+      "step": 4,
+      "kept": {
+        "vigor": [
+          0,
+          1,
+          6,
+          2
+        ],
+        "median": [
+          0,
+          6,
+          1,
+          2
+        ],
+        "mean": [
+          0,
+          6,
+          1,
+          2
+        ],
+        "shrunk_mean": [
+          0,
+          6,
+          1,
+          2
+        ],
+        "common": [
+          0,
+          1,
+          6,
+          2
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2905,
+        "median": 2905,
+        "mean": 2905,
+        "shrunk_mean": 2905,
+        "common": 2905
+      }
+    },
+    {
+      "rate": "high",
+      "step": 2,
+      "kept": {
+        "vigor": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "median": [
+          4,
+          3,
+          7,
+          5
+        ],
+        "mean": [
+          4,
+          3,
+          7,
+          5
+        ],
+        "shrunk_mean": [
+          4,
+          3,
+          7,
+          5
+        ],
+        "common": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2423,
+        "median": 2423,
+        "mean": 2423,
+        "shrunk_mean": 2423,
+        "common": 2423
+      }
+    },
+    {
+      "rate": "high",
+      "step": 3,
+      "kept": {
+        "vigor": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "median": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mean": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "shrunk_mean": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "common": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2933,
+        "median": 2933,
+        "mean": 2933,
+        "shrunk_mean": 2933,
+        "common": 2933
+      }
+    },
+    {
+      "rate": "high",
+      "step": 4,
+      "kept": {
+        "vigor": [
+          0,
+          1,
+          6,
+          2
+        ],
+        "median": [
+          0,
+          6,
+          1,
+          2
+        ],
+        "mean": [
+          0,
+          6,
+          1,
+          2
+        ],
+        "shrunk_mean": [
+          0,
+          6,
+          1,
+          2
+        ],
+        "common": [
+          0,
+          1,
+          6,
+          2
+        ]
+      },
+      "next_four_tokens": {
+        "vigor": 2905,
+        "median": 2905,
+        "mean": 2905,
+        "shrunk_mean": 2905,
+        "common": 2905
+      }
+    }
+  ]
+}
