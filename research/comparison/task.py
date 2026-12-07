@@ -1,4 +1,5 @@
 """MATH algebra development population and boxed symbolic grading."""
+
 import hashlib
 import re
 from functools import lru_cache
@@ -15,7 +16,7 @@ def final_box(text):
         start = starts[-1].end()
         depth = 1
         for i in range(start, len(text)):
-            if i and text[i-1] == "\\":
+            if i and text[i - 1] == "\\":
                 continue
             depth += (text[i] == "{") - (text[i] == "}")
             if depth == 0:
@@ -25,12 +26,21 @@ def final_box(text):
 @lru_cache(maxsize=4096)
 def parse_box(box):
     from math_verify import LatexExtractionConfig, parse
-    return parse("$" + box + "$", extraction_config=[LatexExtractionConfig()],
-                 fallback_mode="no_fallback") if box else []
+
+    return (
+        parse(
+            "$" + box + "$",
+            extraction_config=[LatexExtractionConfig()],
+            fallback_mode="no_fallback",
+        )
+        if box
+        else []
+    )
 
 
 def grade(gold, text):
     from math_verify import verify
+
     target = parse_box(gold)
     if not target:
         raise ValueError(f"Unparseable MATH reference {gold!r}")
@@ -40,6 +50,7 @@ def grade(gold, text):
 
 def population(revision=REV):
     import pandas as pd
+
     url = f"https://huggingface.co/datasets/{DATA}/resolve/{revision}/algebra/train-00000-of-00001.parquet"
     unique = {}
     for row in pd.read_parquet(url).itertuples():

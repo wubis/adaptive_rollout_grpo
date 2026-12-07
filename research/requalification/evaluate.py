@@ -20,13 +20,26 @@ def chat(question):
 
 
 @torch.no_grad()
-def evaluate(model, tok, rows, cap, seed, step, log, expression, verify):
+def evaluate(
+    model,
+    tok,
+    rows,
+    cap,
+    seed,
+    step,
+    log,
+    expression=None,
+    verify=None,
+    *,
+    grader=None,
+    samples=4,
+):
     scores = {key: [] for key, _, _ in rows}
     greedy, costs, lengths, missing, truncated = {}, 0, [], 0, 0
     inputs = 0
     eos = model.generation_config.eos_token_id
     stops = {eos} if isinstance(eos, int) else set(eos)
-    for draw in range(5):
+    for draw in range(samples + 1):
         for i in range(0, len(rows), 8):
             batch = rows[i : i + 8]
             prompts = [
@@ -55,20 +68,25 @@ def evaluate(model, tok, rows, cap, seed, step, log, expression, verify):
                 end = next((j + 1 for j, t in enumerate(seq) if t in stops), None)
                 ids = seq[:end]
                 text = tok.decode(ids, skip_special_tokens=True)
-                pred = expression(first_box(text))
-                label = int(
-                    bool(
-                        pred
-                        and verify(
-                            expression(r"\boxed{" + gold.replace(",", "") + "}"), pred
+                if grader is None:
+                    pred = expression(first_box(text))
+                    label = int(
+                        bool(
+                            pred
+                            and verify(
+                                expression(r"\boxed{" + gold.replace(",", "") + "}"),
+                                pred,
+                            )
                         )
                     )
-                )
+                    absent = not pred
+                else:
+                    label, absent = grader(gold, text)
                 if sampled:
                     scores[key].append(label)
                 else:
                     greedy[key] = label
-                missing += not pred
+                missing += absent
                 truncated += end is None
                 costs += len(ids)
                 lengths.append(len(ids))
@@ -92,7 +110,7 @@ def evaluate(model, tok, rows, cap, seed, step, log, expression, verify):
         step=step,
         scores=scores,
         greedy=greedy,
-        pass1=sum(map(sum, scores.values())) / (4 * len(rows)),
+        pass1=sum(map(sum, scores.values())) / (samples * len(rows)),
         greedy_accuracy=sum(greedy.values()) / len(rows),
         generated=costs,
         input_tokens=inputs,
