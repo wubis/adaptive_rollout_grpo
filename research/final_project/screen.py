@@ -56,7 +56,7 @@ def run(session, root, first_started, lease):
     results = []
     for arm_name in ("field-low", "field-high"):
         stage = root / arm_name
-        if arm_name == "field-high":
+        if arm_name == "field-high" and not (stage / "boundary-1/launch.json").exists():
             transfer("upload", stage / "source.zip", f"/content/{arm_name}.zip")
         for step in range(1, 5):
             evidence = stage / f"boundary-{step}"
@@ -78,7 +78,10 @@ def run(session, root, first_started, lease):
                 launch.write_text(source.replace(marker, f"'--steps', '{step}'"))
                 if not (evidence / "launch.json").exists():
                     print(cell(launch, evidence / "launch.json"), flush=True)
+            log = evidence / "training.log"
             while time.time() < deadline:
+                if log.exists() and f"CHECKPOINT {step} " in log.read_text():
+                    break
                 time.sleep(35)
                 transfer(
                     "download", remote + "/training.log", evidence / "training.log"
@@ -90,9 +93,19 @@ def run(session, root, first_started, lease):
                     raise RuntimeError(content[-3000:])
             else:
                 raise RuntimeError("Lease expired before checkpoint")
-            receipt = cell(
-                stage / "archive.py", evidence / f"archive-{time.time_ns()}.json"
-            )
+            # Packaging an already-complete checkpoint is idempotent. A lost
+            # WebSocket receipt does not require generating another trajectory.
+            for attempt in range(3):
+                try:
+                    receipt = cell(
+                        stage / "archive.py",
+                        evidence / f"archive-{time.time_ns()}.json",
+                    )
+                    break
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                    if attempt == 2:
+                        raise
+                    time.sleep(5)
             remote_hash = receipt.strip().splitlines()[-1]
             archive = evidence / "result.zip"
             transfer("download", remote + "-result.zip", archive)
