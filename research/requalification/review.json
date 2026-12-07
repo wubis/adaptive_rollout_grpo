@@ -1,13 +1,71 @@
 {
   "scope": "First original-question answer explicitly concluded by the response, read at 1024 tokens. AI-assisted reading before running the parser. This is a separate grading procedure by the same investigator, with no independent human adjudication.",
   "base": {
-    "d2e667": [160, 160],
-    "6b986e": [20, 15],
-    "f62a78": [64, 64],
-    "d045d1": [22, 22],
-    "484022": [32, 32],
-    "4fb3a5": [36, 36],
-    "83b410": [70, 70],
-    "3e6388": [97, 97]
+    "d2e667": [
+      160,
+      160
+    ],
+    "6b986e": [
+      20,
+      15
+    ],
+    "f62a78": [
+      64,
+      64
+    ],
+    "d045d1": [
+      22,
+      22
+    ],
+    "484022": [
+      32,
+      32
+    ],
+    "4fb3a5": [
+      36,
+      36
+    ],
+    "83b410": [
+      70,
+      70
+    ],
+    "3e6388": [
+      97,
+      97
+    ]
+  },
+  "instruct": {
+    "0c614c": [
+      180,
+      180
+    ],
+    "f2ff02": [
+      450,
+      450
+    ],
+    "30b624": [
+      96000,
+      96000
+    ],
+    "41f4f7": [
+      19,
+      19
+    ],
+    "7b9fbf": [
+      480,
+      480
+    ],
+    "c9305a": [
+      16,
+      16
+    ],
+    "edb17a": [
+      7,
+      7
+    ],
+    "9abdca": [
+      620,
+      620
+    ]
   }
 }

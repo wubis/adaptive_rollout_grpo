@@ -58,3 +58,5 @@ The tracked compressed response bank allows exact rescore without the GPU or ign
 PYTHONPATH=/tmp/vigor-mathverify .venv/bin/python -m research.requalification.caps research/requalification/base.jsonl.gz /tmp/base-caps.json
 PYTHONPATH=/tmp/vigor-mathverify .venv/bin/python -m research.requalification.review research/requalification/base.jsonl.gz /tmp/base-caps.json base /tmp/base-agreement.json
 ```
+
+Reweighting the same observed systems-check batch gives the deepest VIGOR group 12.5% of the equal-prompt objective mass, 46.9% under equal-response weighting and 44.5% under equal-token weighting. The corresponding CA values are 12.5%, 46.9% and 48.4%. Each row in [the reduction analysis](reduction.json) also contains the sum of absolute loss derivatives with respect to sampled log probabilities at unit importance ratios. These are objective sensitivities. Parameter-gradient alignment and generalization require additional evidence. All historical arms used equal-prompt weighting. Rebuild with `python -m research.requalification.reduction artifacts/final-vigor research/requalification/reduction.json`.
