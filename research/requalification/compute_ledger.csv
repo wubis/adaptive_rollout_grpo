@@ -1,4 +1,8 @@
-stage,source_commit,seed,hardware,optimizer_updates,training_tokens,optimization_token_exposure,diagnostic_tokens,terminal_evaluation_tokens,assignment_seconds,peak_allocated_bytes,balance_before,balance_after_observed
-base_cap,2f9635e,941,T4,0,0,0,14519,0,420.05,3436938240,122.62,122.52
-instruct_cap,01062ee,947,T4,0,0,0,11139,0,170.32,3287652352,122.52,122.52
-subset_overfit,2119e55,951,T4,32,207680,415360,0,26385,4329.31,13706377728,122.46,120.94
+stage,source_commit,seed,hardware,optimizer_updates,training_tokens,optimization_token_exposure,diagnostic_tokens,terminal_evaluation_tokens,assignment_seconds,peak_allocated_bytes,balance_before,balance_after_observed,unreconciled_token_upper_bound,notes
+base_cap,2f9635e,941,T4,0,0,0,14519,0,420.05,3436938240,122.62,122.52,0,
+instruct_cap,01062ee,947,T4,0,0,0,11139,0,170.32,3287652352,122.52,122.52,0,
+subset_overfit,2119e55,951,T4,32,207680,415360,0,26385,4329.31,13706377728,122.46,120.94,0,
+unfiltered_qualification_first_two_collections,27f472f,959,T4,8,107961,215922,0,90675,3619.42,13972324864,120.94,119.74,0,Includes initialization evaluation
+interrupted_transfer_after_boundary_02,27f472f,959,T4,0,0,0,0,0,47.15,,119.74,119.63,262144,No result archive; training tokens from the failed attempt are unverified. Bound is the entire requested segment.
+lost_hard_panel_assignment,18e0163,959,T4,0,0,0,0,0,1293.0,,119.63,119.19,327680,Provider removed assignment during initialization evaluation. Approximate seconds to zero-assignment receipt.
+hard_panel_streamed_initialization,4770c9d,959,T4,0,0,0,0,127892,1685.57,6707842048,119.19,118.67,0,Input and response identities verified for all 320 completions. Balance observed before the next assignment.
