@@ -56,7 +56,7 @@ The exact seed-815 qualification source is in commit e6f0bdc and its transferred
 
 ## Registered fixed-eight learning-rate screen
 
-At the final project revision, fetch the pinned data as above. Start one supervised T4, run colab_setup.py, and build both stage bundles below. The screen supervisor starts with one update per remote process, verifies and downloads each checkpoint and restarts from that exact boundary. It compares the generated token count to the loss token count and recomputes scores and hashes independently of the trainer. Use a fresh lease and root for reproduction. The following assumes the first low-rate bundle has been uploaded, as shown in the earlier Colab example.
+At the final project revision, fetch the pinned data as above. Start one supervised T4, run colab_setup.py, and build both stage bundles below. The screen supervisor starts with one update per remote process, verifies and downloads each checkpoint and restarts from that exact boundary. It compares the generated token count to the loss token count and recomputes scores and hashes independently of the trainer. Use a fresh lease and root for reproduction. The commands below upload the low-rate bundle; the supervisor uploads the high-rate bundle after the low-rate trajectory finishes.
 
 ```bash
 .venv/bin/python -m research.final_project.colab_stage artifacts/final-vigor/train.jsonl artifacts/screen-repro/field-low fixed8 821 0.00001 1 16 65536
