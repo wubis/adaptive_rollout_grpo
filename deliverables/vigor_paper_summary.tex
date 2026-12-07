@@ -23,6 +23,9 @@ A rollout is one completed or capped sequence. A generated token is one decoding
 \subsection*{The reference experiment}
 The authors study math across four model configurations and coding with Qwen3-8B. The largest apparent savings arise from the number of rollouts needed to reach a particular performance level. Those savings are properties of a learning curve and its target. A best-checkpoint accuracy difference, in contrast, compares heights of curves. A method can improve one measure without improving the other.
 
+\paragraph{What one training step means.}
+Appendix C reports 160 training prompts and an optimizer minibatch size of 32 for the 1.5B and 3B models. It specifies 20 gradient updates per rollout collection and samples validation responses every five collections, or 100 gradient updates. Training uses AdamW at a constant $10^{-6}$. Validation uses temperature 1 and top-$p=0.7$. The course pilot ended after four gradient updates. Its flat greedy score cannot test the paper's claim at the published optimization horizon. A random progressive control with the same final group sizes would isolate the contribution of choosing recipients by reward variance.
+
 \newpage
 \section*{2. What can binary rewards tell us about a gradient?}
 For a prompt $x$, draw $G$ responses with rewards $r_j$. Define $\bar r=G^{-1}\sum_j r_j$ and $\sigma^2=G^{-1}\sum_j(r_j-\bar r)^2$. For a mixed group, let $A_j=(r_j-\bar r)/\sigma$. Uniform groups receive zero advantage. Implementations often add a small stabilizer to the denominator. Within a response, each token receives the same group-relative advantage.

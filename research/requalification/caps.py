@@ -20,13 +20,17 @@ def first_box(text):
 
 
 def read_log(path):
-    rows = [json.loads(gzip.decompress(base64.b64decode(m))) for m in
-            re.findall(r"TRAJECTORY\s+([A-Za-z0-9+/=]+)", path.read_text())]
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt") as stream:
+            rows = [json.loads(line) for line in stream]
+    else:
+        rows = [json.loads(gzip.decompress(base64.b64decode(m))) for m in
+                re.findall(r"TRAJECTORY\s+([A-Za-z0-9+/=]+)", path.read_text())]
     if len(rows) != 40 or len({(r["key"],r["draw"]) for r in rows}) != 40:
         raise ValueError("Expected 40 distinct trajectories")
     if len({r["key"] for r in rows}) != 8 or any(r["draw"] not in range(5) for r in rows):
         raise ValueError("Invalid question or draw coverage")
-    return rows
+    return sorted(rows, key=lambda r: (r["draw"], r["key"]))
 
 
 def analyze(rows):
