@@ -1,0 +1,90 @@
+[
+  {
+    "step": 1,
+    "round": 0,
+    "vigor": [
+      0,
+      2,
+      4,
+      1
+    ],
+    "ca_vigor": [
+      0,
+      2,
+      4,
+      1
+    ],
+    "changed_slots": 0,
+    "predictions": [
+      {
+        "slot": 0,
+        "predicted": 168.75,
+        "actual": 173
+      },
+      {
+        "slot": 1,
+        "predicted": 226.5,
+        "actual": 256
+      },
+      {
+        "slot": 2,
+        "predicted": 196.75,
+        "actual": 215.25
+      },
+      {
+        "slot": 4,
+        "predicted": 215.5,
+        "actual": 220.5
+      }
+    ],
+    "mean_cost_vigor": 201.875,
+    "mean_cost_ca": 201.875
+  },
+  {
+    "step": 1,
+    "round": 1,
+    "vigor": [
+      0,
+      1
+    ],
+    "ca_vigor": [
+      0,
+      1
+    ],
+    "changed_slots": 0,
+    "predictions": [
+      {
+        "slot": 0,
+        "predicted": 170.5625,
+        "actual": 186
+      },
+      {
+        "slot": 1,
+        "predicted": 244.4375,
+        "actual": 256
+      }
+    ],
+    "mean_cost_vigor": 207.5,
+    "mean_cost_ca": 207.5
+  },
+  {
+    "step": 1,
+    "round": 2,
+    "vigor": [
+      0
+    ],
+    "ca_vigor": [
+      0
+    ],
+    "changed_slots": 0,
+    "predictions": [
+      {
+        "slot": 0,
+        "predicted": 170.59375,
+        "actual": 166.25
+      }
+    ],
+    "mean_cost_vigor": 170.59375,
+    "mean_cost_ca": 170.59375
+  }
+]

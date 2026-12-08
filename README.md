@@ -1,5 +1,17 @@
 # Adaptive Rollout Budgeting for GRPO
 
+The three-seed long-form comparison is complete. At a 95,000-training-token budget on multistep GSM8K development questions, mean sampled pass@1 was **63.28% for Fixed-8, 62.50% for VIGOR and 61.20% for CA-VIGOR**. Cost awareness saved 5.19% of training tokens at 256 rollouts across seeds. Accuracy differences varied in sign. [Report](deliverables/final_project_report.pdf) · [Presentation and notes](deliverables/final_presentation.pptx) · [Results by seed and question](research/comparison/results.json) · [Protocol](research/comparison/protocol.md)
+
+## Historical pilot and qualification
+
+The final project branch asks whether accounting for generation length inside VIGOR improves held-out mathematical accuracy per generated training token. The three arms share one learner on GSM8K. Fixed-eight samples uniformly, VIGOR refines the high-variance half of each active set, and CA-VIGOR ranks by variance per predicted token. The four-round schedule follows the COLM 2026 paper. The T4 LoRA setup and explicit numerical submission adapt its training recipe. [Theory](research/final_project/vigor_theory.md) · [Cost model](research/final_project/cost_aware_vigor.md) · [Registration](research/final_project/preregistration.md)
+
+On GSM8K, fixed-eight went from 11/16 to 11/16 at 1e-05 (46,270 training tokens) and 11/16 to 11/16 at 0.0001 (46,440 training tokens). Neither rate gained the registered two correct answers. The three-seed comparison stopped at its qualification gate, leaving held-out accuracy per token unresolved. In paired one-update checks, fixed-eight, VIGOR and CA-VIGOR spent 11,142, 10,942 and 11,852 training tokens respectively for 64 responses each. CA-VIGOR redirected the deepest expansion to a prompt with a shorter initial length forecast and spent 910 more tokens than VIGOR (+8.3%) on this batch. [Project report](deliverables/final_project_report.pdf) · [Paper summary](deliverables/vigor_paper_summary.pdf) · [Presentation with notes](deliverables/final_presentation.pptx) · [Reproduction](research/final_project/reproducibility.md) · [Compute ledger](research/final_project/compute_ledger.csv)
+
+The [long-form requalification study](research/requalification/README.md) contains the frozen cap experiments, original response IDs, verifier reviews, random-control replay and optimizer diagnostics. [Prospective protocol](research/requalification/protocol.md)
+
+## Earlier experiments
+
 This project studies how to spend a fixed generation budget when post-training a language model on math problems with Group Relative Policy Optimization (GRPO). A **rollout** is one sampled answer to a prompt. The fixed-8 baseline samples eight answers per prompt, checks each final answer, and uses their relative rewards to update the model.
 
 Uniform rewards give a prompt zero reward-derived gradient. This project asks whether spending the next responses on a different prompt improves **held-out accuracy at the same cumulative number of generated training tokens**. A higher mixed-group count is a collection metric. The learning comparison must measure the trained model.
@@ -20,6 +32,7 @@ The full learning suite also uses PyTorch, Transformers and PEFT. Install the pi
 
 ```bash
 python -m pip install -r requirements-study.txt -r requirements-control.txt
+mkdir -p artifacts
 python -B -m unittest discover -s tests -v
 ```
 
@@ -160,3 +173,4 @@ Each run saves its logs under `artifacts/fixed8.<run-id>/`.
 | [`tests/`](tests/) | Local tests for advantage calculation and verifier behavior. |
 
 Update this README as commands, entry points, and verified status change. Keep research decisions, comparison protocols, and results in [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+

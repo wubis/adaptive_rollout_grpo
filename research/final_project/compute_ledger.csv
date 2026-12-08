@@ -1,0 +1,17 @@
+kind,name,train_tokens,optimized_tokens,eval_tokens,pending_train_token_ceiling,train_rollouts,optimizer_updates,sha256,train_seconds,assignment_seconds,units_per_hour,starting_units,ending_units,observed_units,remaining_assignments
+stopped_run,invalid-smoke,1302,0,836,512,6,0,f4a9bfab510ba53afe61bef9460fa2d5da041d6ffea4ffa82c4a170a0b295c45,,,,,,,
+stopped_run,invalid-smoke2,2936,0,836,512,14,0,fe68a8382667845276bfe5275d0b5d85b89c0e712abbc1433af634a755abd4e2,,,,,,,
+completed_update,engineering-vigor,12869,12869,1672,0,64,1,d9b9f58a61284d4d2a57a8b4e2468214c1a5fddef07659abb63afcfdfb5b85a0,337.139343297,,,,,,
+completed_update,field-low-1,11142,11142,5380,0,64,1,dd44bf53a024400f0c9577ac035d021f924281f5b0907efaca3a7dbc91eda44b,411.08017779099987,,,,,,
+completed_update,field-low-2,11112,11112,2690,0,64,1,e9f26bbcb6c9dc59849842b16ef5d12773894a47d13aec529f8c1e63e4973e49,411.42067743000007,,,,,,
+completed_update,field-low-3,11457,11457,2690,0,64,1,419c5a8933246406c2dab946428bfaaef1e252b2a04cc31baf86274695fd6ece,424.5050996539999,,,,,,
+completed_update,field-low-4,12559,12559,2690,0,64,1,26477bf327d8f572207b37e6c41759cf96c9bc3800363352b5c74fc3dbdf686d,431.0000501200002,,,,,,
+completed_update,field-high-1,11142,11142,5380,0,64,1,73390188fd2f8dbeae68341a678c47038e36c235d209e3442aaf0f22955f75ae,407.45869187900007,,,,,,
+completed_update,field-high-2,11276,11276,2695,0,64,1,28ed4b092632567e8f36dbb359d0ac72954a64795e0a35945ba151f8eb2a5cbe,412.6293015330002,,,,,,
+completed_update,field-high-3,11419,11419,2695,0,64,1,0d80cd29cd98221c93cfa61595fd266aec121ba9c73a3247a52935dcc3f8131c,428.75433926499954,,,,,,
+completed_update,field-high-4,12603,12603,2695,0,64,1,61345ffcf797f39f1a7f852ba3e627390396ab857ef1d6457ccdb5b33dbd07e1,421.081823912,,,,,,
+completed_update,field-vigor,10942,10942,5380,0,64,1,f435c61c5a4fd83bdfff10d1fd3dda2a855b7a8924894fa4196962a3f01a11cd,465.25635773700003,,,,,,
+completed_update,field-ca,11852,11852,5380,0,64,1,648ae677e82fa8a818b3af1a2b6354f249228fd63eb3803b1697eaa00d399ad9,522.7218481229997,,,,,,
+assignment,final-vigor-smoke,,,,,,,,,444.32327270903625,1.32,125.12,124.98,0.14,0
+assignment,final-vigor-qualification,,,,,,,,,4734.912365042022,1.32,124.98,123.26,1.72,0
+assignment,final-vigor-systems,,,,,,,,,2001.390575916972,1.32,123.26,122.62,0.64,0

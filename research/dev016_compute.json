@@ -1,0 +1,23 @@
+{
+  "study": "DEV-016",
+  "assignment_seconds": [
+    630.6793244170258,
+    504.846341666067
+  ],
+  "t4_assignment_hours": 0.31542379613419247,
+  "observed_rate_units_per_hour": 1.32,
+  "displayed_balances": [
+    125.53,
+    125.3,
+    125.12
+  ],
+  "displayed_units_consumed": 0.41,
+  "elapsed_time_estimate_units": 0.416,
+  "remaining_active_assignments": 0,
+  "total_generated_tokens": 42806,
+  "training_optimized_tokens": 15488,
+  "evaluation_and_qualification_tokens": 27318,
+  "max_existing_units": 2.5,
+  "max_t4_hours": 1.5,
+  "max_generated_tokens": 85000
+}

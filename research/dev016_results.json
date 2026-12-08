@@ -1,0 +1,194 @@
+{
+  "study": "DEV-016-v1",
+  "archives": {
+    "algebra": "a0635b2babe725f967c028cb562d623c30157bfa087e006d3d4b619b202e64b5",
+    "reference": "4c4cc8289a49d268d5019809b98bff358c20d7a216b168f270e9ba1df2bbbcd7",
+    "preflight": "faaa323b823b40ac277dc518078bb396d1e5138d83ec3b5f3a58dae4e37d917e"
+  },
+  "trajectories": [
+    {
+      "curve": [
+        {
+          "step": 0,
+          "train_tokens": 0,
+          "expected": 0.9290808922297231,
+          "sampled": 0.90625,
+          "digit_mass": 0.9999168058255254,
+          "conditional_digit_accuracy": 0.9291427846451387,
+          "greedy": 1.0,
+          "pass4": 0.9946428571428572,
+          "valid": 1.0,
+          "kl": 0.0,
+          "reference_logp": -0.09526701658124131
+        },
+        {
+          "step": 1,
+          "train_tokens": 64,
+          "expected": 0.9649614890901638,
+          "sampled": 0.921875,
+          "digit_mass": 0.9999214883693492,
+          "conditional_digit_accuracy": 0.9650308471749667,
+          "greedy": 1.0,
+          "pass4": 0.9955357142857143,
+          "valid": 1.0,
+          "kl": 0.0217575149373554,
+          "reference_logp": -0.039248147092416794
+        }
+      ],
+      "paired_gain_interval": [
+        0.00039914812323413963,
+        0.08622119824690627
+      ],
+      "mixed_groups": 1,
+      "max_error": 0,
+      "max_gradient": 3.779789924621582,
+      "clipped": 0,
+      "steps": 1,
+      "spec": "870fccc8aa44af438dcc9f9635ddb88c77a5dc993298fab319950fe18fb74794",
+      "task": "520f6a47f19599163ead209c29ee6f5bae215a9d0bb29ac1ceab3c82afe8d022",
+      "source": "dc15dafd9e04b9b49caaa40832f12ec009f62609",
+      "role": "preflight",
+      "seed": 199,
+      "rate": 0.0001,
+      "initial_adapter": "24b5b23ea28df7eca877563bc26afb3db89c90ccd00ab761092f028118a8513b",
+      "final_adapter": "71f4878015f2f3481a9a03776d22ed4e6accccd71a375ddd1786123335e53977",
+      "seconds": 21.79877094999995,
+      "peak_bytes": 6342013952,
+      "ledger": {
+        "limit": 352,
+        "generated": 352,
+        "logical_input": 13024,
+        "shared_input": 1480,
+        "training": 64,
+        "evaluation": 288,
+        "pending": null
+      },
+      "digit_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "gpu": "Tesla T4",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "math-verify": "0.9.0"
+      }
+    }
+  ],
+  "selection": null,
+  "decision": {
+    "status": "stopped",
+    "reason": "Preflight endpoint outside registered range"
+  },
+  "algebra": {
+    "cells": [
+      {
+        "style": "historical",
+        "cap": 384,
+        "n": 32,
+        "tokens": 6906,
+        "median": 195.5,
+        "p90": 384.0,
+        "truncated": 5,
+        "correct": 23,
+        "unparseable": 3,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "style": "historical",
+        "cap": 768,
+        "n": 32,
+        "tokens": 8037,
+        "median": 195.5,
+        "p90": 489.1000000000002,
+        "truncated": 1,
+        "correct": 26,
+        "unparseable": 1,
+        "gained": 3,
+        "lost": 0
+      },
+      {
+        "style": "concise",
+        "cap": 384,
+        "n": 32,
+        "tokens": 5722,
+        "median": 123.5,
+        "p90": 382.20000000000005,
+        "truncated": 4,
+        "correct": 14,
+        "unparseable": 15,
+        "gained": 0,
+        "lost": 0
+      },
+      {
+        "style": "concise",
+        "cap": 768,
+        "n": 32,
+        "tokens": 6321,
+        "median": 123.5,
+        "p90": 387.6,
+        "truncated": 1,
+        "correct": 16,
+        "unparseable": 13,
+        "gained": 2,
+        "lost": 0
+      }
+    ],
+    "generated": 14358,
+    "inputs": 3376,
+    "seconds": 311.27240715000005,
+    "peak_bytes": 6655224832,
+    "v2_sha256": "fe3da0e216323d575d0465398b059e1ec77236525a1a7f9ef5fde05e0042d4a5",
+    "verifier_sha256": "c46ea5149e07e1c6ee813a76f99cb9962da651afb29b537c3914e832aed51bdc"
+  },
+  "reference": {
+    "seeds": [
+      {
+        "seed": 151,
+        "kl_nats": 5.045520613681753e-08,
+        "mean_solution_logp": -0.6981315761804581
+      },
+      {
+        "seed": 173,
+        "kl_nats": 8.521620230509018e-08,
+        "mean_solution_logp": -0.6981754973530769
+      },
+      {
+        "seed": 197,
+        "kl_nats": 8.12003348566763e-08,
+        "mean_solution_logp": -0.6981797702610493
+      }
+    ],
+    "initial_mean_solution_logp": -0.6981506757438183,
+    "prompts": [
+      "math-algebra-train-528",
+      "math-algebra-train-382",
+      "math-algebra-train-1700",
+      "math-algebra-train-327",
+      "math-algebra-train-725",
+      "math-algebra-train-1580",
+      "math-algebra-train-954",
+      "math-algebra-train-233"
+    ],
+    "solution_tokens": 1148,
+    "seconds": 30.479173175000028,
+    "peak_bytes": 6470950400,
+    "generated": 0
+  },
+  "resources": {
+    "units": 0.12,
+    "assignment_seconds": 630.6793244170258,
+    "remaining_assignments": 0,
+    "generated": 14710
+  }
+}

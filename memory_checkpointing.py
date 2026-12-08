@@ -12,13 +12,13 @@ def enable(model):
         raise ValueError('Model did not enable activation checkpointing')
 
 
-def update(model,groups,metrics,optimizer, *, group_size=8):
+def update(model,groups,metrics,optimizer, *, group_size=8, response_logps=None):
     from smoke_fixed8 import update_policy
     if not model.is_gradient_checkpointing:
         raise ValueError('Activation checkpointing is required for this execution profile')
     previous=model.training
     try:
         model.train()
-        update_policy(model,groups,metrics,optimizer=optimizer,require_mixed=False,group_size=group_size)
+        update_policy(model,groups,metrics,optimizer=optimizer,require_mixed=False,group_size=group_size, response_logps=response_logps)
     finally:
         model.train(previous)

@@ -154,7 +154,7 @@ def make_optimizer(model):
 
 
 def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
-                  group_size=GROUP_SIZE):
+                  group_size=GROUP_SIZE, response_logps=None, behavior_checked=False):
     if not groups:
         raise ValueError("An update needs at least one group")
     if group_size is not None and (type(group_size) is not int or group_size < 2):
@@ -170,13 +170,14 @@ def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
     for prompt_ids, completions, advantages in groups:
         denominator = len(groups) * len(completions)
         for completion, advantage in zip(completions, advantages, strict=True):
-            logps = completion_logps(model, prompt_ids, completion.ids)
+            logps = (completion_logps(model, prompt_ids, completion.ids) if response_logps is None
+                     else response_logps(model, prompt_ids, completion))
             log_ratio = logps - completion.old_logps
             error = log_ratio.detach().abs().max().item()
             if not math.isfinite(error):
                 raise RuntimeError("Nonfinite rollout versus training log-probability difference")
             metrics["max_logprob_error"] = max(metrics["max_logprob_error"], error)
-            if error > LOGPROB_TOLERANCE:
+            if not behavior_checked and error > LOGPROB_TOLERANCE:
                 raise RuntimeError(f"Rollout versus training log-probability mismatch: {error:.6g}")
 
             ratio = log_ratio.exp()
@@ -194,7 +195,7 @@ def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
     if not math.isfinite(grad_norm):
         raise RuntimeError("Nonfinite gradient norm")
     metrics["gradient_norm"] = grad_norm
-    if metrics["mixed_groups"] and grad_norm == 0:
+    if not behavior_checked and metrics["mixed_groups"] and grad_norm == 0:
         raise RuntimeError("Mixed rewards produced a zero gradient")
 
     name, parameter = params[norms.argmax().item()]
@@ -212,7 +213,7 @@ def update_policy(model, groups, metrics, *, optimizer=None, require_mixed=True,
     )
     if require_mixed and not metrics["mixed_groups"]:
         raise RuntimeError("All rollout groups were uniform. The step had no reward gradient.")
-    if not math.isfinite(after) or (metrics["mixed_groups"] and before == after):
+    if not math.isfinite(after) or (not behavior_checked and metrics["mixed_groups"] and before == after):
         raise RuntimeError("The checked parameter did not make a finite update")
 
 

@@ -1,0 +1,131 @@
+{
+  "version": "DEV-016-product-v1/fixed8",
+  "scope": "two-digit multiplication, tens-digit one-action answer",
+  "worker_commit": "954bc9e8fa9b8acde38c1f119adde852d786acbc",
+  "model": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "precision": "float32",
+  "attention": "eager",
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "bias": "none"
+  },
+  "lora_init": "PEFT 0.17.1 default A Kaiming uniform, B zero",
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "lr": 0.0001,
+    "schedule": "constant",
+    "foreach": false
+  },
+  "objective": {
+    "name": "prompt-balanced GRPO",
+    "clip": [
+      0.8,
+      1.2
+    ],
+    "std": "population",
+    "advantage_eps": 1e-06,
+    "kl_beta": 0,
+    "gradient_clip": null,
+    "backward_passes_per_update": 1
+  },
+  "task": "product-tens-v1",
+  "scorer_sha256": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5",
+  "template": "Write just the tens digit of the product.\n23 * 48 -> 0\n56 * 27 -> 1\n{a} * {b} -> ",
+  "reward": "1 iff the sole token equals the canonical token for floor(a*b/10) modulo 10",
+  "answer_cap": 1,
+  "sampling": {
+    "temperature": 1,
+    "top_p": 1,
+    "top_k": 0
+  },
+  "prompts_per_step": 8,
+  "responses_per_prompt": 8,
+  "steps": 48,
+  "train_questions": 384,
+  "epochs": 1,
+  "training_generated_tokens": 3072,
+  "optimized_tokens": 3072,
+  "dataset_algorithm": "product_populations",
+  "split_seed": 16052,
+  "split_sha256": {
+    "train": "d0463ee5965b079e50b7ec93044e33f80e2ff98ff9e70a6cb232ff200eb5b2db",
+    "screen": "f37696455abc42a34729ab4fd6426c418c0b5722a85c4973fba4bb0239561c09",
+    "replication": "27442841c249edaf2e3fd78791d40965519c93371011b2fef9bdf4821f4ec3d9",
+    "preflight": "2cae1f7ac12af756a5abc1b3b21648a68abda20d53a1797373ba2e4b714dba66"
+  },
+  "seeds": {
+    "preflight": 199,
+    "screen": 211,
+    "replication": [
+      223,
+      239
+    ]
+  },
+  "evaluation": {
+    "checkpoints": [
+      0,
+      12,
+      24,
+      48
+    ],
+    "draws_per_prompt": 8,
+    "greedy_per_prompt": 1,
+    "screen_questions": 48,
+    "replication_questions": 96,
+    "primary": "mean gold probability",
+    "metrics": [
+      "greedy",
+      "sampled",
+      "pass4",
+      "kl",
+      "reference_logp",
+      "valid",
+      "digit_mass"
+    ]
+  },
+  "accounting": "Debit every generated training, sampled evaluation and greedy token once; record shared and logical prompt input separately.",
+  "resource": {
+    "gpu": "Tesla T4",
+    "rate_units_per_hour": 1.32,
+    "observed_peak_gib": 5.912518501281738,
+    "replication_worker_seconds": [
+      75.285033677,
+      76.36564842200005
+    ]
+  },
+  "gate_source": "research/dev016_product_results.json",
+  "qualification": "passed",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "math-verify": "0.9.0"
+  },
+  "gate_evidence": [
+    {
+      "seed": 223,
+      "initial_expected": 0.12724696057198054,
+      "final_expected": 0.3858496623158986,
+      "final_kl_nats": 1.20357176497406
+    },
+    {
+      "seed": 239,
+      "initial_expected": 0.12724696057198054,
+      "final_expected": 0.3572020076607572,
+      "final_kl_nats": 0.9391403561924782
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "low": [
+    {
+      "step": 0,
+      "generated": 0,
+      "correct": 11,
+      "total": 16
+    },
+    {
+      "step": 1,
+      "generated": 11142,
+      "correct": 11,
+      "total": 16,
+      "seconds": 411.08017779099987,
+      "post_update_sampled_kl": 3.962051730852432e-08,
+      "gradient_norm": 0.017615145072340965,
+      "clipping_fraction": 0.0
+    },
+    {
+      "step": 2,
+      "generated": 22254,
+      "correct": 11,
+      "total": 16,
+      "seconds": 411.42067743000007,
+      "post_update_sampled_kl": 2.6383529309925377e-08,
+      "gradient_norm": 0.02162504382431507,
+      "clipping_fraction": 0.0
+    },
+    {
+      "step": 3,
+      "generated": 33711,
+      "correct": 11,
+      "total": 16,
+      "seconds": 424.5050996539999,
+      "post_update_sampled_kl": 1.045847183030544e-08,
+      "gradient_norm": 0.02008487656712532,
+      "clipping_fraction": 0.0
+    },
+    {
+      "step": 4,
+      "generated": 46270,
+      "correct": 11,
+      "total": 16,
+      "seconds": 431.0000501200002,
+      "post_update_sampled_kl": 1.1641688734624264e-08,
+      "gradient_norm": 0.02158064767718315,
+      "clipping_fraction": 0.0
+    }
+  ],
+  "high": [
+    {
+      "step": 0,
+      "generated": 0,
+      "correct": 11,
+      "total": 16
+    },
+    {
+      "step": 1,
+      "generated": 11142,
+      "correct": 11,
+      "total": 16,
+      "seconds": 407.45869187900007,
+      "post_update_sampled_kl": 3.955919234207232e-06,
+      "gradient_norm": 0.017615145072340965,
+      "clipping_fraction": 0.0
+    },
+    {
+      "step": 2,
+      "generated": 22418,
+      "correct": 11,
+      "total": 16,
+      "seconds": 412.6293015330002,
+      "post_update_sampled_kl": 2.9423665357414175e-06,
+      "gradient_norm": 0.021174440160393715,
+      "clipping_fraction": 0.0
+    },
+    {
+      "step": 3,
+      "generated": 33837,
+      "correct": 11,
+      "total": 16,
+      "seconds": 428.75433926499954,
+      "post_update_sampled_kl": 1.0200209474394691e-06,
+      "gradient_norm": 0.01997636817395687,
+      "clipping_fraction": 0.0
+    },
+    {
+      "step": 4,
+      "generated": 46440,
+      "correct": 11,
+      "total": 16,
+      "seconds": 421.081823912,
+      "post_update_sampled_kl": 1.649952250191624e-06,
+      "gradient_norm": 0.021700695157051086,
+      "clipping_fraction": 0.0
+    }
+  ]
+}

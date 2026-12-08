@@ -1,0 +1,29 @@
+{
+  "raw_sha256": "22105cddba31ce023db2ec5725f9f80ad648931ffeb523d3b49375061f7d1141",
+  "steps": [
+    {
+      "step": 0,
+      "training_tokens": 0,
+      "evaluation_tokens": 836,
+      "correct": 2,
+      "total": 4,
+      "optimized_tokens": 0,
+      "mean_length": null,
+      "rollouts": 0,
+      "train_correct": 0,
+      "truncated": 0
+    },
+    {
+      "step": 1,
+      "training_tokens": 12869,
+      "evaluation_tokens": 836,
+      "correct": 2,
+      "total": 4,
+      "optimized_tokens": 12869,
+      "mean_length": 201.078125,
+      "rollouts": 64,
+      "train_correct": 29,
+      "truncated": 32
+    }
+  ]
+}
