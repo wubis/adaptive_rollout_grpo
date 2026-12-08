@@ -21,3 +21,20 @@ Seed 961 first, then 962 and 963 in complete four-arm blocks as feasible. Report
 ## Instructor-project scope amendment during seed 961
 
 At the user's request, omit random progressive from every seed to save time. Fixed-8, VIGOR and CA-VIGOR are the three primary arms. Keep budgets, evaluation, optimizer and data fixed. The variance-selection contrast against a random depth-matched control will remain unavailable. The scope change was made during fixed-eight training, before any VIGOR or CA-VIGOR run.
+
+## Reproducing the completed three-arm study
+
+On a CUDA device, use PyTorch with Transformers 4.57.6, PEFT 0.17.1, Math-Verify 0.6.1 with ANTLR 4.13.2, pandas and PyArrow. From the repository root, the following command runs the fixed-eight trajectory for seed 961. Set the output directory and arm separately for each run. Use seeds 961, 962 and 963. Include --eval-initial on fixed8 only. VIGOR and CA-VIGOR reuse their paired seed's initial evaluation.
+
+```bash
+python -m research.comparison.train out/fixed8-961 \
+  --arm fixed8 --seed 961 --budget 95000 --eval-steps 1 2 3 --eval-initial \
+  --model Qwen/Qwen2.5-1.5B-Instruct \
+  --model-revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 \
+  --dataset openai/grade-school-math \
+  --dataset-revision 3101c7d5072418e28b9008a6636bde82a006892c
+```
+
+The registered analysis reads the locally preserved Colab archives from artifacts/comparison/<arm>-<seed>/<attempt>/evidence.zip. Run `python -m research.comparison.analyze artifacts/comparison research/comparison/results.json` there, then `python -m research.comparison.figures research/comparison` with matplotlib installed. The committed results.json contains the question scores, per-round decisions, costs, optimizer diagnostics, archive hashes and paired intervals. The figures can be regenerated directly from it.
+
+No training response reached the 2,048-token cap. The selected grader marked 103 of 3,456 training responses unparseable. The independent experimental unit for training variability is the paired seed. All seeds used the same 64 evaluation questions.

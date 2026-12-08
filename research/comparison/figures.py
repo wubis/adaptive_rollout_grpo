@@ -16,12 +16,20 @@ COLORS = {"fixed8": "#495569", "vigor": "#206da2", "ca_vigor": "#cb7025"}
 def plot(root):
     data = json.loads((root / "results.json").read_text())
     runs = data["runs"]
-    fig, axes = plt.subplots(
-        1, 3, figsize=(11.2, 3.2), layout="constrained", sharey=True
+    seeds = sorted({r["seed"] for r in runs})
+    fig, panels = plt.subplots(
+        len(seeds),
+        3,
+        figsize=(11.2, 2.25 * len(seeds)),
+        layout="constrained",
+        sharey=True,
+        sharex="col",
+        squeeze=False,
     )
     for r in runs:
         arm = r["arm"]
         points = r["points"]
+        axes = panels[seeds.index(r["seed"])]
         for ax, key, scale, xlabel in zip(
             axes,
             ("tokens", "rollouts", "seconds"),
@@ -42,15 +50,16 @@ def plot(root):
                 if r["seed"] == min(x["seed"] for x in runs)
                 else None,
             )
-            ax.set_xlabel(xlabel)
+            if r["seed"] == seeds[-1]:
+                ax.set_xlabel(xlabel)
             ax.grid(axis="y", alpha=0.22)
-    axes[0].set_ylabel("Held-out sampled pass@1 (%)")
-    axes[0].legend(frameon=False, fontsize=8)
+    for seed, row in zip(seeds, panels):
+        row[0].set_ylabel(f"Seed {seed}\nSampled pass@1 (%)")
+    panels[0, 0].legend(frameon=False, fontsize=8)
     fig.savefig(root / "learning.png", dpi=200)
     plt.close(fig)
     fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.2), layout="constrained")
     pairs = (("vigor", "fixed8"), ("ca_vigor", "vigor"))
-    seeds = sorted({r["seed"] for r in runs})
     for i, seed in enumerate(seeds):
         for j, (a, b) in enumerate(pairs):
             for k, budget in enumerate((50000, 95000)):
@@ -64,7 +73,7 @@ def plot(root):
                 y = row["pp"]
                 lo, hi = row["interval"]
                 axes[0].errorbar(
-                    j + (k - 0.5) * 0.28 + (i - (len(seeds) - 1) / 2) * 0.04,
+                    i + (j - 0.5) * 0.45 + (k - 0.5) * 0.13,
                     y,
                     yerr=[[y - lo], [hi - y]],
                     fmt=("o", "s")[k],
@@ -73,7 +82,8 @@ def plot(root):
                     label=None,
                 )
     axes[0].axhline(0, color="#999999", lw=0.8)
-    axes[0].set_xticks([0, 1], ["VIGOR − Fixed-8", "CA − VIGOR"], fontsize=8)
+    axes[0].set_xticks(range(len(seeds)), [str(s) for s in seeds], fontsize=9)
+    axes[0].set_xlabel("Training seed")
     axes[0].set_ylabel("Paired difference (pp)")
     axes[0].set_title("Circle 50k / square 95k", fontsize=10)
     for j, arm in enumerate(LABELS):

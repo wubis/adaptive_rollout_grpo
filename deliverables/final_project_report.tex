@@ -8,7 +8,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We compared fixed-eight GRPO, variance-guided progressive allocation (VIGOR), and a cost-aware variant (CA-VIGOR) on multistep GSM8K development questions using Qwen2.5-1.5B-Instruct. At a common 95,000-token budget on seed 961, sampled correctness was 84, 80 and 81 out of 128, respectively. At equal rollout count, cost-aware allocation used 5.9\% fewer training tokens than VIGOR at this checkpoint. The paired question-level intervals span zero for both accuracy contrasts. The training trajectories cross, and the small panel and single training seed limit inference.
+Across three paired training seeds, we compared fixed-eight GRPO, variance-guided progressive rollout allocation (VIGOR), and a cost-aware variant (CA-VIGOR) on multistep GSM8K development questions with Qwen2.5-1.5B-Instruct. At the registered 95,000-generated-token budget, mean sampled correctness was 63.28\%, 62.50\% and 61.20\%, respectively. CA-VIGOR used 5.19\% fewer training tokens than VIGOR across the corresponding 256-rollout checkpoints. The cost reduction held on every seed. Neither adaptive method improved mean accuracy over its comparator at this budget. The small number of seeds and 64-question panel limit inference.
 \end{abstract}
 \section{Research question}
 Two prompts can yield similarly variable rewards while requiring very different numbers of generated tokens. We study whether accounting for that difference improves mathematical reasoning accuracy at a common training-token budget. The experiment centers on the progressive allocation rule of Jiang, Liu and Mirzasoleiman, published at COLM 2026~\cite{vigor}. Our intervention changes one ranking statistic inside that rule. Heterogeneous cost already appears in DUET and Knapsack RL~\cite{duet,knapsack}; the claim examined here is specific to VIGOR's nested allocation schedule.
@@ -28,26 +28,44 @@ CA-VIGOR ranks by $u_x/\hat c_x$. This approximates the ratio of a block's contr
 \paragraph{Design.} All arms start from the same seeded policy, use the same prompt order and initial paired generation shapes, and train rank-16 attention adapters in full precision. A collection draws 128 responses for 16 prompts. Fixed-eight draws eight per prompt. The adaptive arms finish with eight groups of two, four of six, two of fourteen and two of thirty. We optimize every completion with equal prompt weight, two passes and eight prompts per minibatch. The learning rate is $5\times10^{-5}$. Each held-out question receives two sampled responses and one greedy response. The initial panel is shared across arms. At each budget we use the last evaluated collection whose generated cost fits. We separately show all observed collection endpoints, including the bracketing collection. All results use development data. Random-progressive training was removed for time before either adaptive arm ran, leaving the effect of reward selection relative to random depth allocation unresolved.
 
 \begin{center}\small
-\begin{tabular}{lrrrrrr}\toprule
-& \multicolumn{2}{c}{50,000 budget} & \multicolumn{2}{c}{95,000 budget} & \multicolumn{2}{c}{384 rollouts}\\
-Method & Tokens & Correct & Tokens & Correct & Tokens & Correct\\\midrule
-Fixed-8 &42,139&75&89,094&84&131,419&80\\
-VIGOR &38,514&76&89,173&80&131,957&86\\
-CA-VIGOR &37,721&77&83,941&81&125,648&82\\\bottomrule
-\end{tabular}\end{center}
-\noindent Counts are out of 128, seed 961. Initial sampled correctness was 72/128 and greedy was 49/64. The two registered budgets supported 128 and 256 rollouts, respectively, with four and eight optimizer updates. At the larger budget, unused tokens were 5,906, 5,827 and 11,059 respectively. All three greedy counts were 51/64 there. At 384 rollouts greedy counts were 49, 51 and 51. Across methods the 384-rollout endpoint exceeds the registered token budgets.
+\begin{tabular}{llrrrrrr}\toprule
+& & \multicolumn{2}{c}{50,000 budget} & \multicolumn{2}{c}{95,000 budget} & \multicolumn{2}{c}{384 rollouts}\\
+Seed & Method & Tokens & S/G & Tokens & S/G & Tokens & S/G\\\midrule
+961 & Fixed-8 & 42,139 & 75/53 & 89,094 & 84/51 & 131,419 & 80/49\\
+961 & VIGOR & 38,514 & 76/52 & 89,173 & 80/51 & 131,957 & 86/51\\
+961 & CA-VIGOR & 37,721 & 77/51 & 83,941 & 81/51 & 125,648 & 82/51\\
+962 & Fixed-8 & 40,971 & 75/52 & 81,213 & 76/52 & 121,299 & 81/52\\
+962 & VIGOR & 45,411 & 73/52 & 84,600 & 75/51 & 121,342 & 73/52\\
+962 & CA-VIGOR & 45,411 & 73/52 & 81,396 & 71/51 & 116,249 & 76/51\\
+963 & Fixed-8 & 37,383 & 84/52 & 79,684 & 83/51 & 124,293 & 79/50\\
+963 & VIGOR & 38,328 & 81/51 & 81,130 & 85/50 & 124,418 & 83/50\\
+963 & CA-VIGOR & 37,662 & 82/50 & 76,342 & 83/52 & 119,079 & 78/51\\
+\bottomrule\end{tabular}\end{center}
+\noindent S/G gives sampled correct out of 128 and greedy correct out of 64. Initial sampled counts were 72, 72 and 80 by seed; greedy counts were 49 for each. Evaluation sampling is reproducible within a seed. The 50k and 95k columns are also matched at 128 and 256 rollouts and four and eight updates, respectively. Unused budget equals the column budget minus the actual tokens shown. The terminal 384-rollout checkpoints all exceed 95k and complete 12 updates each.
 
-\paragraph{Paired estimates.} At 50,000 tokens, VIGOR minus fixed-eight was $+0.78$ percentage points (95\% paired question bootstrap $-4.69$ to $+6.25$), and CA-VIGOR minus VIGOR was $+0.78$ ($-3.91$ to $+5.47$). At 95,000, the differences were $-3.13$ ($-9.38$ to $+3.13$) and $+0.78$ ($-5.47$ to $+7.03$). Resampling whole questions preserves pairing across policies. The intervals describe evaluation variability conditional on this training seed.
+\paragraph{Paired estimates.} At 50k, mean pass@1 across seeds was 60.94\% for fixed-eight, 59.90\% for VIGOR and 60.42\% for CA-VIGOR. At 95k it was 63.28\%, 62.50\% and 61.20\%. Mean VIGOR minus fixed-eight differences were $-1.04$ and $-0.78$ percentage points at 50k and 95k. Mean CA-VIGOR minus VIGOR differences were $+0.52$ and $-1.30$ points. The paired 95k VIGOR differences by seed were $-3.13$, $-0.78$ and $+1.56$ points, and the cost-aware differences were $+0.78$, $-3.13$ and $-1.56$. Resampling the 64 whole questions within each seed yields the conditional intervals shown below. Shared held-out questions prevent treating all responses as independent replicates. Three paired seeds provide limited evidence about training variability.
 
-\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{research/comparison/learning.png}
-\caption{Observed held-out learning for seed 961. Lines connect evaluated policies. Time includes generation and optimization and excludes evaluation.}\end{figure}
+\begin{figure}[ht]\centering\includegraphics[width=.97\linewidth]{research/comparison/learning.png}
+\caption{Observed learning curves by training seed. Blue is VIGOR, orange is CA-VIGOR and gray is fixed-eight. Each row uses the same 64 development questions. Training time includes collection and optimization and excludes evaluation. Lines connect measured policies.}\end{figure}
 \begin{figure}[ht]\centering\includegraphics[width=\linewidth]{research/comparison/mechanism.png}
-\caption{Paired accuracy differences, empirical reward variance by final depth, and realized training-token expenditure. Depth is selected by the allocator.}\end{figure}
+\caption{Left: VIGOR minus fixed-eight (blue) and CA-VIGOR minus VIGOR (orange), with paired question-bootstrap 95\% intervals conditional on each seed's trained policies. Center: final empirical variance by allocation depth. Right: realized tokens per rollout, including spending on groups with zero advantage.}\end{figure}
 
-\paragraph{How did cost change allocation?} On VIGOR's observed histories, adding cost would have changed first-round membership in zero of three collections, second-round membership in two and third-round membership in one. On CA-VIGOR histories the counts were zero, two and zero. These are local rerankings of observed candidates at each round. Unobserved continuation rewards are unavailable. Across all three collections, initially mixed counts were 13/48, 17/48 and 12/48 for fixed-eight, VIGOR and CA-VIGOR. Among expanded initially uniform groups, 23/35, 0/7 and 4/12 respectively later became mixed. These denominators are selected differently. Zero-advantage groups consumed 25.8\%, 23.3\% and 26.3\% of generated tokens. Richer reward variation and nonzero gradients describe the update, but their relationship to held-out learning requires direct measurement.
+\paragraph{How did cost change allocation?} At 256 rollouts per arm, CA-VIGOR spent 5.87\%, 3.79\% and 5.90\% fewer tokens than VIGOR by seed. Pooled across seeds this was 241,679 versus 254,903 tokens. Cost affected membership chiefly after the first two probes. On actual CA-VIGOR histories, replacing the cost-adjusted score with variance alone would have changed the survivor set in 1/9 first rounds, 6/9 second rounds and 2/9 third rounds. On VIGOR histories, adding cost would have changed 1/9, 5/9 and 4/9 sets. These local rerankings use identical tie-breaking on the same observed candidates. They supply no continuation rewards for eliminated prompts. Direct token-ID checks confirmed identical initial two-response probes across arms for all 16 prompts in the first collection of each seed.
 
-\paragraph{Compute.} The three trajectories generated 389,024 training tokens and incurred 778,048 optimization-token exposures, 36 optimizer updates, and 672,948 evaluation tokens including the common initial evaluation. Collection and optimization took approximately 91, 89 and 88 minutes by arm. The retained MATH and GSM8K screens add 50,866 verified generated tokens. One MATH attempt failed during connection setup and another completed without a retained bank. Its token count is unknown.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+All nine collections per method & Fixed-8 & VIGOR & CA-VIGOR\\\midrule
+Initial mixed groups / 144 &39&50&47\\
+Final mixed groups / 144 &106&57&58\\
+Expanded uniform groups becoming mixed &67/105&7/23&11/27\\
+Zero-advantage training tokens &101,454&75,464&74,896\\
+Mean tokens per response &327.3&327.9&313.3\\
+Clipped token exposures &679&580&686\\
+Training time (hours) &4.34&4.23&4.25\\\bottomrule
+\end{tabular}\end{center}
+The initially uniform groups that receive further sampling differ by method. Fixed-eight ultimately produces more mixed prompts, while progressive allocation spends fewer tokens on uniform groups. The cost-aware policy reduced token expenditure relative to VIGOR; measured training time across its three runs was slightly higher. Peak behavior log-probability discrepancy was below 0.00046. Across all arms gradient norms ranged from 0.011 to 0.538, and the largest measured collection-average initial-policy KL was 0.00381 or less. The observed reward variances describe these selected groups. They do not measure gradient-estimation quality or establish a causal effect on held-out learning.
 
+\paragraph{Compute and recovery.} Nine verified trajectories comprised 27 collections, 3,456 rollouts, 108 optimizer updates, 1,115,704 generated training tokens, 2,231,408 optimization-token exposures and 1,958,650 evaluation tokens. Measured collection and optimization took 12.83 T4 hours. The retained MATH and GSM8K screening banks add 50,866 generated tokens. An interrupted seed-962 VIGOR attempt recorded another 20,977 tokens before its last observed ledger entry. Total verified generation across these categories is at least 3,146,197 tokens. Failed connections, a completed screen without returned responses, and interrupted seed-963 attempts leave additional consumption uncounted. The account balance decreased from 110.59 to 80.10 units, with zero assignments at release. Completed archives include all final evaluations. Two temporary connection losses on seed 963 allowed recovery of the original terminal results.
 
 \clearpage\section{Historical pilot design}
 Our control assigns eight responses per prompt. The three arms share pinned Qwen2.5-Math-1.5B weights, zero-dropout LoRA of rank 8 and scale 16 on query and value projections, AdamW with zero weight decay, clip width 0.2, and a KL-free group-relative objective. We average token losses within each response and response losses within each original prompt. This keeps each prompt's nominal objective weight fixed under variable group sizes. The schedule follows the paper's Algorithm 1, while the model variant, LoRA, loss reduction, single-update schedule, cap and GSM8K workload differ from its distributed experiments. We could verify the conference paper and both author publication entries. An identifiable author-linked VIGOR release was unavailable for code parity.
@@ -169,7 +187,7 @@ Requalification consumed 9.02 T4 assignment-hours across all stages, including i
 
 
 \section{Conclusion}
-CA-VIGOR reduced realized training cost on seed 961 at the registered budgets and at 384 rollouts. Neither registered accuracy contrast resolved an advantage. VIGOR's sampled score exceeded fixed-eight's at the later, above-budget endpoint, illustrating why prospective budget alignment matters. The direct comparison supports a cost observation on this run and leaves generalization across trained policies open.
+Across three paired seeds CA-VIGOR reduced training-token cost at equal rollout count. At the registered 95k budget, its mean accuracy was 1.30 points below VIGOR's, and VIGOR averaged 0.78 points below fixed-eight. Per-seed differences varied in sign. At the later, above-budget endpoint, mean sampled accuracy was 62.50\%, 63.02\% and 61.46\% for fixed-eight, VIGOR and CA-VIGOR. These runs support a repeatable token saving on this workload. They leave a held-out learning advantage unresolved. The omitted random progressive arm limits attribution to variance ranking versus variable depth.
 
 \section*{Reproduction and disclosure}
 The repository contains the registration, scorer identities, primary source links, hardware ledger, unit tests, checkpoint validation and plotting commands. Raw data and checkpoints remain in the ignored artifact store with SHA-256 identities. Codex assisted with literature analysis, implementation, protocol design, GPU execution, mathematical response review, analysis and writing. No independent human scorer review is documented. The COLM record establishes publication; course-specific acceptance of the venue remains with the instructor.
