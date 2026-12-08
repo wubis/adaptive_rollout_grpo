@@ -1,0 +1,146 @@
+[
+  {
+    "key": "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5",
+    "draw": 0,
+    "gold": 180,
+    "read_answer": 180,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08",
+    "draw": 0,
+    "gold": 96000,
+    "read_answer": 96000,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc",
+    "draw": 0,
+    "gold": 19,
+    "read_answer": 19,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c",
+    "draw": 0,
+    "gold": 480,
+    "read_answer": 480,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc",
+    "draw": 0,
+    "gold": 620,
+    "read_answer": 620,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689",
+    "draw": 0,
+    "gold": 16,
+    "read_answer": 16,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf",
+    "draw": 0,
+    "gold": 7,
+    "read_answer": 7,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72",
+    "draw": 0,
+    "gold": 450,
+    "read_answer": 450,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5",
+    "draw": 1,
+    "gold": 180,
+    "read_answer": 180,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08",
+    "draw": 1,
+    "gold": 96000,
+    "read_answer": 96000,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc",
+    "draw": 1,
+    "gold": 19,
+    "read_answer": 19,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c",
+    "draw": 1,
+    "gold": 480,
+    "read_answer": 480,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc",
+    "draw": 1,
+    "gold": 620,
+    "read_answer": 620,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689",
+    "draw": 1,
+    "gold": 16,
+    "read_answer": 16,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf",
+    "draw": 1,
+    "gold": 7,
+    "read_answer": 7,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  },
+  {
+    "key": "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72",
+    "draw": 1,
+    "gold": 450,
+    "read_answer": 450,
+    "semantic": true,
+    "registered": true,
+    "default_math_verify": true
+  }
+]

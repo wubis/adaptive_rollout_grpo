@@ -1,0 +1,123 @@
+{
+  "counts": [
+    [
+      163,
+      63
+    ],
+    [
+      13,
+      17
+    ]
+  ],
+  "calibration": {
+    "shrunken_median": {
+      "mae": 45.141276041666664,
+      "rmse": 61.742526626175795,
+      "bias": -8.2763671875,
+      "spearman": 0.7189043592500752
+    },
+    "mean": {
+      "mae": 45.9296875,
+      "rmse": 64.63886893144179,
+      "bias": -2.94921875,
+      "spearman": 0.7278754775745865
+    },
+    "shrunken_mean": {
+      "mae": 44.46110026041666,
+      "rmse": 60.60889029734523,
+      "bias": -2.94921875,
+      "spearman": 0.7291497572490638
+    },
+    "common": {
+      "mae": 64.3154296875,
+      "rmse": 84.0126619433507,
+      "bias": -2.94921875,
+      "spearman": 0.1982409309165699
+    }
+  },
+  "vigor": 0.061197916666666664,
+  "random_expectation": 0.05544704861111111,
+  "changed": 0,
+  "batches": [
+    {
+      "vigor": 0.0625,
+      "random_expectation": 0.04861111111111111,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.04513888888888889,
+      "random_expectation": 0.05729166666666667,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.034722222222222224,
+      "random_expectation": 0.017361111111111112,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.034722222222222224,
+      "random_expectation": 0.03993055555555555,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.0625,
+      "random_expectation": 0.07291666666666666,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.07291666666666666,
+      "random_expectation": 0.05381944444444445,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.017361111111111112,
+      "random_expectation": 0.026041666666666668,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.1111111111111111,
+      "random_expectation": 0.08159722222222222,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.07291666666666666,
+      "random_expectation": 0.07465277777777778,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.04513888888888889,
+      "random_expectation": 0.06076388888888889,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.0625,
+      "random_expectation": 0.05381944444444445,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.08333333333333334,
+      "random_expectation": 0.08680555555555555,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.09375,
+      "random_expectation": 0.0642361111111111,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.09375,
+      "random_expectation": 0.046875,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.017361111111111112,
+      "random_expectation": 0.022569444444444444,
+      "ca_changed": false
+    },
+    {
+      "vigor": 0.06944444444444445,
+      "random_expectation": 0.0798611111111111,
+      "ca_changed": false
+    }
+  ]
+}

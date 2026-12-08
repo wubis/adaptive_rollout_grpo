@@ -23,6 +23,9 @@ A rollout is one completed or capped sequence. A generated token is one decoding
 \subsection*{The reference experiment}
 The authors study math across four model configurations and coding with Qwen3-8B. The largest apparent savings arise from the number of rollouts needed to reach a particular performance level. Those savings are properties of a learning curve and its target. A best-checkpoint accuracy difference, in contrast, compares heights of curves. A method can improve one measure without improving the other.
 
+\paragraph{What one training step means.}
+Appendix C reports 160 training prompts and an optimizer minibatch size of 32 for the 1.5B and 3B models. It specifies 20 gradient updates per rollout collection and samples validation responses every five collections, or 100 gradient updates. Training uses AdamW at a constant $10^{-6}$. Validation uses temperature 1 and top-$p=0.7$. The course pilot ended after four gradient updates. Its flat greedy score cannot test the paper's claim at the published optimization horizon. A random progressive control with the same final group sizes would isolate the contribution of choosing recipients by reward variance.
+
 \newpage
 \section*{2. What can binary rewards tell us about a gradient?}
 For a prompt $x$, draw $G$ responses with rewards $r_j$. Define $\bar r=G^{-1}\sum_j r_j$ and $\sigma^2=G^{-1}\sum_j(r_j-\bar r)^2$. For a mixed group, let $A_j=(r_j-\bar r)/\sigma$. Uniform groups receive zero advantage. Implementations often add a small stabilizer to the denominator. Within a response, each token receives the same group-relative advantage.
@@ -106,13 +109,13 @@ The variance sum counts a long rollout and a short rollout equally. If a candida
 \section*{5. Empirical evidence and scope}
 On the six-benchmark math average in Table 1 of the paper, VIGOR reaches 30.1 versus 29.5 for fixed GRPO on Qwen2.5-1.5B and 37.9 versus 36.6 on Qwen2.5-3B. These are best-checkpoint aggregates; results vary by benchmark. Figure 1 reports up to a 2.3-fold reduction in math rollouts to a target. On coding, the authors report reaching GRPO's final full-pass rate with 1.49-fold fewer rollouts and a 3.4-point increase in average test-pass rate. Full-pass and average test-pass rates answer different questions about a generated program~\cite{vigor}.
 
-The published math runs use a verl training pipeline and vLLM generation. The Qwen response cap is 2,560 tokens, with larger batches and substantially more hardware than the accompanying course experiment. Model identity also matters: the paper's math table labels the 1.5B model Qwen2.5-1.5B, whereas the course project uses the Math variant. A smaller-scale experiment can reproduce the allocation decision rule while testing it in a different learning regime.
+The published math runs use verl, vLLM, large batches and a 2,560-token Qwen response cap. The paper evaluates across six benchmarks, whereas our class project measures development transfer on a single task.
 
 \subsection*{What changes relative to nearby methods?}
 DAPO's dynamic sampling generates groups and filters prompts whose rewards are uniform~\cite{dapo}. VIGOR commits some budget to all initial prompts and reallocates more draws within that batch. VIP predicts success rates using past observations, then allocates counts under a gradient-variance proxy~\cite{vip}. VIGOR observes fresh prefixes at the current policy. CoBA-RL defines a saturating value with a capability-dependent preference over difficulty~\cite{coba}. The construction of this value differs from using current empirical reward dispersion. These distinctions determine which data can influence the decision and which generated responses incur cost before a prompt can be selected.
 
-\subsection*{Interpretation}
-VIGOR makes the choice of group size part of each policy update. The gradient envelope gives a reason to collect more evidence where rewards differ. The Pareto model explains how a progressive schedule could amplify a rollout-weighted proxy. The strongest test of transfer to a new workload is therefore empirical: keep the objective and learner fixed, record every generated token, and measure held-out accuracy at shared budgets. A result on a one-token control cannot establish the behavior of this mechanism for variable-length reasoning.
+\subsection*{Direct course comparison}
+The course extension ranked cumulative reward variance per predicted response length and retained the published schedule. General Qwen2.5-1.5B-Instruct trained on multistep GSM8K with 16 prompts and 128 rollouts per collection. At a 95,000-generated-token budget, mean held-out sampled pass@1 over three paired seeds was 63.28\% for fixed-eight, 62.50\% for VIGOR and 61.20\% for CA-VIGOR on 64 development questions. CA-VIGOR used 5.19\% fewer tokens than VIGOR at the corresponding equal-rollout checkpoints. It reduced expenditure on every seed, while per-seed accuracy effects varied in sign. The workload, LoRA learner, checkpoints and hardware differ from the published experiments.
 
 \begin{thebibliography}{9}\small
 \bibitem{vigor} H. Jiang, H. Liu and B. Mirzasoleiman. \emph{Learning as Reasoning Unfolds}. COLM, 2026. \href{https://arxiv.org/abs/2607.22002}{Paper and appendices}.

@@ -103,6 +103,9 @@ def run(args):
         data=TRAIN_SHA,
         validation=args.validation,
     )
+    paired = getattr(args, "paired_blocks", False)
+    if paired:
+        identity["paired_blocks"] = True
     step = 0
     records = []
     cps = sorted(root.glob("checkpoint-[0-9]*"))
@@ -209,9 +212,12 @@ def run(args):
             decisions = []
 
             def collect(slot, t, offset, count):
-                torch.manual_seed(
-                    args.seed + step * 10000 + slot * 100 + t * 20 + offset
-                )
+                if paired:
+                    index = (0, 2, 6, 14)[t] + offset
+                    key = f"{args.seed}:{step}:{slot}:{index}".encode()
+                    torch.manual_seed(int.from_bytes(hashlib.sha256(key).digest()[:8], "big"))
+                else:
+                    torch.manual_seed(args.seed + step * 10000 + slot * 100 + t * 20 + offset)
                 return sample(
                     batch[slot],
                     count,
@@ -224,7 +230,9 @@ def run(args):
                 )
 
             groups = collect_update(
-                args.arm, 8, args.cap, ledger, collect, decisions.append
+                args.arm, 8, args.cap, ledger, collect, decisions.append,
+                paired_blocks=paired,
+                selection_seed=args.seed + step if paired or args.arm == "random_progressive" else None,
             )
             metrics = dict(
                 max_logprob_error=0.0,
@@ -290,11 +298,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("data", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--arm", choices=["fixed8", "vigor", "ca_vigor"], required=True)
+    p.add_argument("--arm", choices=["fixed8", "vigor", "ca_vigor", "random_progressive"], required=True)
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--lr", type=float, required=True)
     p.add_argument("--steps", type=int, required=True)
     p.add_argument("--budget", type=int, required=True)
     p.add_argument("--cap", type=int, default=256)
     p.add_argument("--validation", type=int, default=16, choices=range(1, 65))
+    p.add_argument("--paired-blocks", action="store_true")
     run(p.parse_args())

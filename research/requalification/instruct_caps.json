@@ -1,0 +1,457 @@
+[
+  {
+    "cap": 256,
+    "sampled": false,
+    "n": 8,
+    "correct": 5,
+    "truncated": 3,
+    "unparseable": 3,
+    "min_length": 139,
+    "median_length": 251.5,
+    "mean_length": 234.375,
+    "max_length": 256,
+    "groups": {
+      "uniform_wrong": 3,
+      "uniform_correct": 5
+    },
+    "lengths": [
+      256,
+      249,
+      256,
+      256,
+      254,
+      225,
+      139,
+      240
+    ],
+    "question_rewards": {
+      "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5": [
+        false
+      ],
+      "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08": [
+        true
+      ],
+      "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc": [
+        false
+      ],
+      "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c": [
+        false
+      ],
+      "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc": [
+        true
+      ],
+      "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689": [
+        true
+      ],
+      "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf": [
+        true
+      ],
+      "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72": [
+        true
+      ]
+    }
+  },
+  {
+    "cap": 256,
+    "sampled": true,
+    "n": 32,
+    "correct": 14,
+    "truncated": 20,
+    "unparseable": 18,
+    "min_length": 147,
+    "median_length": 256.0,
+    "mean_length": 245.15625,
+    "max_length": 256,
+    "groups": {
+      "uniform_wrong": 3,
+      "mixed": 3,
+      "uniform_correct": 2
+    },
+    "lengths": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      249,
+      147,
+      240,
+      256,
+      256,
+      256,
+      256,
+      225,
+      256,
+      256,
+      256,
+      256,
+      252,
+      256,
+      256,
+      256,
+      256,
+      248,
+      180,
+      256,
+      256,
+      256,
+      256,
+      256,
+      227,
+      222,
+      223
+    ],
+    "question_rewards": {
+      "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "cap": 512,
+    "sampled": false,
+    "n": 8,
+    "correct": 8,
+    "truncated": 0,
+    "unparseable": 0,
+    "min_length": 139,
+    "median_length": 251.5,
+    "mean_length": 251.25,
+    "max_length": 347,
+    "groups": {
+      "uniform_correct": 8
+    },
+    "lengths": [
+      282,
+      249,
+      274,
+      347,
+      254,
+      225,
+      139,
+      240
+    ],
+    "question_rewards": {
+      "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5": [
+        true
+      ],
+      "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08": [
+        true
+      ],
+      "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc": [
+        true
+      ],
+      "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c": [
+        true
+      ],
+      "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc": [
+        true
+      ],
+      "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689": [
+        true
+      ],
+      "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf": [
+        true
+      ],
+      "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72": [
+        true
+      ]
+    }
+  },
+  {
+    "cap": 512,
+    "sampled": true,
+    "n": 32,
+    "correct": 31,
+    "truncated": 0,
+    "unparseable": 0,
+    "min_length": 147,
+    "median_length": 262.0,
+    "mean_length": 285.28125,
+    "max_length": 468,
+    "groups": {
+      "uniform_correct": 7,
+      "mixed": 1
+    },
+    "lengths": [
+      326,
+      259,
+      343,
+      369,
+      256,
+      249,
+      147,
+      240,
+      327,
+      323,
+      401,
+      356,
+      225,
+      269,
+      261,
+      257,
+      468,
+      252,
+      376,
+      307,
+      273,
+      261,
+      248,
+      180,
+      315,
+      256,
+      333,
+      317,
+      263,
+      227,
+      222,
+      223
+    ],
+    "question_rewards": {
+      "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "cap": 1024,
+    "sampled": false,
+    "n": 8,
+    "correct": 8,
+    "truncated": 0,
+    "unparseable": 0,
+    "min_length": 139,
+    "median_length": 251.5,
+    "mean_length": 251.25,
+    "max_length": 347,
+    "groups": {
+      "uniform_correct": 8
+    },
+    "lengths": [
+      282,
+      249,
+      274,
+      347,
+      254,
+      225,
+      139,
+      240
+    ],
+    "question_rewards": {
+      "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5": [
+        true
+      ],
+      "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08": [
+        true
+      ],
+      "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc": [
+        true
+      ],
+      "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c": [
+        true
+      ],
+      "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc": [
+        true
+      ],
+      "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689": [
+        true
+      ],
+      "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf": [
+        true
+      ],
+      "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72": [
+        true
+      ]
+    }
+  },
+  {
+    "cap": 1024,
+    "sampled": true,
+    "n": 32,
+    "correct": 31,
+    "truncated": 0,
+    "unparseable": 0,
+    "min_length": 147,
+    "median_length": 262.0,
+    "mean_length": 285.28125,
+    "max_length": 468,
+    "groups": {
+      "uniform_correct": 7,
+      "mixed": 1
+    },
+    "lengths": [
+      326,
+      259,
+      343,
+      369,
+      256,
+      249,
+      147,
+      240,
+      327,
+      323,
+      401,
+      356,
+      225,
+      269,
+      261,
+      257,
+      468,
+      252,
+      376,
+      307,
+      273,
+      261,
+      248,
+      180,
+      315,
+      256,
+      333,
+      317,
+      263,
+      227,
+      222,
+      223
+    ],
+    "question_rewards": {
+      "0c614c6ff01e5ee1d6ac91f45a7a9af484515f0590727e2f578485b9e73e56f5": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "30b6246b41b146bd384a6ab6fabcee585c64c8cda1dc6bbca939ff9b5670fa08": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "41f4f75c5062b43ffb0b4bf86939768f22328e1ea2e4062d69b82382595f47dc": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "7b9fbfaca018698e198fabaf35863022e8a4c8293e0d56c6284d91650daabc9c": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "9abdca50bea5a886b9cb1a7b8c9311bcc768d68efda93961f0c04af496fc33dc": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "c9305a526a041adc7e1d3b1d5b181c1ee56a7f85ee96d862041b7496b81f6689": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "edb17a221c56dd3a122818c51b436f99e856fb1adda17d1f6ac626a2867bdbbf": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "f2ff02669e4b5afad227e0bbaa1dbe1e3f1df1e3a2555fc505d2a81db192ab72": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+]

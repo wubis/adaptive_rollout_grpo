@@ -1,0 +1,17 @@
+stage,seed,status,training_tokens_verified,optimization_exposures_verified,screen_or_eval_tokens_verified,collection_and_optimization_seconds,comment
+math_screen,,connection_failed,0,0,,,TLS failed before kernel execution
+math_screen,,unarchived,0,0,,,Process exited successfully; no recoverable response bank
+screen,,verified,0,0,31491,,Frozen policy
+gsm_screen,,verified,0,0,19375,,Frozen policy
+vigor,962,interrupted,20977,,,,Last recovered ledger; lower bound
+fixed8,963,interrupted,,,,,Assignment interrupted; no recoverable token count
+fixed8,963,connection_failed,0,0,,,TLS failed during kernel connection
+ca_vigor,961,verified,125648,251296,205548,5289.933,
+fixed8,961,verified,131419,262838,262770,5454.513,
+vigor,961,verified,131957,263914,204630,5320.848,
+ca_vigor,962,verified,116249,232498,183527,5083.916,
+fixed8,962,verified,121299,242598,255853,5164.32,
+vigor,962,verified,121342,242684,184074,4876.225,
+ca_vigor,963,verified,119079,238158,200939,4940.673,
+fixed8,963,verified,124293,248586,261359,5006.486,
+vigor,963,verified,124418,248836,199950,5035.528,
