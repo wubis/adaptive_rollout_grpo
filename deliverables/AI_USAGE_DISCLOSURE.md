@@ -9,3 +9,5 @@ Codex ran both four-update learning-rate pilots, applied the registered qualific
 During long-form requalification, Codex ran two frozen prefix studies, separately read prespecified responses before comparing them with Math-Verify, audited the harder training questions and ran the fixed-eight sanity check. The question-level readings and machine grades are stored separately. The second grading procedure was AI-assisted by the same investigator.
 
 Codex ran the registered 64-update held-out qualification, recovered and verified a checkpoint after a transport failure, computed the paired whole-question interval, and reconciled the response banks and compute ledger. The adaptive comparisons were gated on held-out learning and did not proceed.
+
+For the direct comparison, Codex screened the two model–task combinations, reviewed the grading examples, integrated the shared learner, executed and recovered the nine training runs, analyzed preserved results, and updated the report and presentation. Grading review was AI-assisted.
