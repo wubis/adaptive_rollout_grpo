@@ -79,7 +79,7 @@ There is an immediate implementation warning: with binary rewards and population
 
 **Direction 4 — a reproducible negative result and decision-boundary study. Lowest cost.**
 
-Research question: *When can per-prompt cost estimation actually change a sequential rollout allocation?* Extend the existing break-even analysis across development populations, caps, and checkpoints, then replicate one frozen comparison on fresh prompts. Report prediction error alongside boundary crossings, coverage, and yield. The useful contribution is a diagnostic showing when estimator improvements are operationally irrelevant. This supports a course project with a clear empirical story, but does not claim a new frontier algorithm. Whether a replay-centered project satisfies the course's improvement requirement remains a TA decision documented as outstanding in PROJECT_CONTEXT.md.
+Research question: *When can per-prompt cost estimation actually change a sequential rollout allocation?* Extend the existing break-even analysis across development populations, caps, and checkpoints, then replicate one frozen comparison on fresh prompts. Report prediction error alongside boundary crossings, coverage, and yield. The useful contribution is a diagnostic showing when estimator improvements are operationally irrelevant. This supports a course project with a clear empirical story, but does not claim a new frontier algorithm. Whether a replay-centered project satisfies the course's improvement requirement remains a TA decision documented as outstanding in the [project context](history/project-context.md).
 
 **Recommended next experiment and stopping rules.**
 

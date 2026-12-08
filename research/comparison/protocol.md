@@ -35,6 +35,6 @@ python -m research.comparison.train out/fixed8-961 \
   --dataset-revision 3101c7d5072418e28b9008a6636bde82a006892c
 ```
 
-The registered analysis reads the locally preserved Colab archives from artifacts/comparison/<arm>-<seed>/<attempt>/evidence.zip. Run `python -m research.comparison.analyze artifacts/comparison research/comparison/results.json` there, then `python -m research.comparison.figures research/comparison` with matplotlib installed. The committed results.json contains the question scores, per-round decisions, costs, optimizer diagnostics, archive hashes and paired intervals. The figures can be regenerated directly from it.
+The registered analysis reads the locally preserved Colab archives from artifacts/comparison/<arm>-<seed>/<attempt>/evidence.zip. Run `python -m research.comparison.analyze artifacts/comparison results/results.json` there, then `python -m research.comparison.figures results` with matplotlib installed. The committed results.json contains the question scores, per-round decisions, costs, optimizer diagnostics, archive hashes and paired intervals. The figures can be regenerated directly from it.
 
 No training response reached the 2,048-token cap. The selected grader marked 103 of 3,456 training responses unparseable. The independent experimental unit for training variability is the paired seed. All seeds used the same 64 evaluation questions.
