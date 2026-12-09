@@ -1,0 +1,175 @@
+{
+  "version": "DEV-018-progressive-allocation-v1",
+  "status": "execution_registered",
+  "execution_authorized": true,
+  "scope": "product-tens-v1 one-action allocator diagnostic; not long-form Algebra or full-paper trainer reproduction",
+  "source_basis": "2cebe08",
+  "arms": [
+    "fixed8",
+    "vigor",
+    "selective_third"
+  ],
+  "proposed_seeds": [
+    401,
+    419,
+    443,
+    461,
+    487,
+    503
+  ],
+  "arm_order": "rotate listed arms left by seed index modulo3; independent trajectories in serial",
+  "prompts_per_update": 8,
+  "total_responses_per_update": 64,
+  "updates": 48,
+  "training_generated_token_target": 3072,
+  "training_token_tolerance": 0,
+  "evaluation_training_token_checkpoints": [
+    0,
+    768,
+    1536,
+    3072
+  ],
+  "evaluation_draws_per_prompt": 8,
+  "evaluation_greedy_per_prompt": 1,
+  "primary_endpoint": "mean full-vocabulary exact one-action success probability on96 fresh held-out development prompts at3072 training tokens",
+  "meaningful_effect_pp": 3,
+  "uncertainty": [
+    "paired-seed t interval df5",
+    "exhaustive64-sign-flip p assuming paired-difference symmetry/exchangeability under null",
+    "whole-question bootstrap conditional on trained policies;10000 resamples"
+  ],
+  "bootstrap_seed": 1801801,
+  "bootstrap_replicates": 10000,
+  "same_learner": {
+    "model": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "precision": "float32",
+    "attention": "eager",
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "foreach": false
+    },
+    "loss": "prompt-balanced standardized GRPO; population SD+1e-6; token/response/prompt means",
+    "clip": [
+      0.8,
+      1.2
+    ],
+    "kl_beta": 0,
+    "gradient_clip": null,
+    "answer_cap": 1,
+    "sampling": {
+      "temperature": 1,
+      "top_p": 1,
+      "top_k": 0
+    },
+    "scorer_sha256": "0acf857b13b6185fced78ba8cf9c6890c098fd2081461d71b2017c654b1fbbd5"
+  },
+  "data": {
+    "train_questions": 384,
+    "held_out_development_questions": 96,
+    "preflight_questions": 16,
+    "selection_seed": 1801802,
+    "manifest": "research/dev018_manifest.json",
+    "manifest_sha256": "46769c6527d7024708397076cd3babecffb53de6a6d83f0fa4ccd323ceb0ef75",
+    "excluded_prior_unordered_pairs": 2130,
+    "rule": "exclude earlier1634 plus all496 DEV017-assigned pairs; no unordered overlap; reserved Algebra final data unused"
+  },
+  "stop_conditions": [
+    "source/data/scorer mismatch",
+    "nonfinite update",
+    "OOM",
+    "behavior logprob error >0.01",
+    "dirty checkpoint/prefix",
+    "unresolved reservation",
+    "prompt exhaustion",
+    "agreed compute/time limit"
+  ],
+  "outcome_stopping": false,
+  "seed_replacement": false,
+  "resource_envelope": {
+    "gpu": "T4",
+    "max_active": 1,
+    "max_hours": 2,
+    "max_units": 3,
+    "max_rate_per_hour": 1.5,
+    "max_generated_tokens": 120000,
+    "expected_generated_tokens": 117856,
+    "max_peak_gib": 13.5,
+    "compute_purchase": false
+  },
+  "pending_before_registration": [],
+  "authorization": "User authorized continued bounded GPU experiments, review and publication of useful units in main session; no compute purchase.",
+  "seeds": [
+    401,
+    419,
+    443,
+    461,
+    487,
+    503
+  ],
+  "generation_rng": "SHA256(dev018-generation-v1:seed:step:slot:phase:block) first64bits modulo2^63; no arm; common initial-probe count2 block0",
+  "preflight": {
+    "seed": 389,
+    "arm": "selective_third",
+    "updates": 1,
+    "train_questions": 8,
+    "evaluation_questions": 16,
+    "evaluation_steps": [
+      0,
+      1
+    ],
+    "generated_tokens": 352,
+    "purpose": "functional/memory validation only; no allocator selection or tuning"
+  },
+  "integration": {
+    "learner": "unchanged research.dev016_control.objective/batch_logits/draw/evaluate and warmup_fixed8.Backend",
+    "checkpoint": "existing training_checkpoint everyupdate; archive0,12,24,48; no automatic resume claim",
+    "scorer": "unchanged canonical digit token; independent decimal-string reward reconciliation",
+    "behavior": "one frozen no_grad batch throughout all rounds; final group advantages recomputed once",
+    "scope": "VIGOR Algorithm1 allocation semantics in this qualified learner, not full published trainer reproduction"
+  },
+  "registered_date": "2026-12-09",
+  "hypothesis": "An extra observed response for initially uniform two-response groups reduces premature pruning and improves held-out success at identical generated and optimized token budgets.",
+  "allocation": {
+    "fixed8": "Initial2 for every prompt, then6 more per prompt; all64 responses optimized.",
+    "vigor": "Initial2 for8 prompts; retain highest merged population reward variance half, add4 to4; retain half, add8 to2; retain half, add16 to1. Sorted counts2,2,2,2,6,6,14,30; all prefixes optimized.",
+    "selective_third": "After initial2 each, draw1 extra for every initially uniform group (z=0..8). Rank unequal2/3 prefixes by raw population variance; halve active slots and add4, then8, then16-z to final survivor. All64 responses optimized.",
+    "ties": "descending exact rational binary population variance, then ascending common slot index",
+    "future_access": "only already collected training responses; no heldout rewards or future streams",
+    "initial_pairing": "same count2 callback and RNG seed for all arms at step1; later weights may diverge",
+    "caveat": "Unequal-prefix raw variance and survivor budget both change. This composite modification does not isolate one causal mechanism."
+  },
+  "primary_comparison": "selective_third minus vigor",
+  "secondary_comparison": "selective_third minus fixed8, tested only if primary passes; vigor minus fixed8 descriptive",
+  "favorable_rule": "all6 valid paired seeds; mean gain>=3pp; lower two-sided95% paired-seed t interval>0; exhaustive two-sided sign-flip p<=0.05; no source/scorer/budget/functional violation",
+  "multiplicity": "fixed-sequence primary then secondary at0.05; no secondary success claim unless primary passes",
+  "inference_limits": "Six seeds give low power and minimum two-sided p0.03125. Mean gain3pp with CI lower>0 does not prove population gain>=3pp. Question bootstrap does not replace seed replication.",
+  "accounting": {
+    "training_per_trajectory": 3072,
+    "evaluation_per_trajectory": 3456,
+    "total_per_trajectory": 6528,
+    "trajectories": 18,
+    "preflight_generated_tokens": 352,
+    "expected_comparative_training_tokens": 55296,
+    "expected_comparative_evaluation_tokens": 62208
+  },
+  "incomplete_rule": "Any missing registered trajectory or paired seed is inconclusive. Preserve partial evidence and spend; no threshold reduction or silent replacement.",
+  "efficiency_rule": "Token-matched efficacy is primary. Report actual generated/optimized/evaluation tokens and physical/logical inputs separately. Training time is generation plus update. Claim wall-time efficiency only if mean selective_third/control ratio<=1.05, with uncertainty reported and efficacy gate passed."
+}

@@ -120,3 +120,21 @@ claim or evidence that an unexecuted adaptive allocator failed. Known scorer
 limitations and the independent-review requirement remain unchanged. Do not
 select the discovery seed as a winner or extend this completed repetition until
 it becomes positive; any new live comparison follows its own registration.
+
+
+**December 9 continuation — DEV-018.** The completed DEV-017 five-arm learning
+comparison did not establish an allocation improvement on the qualified DEV-016
+one-action task. Its mixed-priority arm used one pairwise decision, so it did not
+test VIGOR's progressive two/four/eight/sixteen schedule. The [new frozen study](dev018_progressive_allocation.md)
+compares that schedule with one selective extra probe for each initially uniform
+group and Fixed8. It uses six paired seeds, a fresh disjoint manifest, exactly 64
+training responses per update and unchanged learner/scorer. The primary contrast
+is modification minus VIGOR; a hierarchical Fixed8 comparison follows only after
+a primary pass. The completed comparison found selective-third minus VIGOR **+2.353pp**
+(seed 95% CI **−1.209..+5.915**, p=0.1875), below the registered margin and
+uncertainty gates. Its observed endpoint was below Fixed8. No method is promoted;
+[the result record](dev018_results.md) distinguishes conditional question uncertainty
+from training-seed evidence. Keep Fixed8 as the reference. The next step is a
+separately labeled CPU mechanism audit of the retained records before defining a
+new prospective hypothesis; do not add seeds to this completed study or reinterpret
+its gate. No long-form improvement or novel general exploration claim follows.

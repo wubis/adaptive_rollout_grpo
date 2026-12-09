@@ -1,10 +1,16 @@
 # Rollout-allocation experiments
 
-Updated December 6, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; fixed-group controls are DEV-007, the longer fixed-eight discovery is [DEV-011](dev011_memory_repair.md), and its completed seed repetitions are [DEV-012](dev012_seed_replication.md).
+Updated December 9, 2026. This is the shared protocol, status and result record for the added methods. [workflow.md](workflow.md) covers reproduction and [new-allocation-methods.md](new-allocation-methods.md) covers research directions. [results.json](results.json) stores earlier compact numerical summaries; fixed-group controls are DEV-007, the longer fixed-eight discovery is [DEV-011](dev011_memory_repair.md), and its completed seed repetitions are [DEV-012](dev012_seed_replication.md).
 
 **Conclusion:** the added methods have not established a robust collection-yield, prediction or GRPO learning improvement. Batch uncertainty changes allocation, but its final prediction advantage reverses between two response caches on the same 60 questions. The longer fixed-eight discovery run gained six recorded correct answers; both registered new seeds lost one, so its positive recorded signal did not replicate. DEV-015 completed a fresh on-policy comparison of a probe-reusing rule. The mean terminal differences were **+0.00 percentage points against fixed-8** and **+0.00 against randomized depth**. [Matched-budget learning results](dev015_learning_results.md)
 
 ## Study status
+
+**DEV-018 completed:** [the progressive allocation comparison](dev018_results.md)
+finished all three arms and six paired seeds. No qualifying improvement was
+established. The 117,856 generated tokens, nineteen raw archives and 74 milestone
+checkpoints were reconciled; the T4 was released. Keep Fixed8 as the reference,
+without a claim of population dominance. Reserved final Algebra data were unused.
 
 **DEV-017 continuation:** [reward-only allocators and CPU checks](dev017_allocation_design.md)
 are implemented; [literature](dev017_literature_methods.md), [mathematical scope](dev017_mathematical_analysis.md)
@@ -34,6 +40,9 @@ live-allocation proposal is preserved and is not the public DEV-013 predictor st
 | DEV-013 | Signed first-token gradient screen completed. | Rho 0.187, 95% interval −0.139 to 0.463. Worse than random and round-robin on paired gain/token. Stop. |
 | DEV-014 | Original-model T4 fixed-8 smoke and all 16 full-gradient measurements completed. | Rho −0.234, 95% interval −0.694 to 0.262. Changed 2/8 decisions, below the required three. Lost to random and round-robin. Stop. |
 | DEV-015 | All nine on-policy trajectories reached the registered terminal token window. | Adaptive minus fixed-8 +0.00 pp and minus randomized depth +0.00 pp. Favorable criterion missed. Close the planned exploration. |
+| DEV-016 | One-action product-tens positive control qualified. | Repeated expected success improved from 12.72% to 38.58% / 35.72%. Establishes a responsive learner for allocation diagnostics, not Algebra reasoning improvement. |
+| DEV-017 | All fifteen matched-token allocation trajectories completed. | Uniform/mixed/random/CoBA minus Fixed8: +1.778/−5.891/+1.173/−5.642 pp; no arm passes its registered criterion. [Results](dev017_allocation_results.md). |
+| DEV-018 | All eighteen registered matched-token T4 trajectories completed; raw records verified. | Selective-third minus VIGOR +2.353pp, seed 95% CI −1.209..+5.915, p=0.1875: favorable gate missed. Minus Fixed8 −8.763pp descriptively; secondary test ineligible. [Results](dev018_results.md). |
 
 Unit tests validate implementation mechanics, not strategy efficacy. DEV-001/002/003/006 are offline replay studies, not adaptive GPU training comparisons. DEV-004 collected GPU action outcomes without policy learning. DEV-005 is scorer validation. DEV-007 trained fixed group-size controls only; DEV-010 attempted a longer fixed-eight trajectory but did not finish. DEV-013 provides a frozen-policy research predictor. DEV-015 directly tests the three allocation sizes on fresh development questions. No added method has established a robust learning improvement.
 
@@ -375,4 +384,4 @@ This registered on-policy learning comparison uses the same two four-response pr
 
 **Completed comparison.** At the 90,000-token target, adaptive minus fixed-8 averaged **+0.00 percentage points** in frozen-verifier accuracy. Adaptive minus randomized depth averaged **+0.00 points**. All three policies received identical terminal rewards question by question within each seed. The maximum within-seed terminal spend gap was 174 tokens (limit 450). All 808,623 generated training tokens entered the optimizer. The two earlier gradient screens retain their original decisions. [Learning curves and uncertainty](dev015_learning_results.md) · [Compute](dev015_compute.json) · [Final report](final_report.md)
 
-**Subsequent scorer review.** The supplied locked Codex forms covered 58 unique DEV-015 cases and 36 DEV-013 cases. Counting the original DEV-015 draw multiplicities gives 56 agreements, 13 missed correct answers, one false credit and two unresolved views. Independent human adjudication remains open. The registered endpoint uses the frozen v2 scores. [Review findings](final_report.md#what-the-scorer-review-changes) · [Lock hashes and counts](dev013_dev015_scorer_review.json)
+**Subsequent scorer review.** The supplied locked model-review forms covered 58 unique DEV-015 cases and 36 DEV-013 cases. Counting the original DEV-015 draw multiplicities gives 56 agreements, 13 missed correct answers, one false credit and two unresolved views. Independent human adjudication remains open. The registered endpoint uses the frozen v2 scores. [Review findings](final_report.md#what-the-scorer-review-changes) · [Lock hashes and counts](dev013_dev015_scorer_review.json)

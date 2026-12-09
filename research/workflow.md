@@ -387,3 +387,35 @@ a model or request a GPU. [Readiness and the DEV-016 integration boundary](dev01
 record the scoped evidence and prepared comparison protocol. The historical
 DEV-015 runner and frozen protocols remain unchanged; any new GPU series needs
 separate source integration, registration, resource agreement and approval.
+
+## DEV-018 progressive allocation comparison
+
+The [prospective design](dev018_progressive_allocation.md) and
+[settings](dev018_protocol.json) fix three arms and six paired seeds on fresh
+one-action development questions. Install `requirements-study.txt` and
+`requirements-control.txt` in the existing Python environment. The examples use
+`.venv/bin/python`; substitute that environment's interpreter if needed:
+
+```bash
+mkdir -p artifacts
+.venv/bin/python -B -m unittest tests.test_vigor_allocation tests.test_dev018_data tests.test_dev018_runtime tests.test_dev018_supervisor tests.test_dev018_analysis -v
+.venv/bin/python -B -m research.dev018_data
+.venv/bin/python -B -m scripts.package_dev018 artifacts/dev018-training-NEW
+.venv/bin/python -B -u -m scripts.dev018_execute --root artifacts/dev018-training-NEW --session dev018-t4-NEW
+.venv/bin/python -B -m research.dev018_analysis artifacts/dev018-training-NEW/downloads artifacts/dev018-training-NEW/analysis.json --registration artifacts/dev018-training-NEW/registration.json --markdown artifacts/dev018-training-NEW/analysis.md
+```
+
+The packager uses an explicit allowlist, including the new progressive collector;
+it verifies regular files and records their hashes even before they are tracked.
+Inspect `registration.json` and the ZIP contents before execution. The supervisor
+uses one T4, an absolute deadline, existing compute allowance and no purchase.
+It downloads and verifies immutable archives, preserves incomplete state on an
+error and releases the named runtime. The worker has no automatic resume path.
+Do not rerun a notebook's old cells or silently replace a partial trajectory.
+Keep generated responses, checkpoints, transport logs and detailed results under
+ignored `artifacts/`; publish only reviewed aggregate records after reconciliation.
+The analyzer independently reconstructs observed-prefix allocation and decimal
+rewards, verifies saved checkpoint bytes, and requires the complete registered
+family before inference. Saved probabilities and input-token ledgers are checked
+for consistency; they are not independently recomputed model forwards or prompt
+retokenizations. A missing run blocks efficacy reporting.
